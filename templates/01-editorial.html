@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurnal Biji | Editorial coffee journal (sample)</title>
+<meta name="description" content="Fictional website template with sample data: Jurnal Biji, an editorial coffee journal cafe.">
+<style>
+:root{--w:#fff;--s1:#F5F3EE;--s2:#EFEAE0;--ink:#2B2B2B;--mut:#6B6B6B;--bd:#E6E2DA;--gold:#E3A75B;--pale:#F3E3C8;--deep:#8A5A12;--serif:Georgia,'Iowan Old Style','Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--s1);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.lbl{font-family:var(--sans);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);font-weight:600}
+.rule{border:0;border-top:1px solid var(--ink);margin:0}
+.thin{border-top:1px solid var(--bd)}
+.btn{font:600 .8125rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:.9rem 1.5rem;border:1px solid var(--ink);background:var(--ink);color:var(--w);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--w);border-color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.orn{height:14px;background:linear-gradient(45deg,transparent 46%,var(--gold) 47% 53%,transparent 54%) 0 0/14px 14px,linear-gradient(-45deg,transparent 46%,var(--gold) 47% 53%,transparent 54%) 0 0/14px 14px;opacity:.55}
+/* banner */
+.tplbanner{background:var(--ink);color:var(--w);font:.8125rem/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:center;padding:.25rem 1rem}
+.tplbanner a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--pale);font-weight:600}
+.tplbanner a:focus-visible{outline-color:var(--pale)}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.96);border-bottom:1px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;gap:.75rem;min-height:68px;position:relative}
+.brand{font-size:1.5rem;font-weight:400;letter-spacing:-.01em;text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:.5rem;min-height:44px;align-items:center}
+.brand i{font-size:.75rem;font-family:var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--w);border-bottom:1px solid var(--ink);padding:.5rem 1.25rem 1rem}
+.nav.open{display:block}
+.nav a{display:flex;align-items:center;min-height:44px;font:600 .8125rem var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--bd)}
+.nav a:hover{color:var(--deep)}
+.tog,.lg button{min-width:44px;min-height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 .75rem var(--sans);letter-spacing:.1em;cursor:pointer}
+.tog{display:flex;align-items:center;justify-content:center}
+.lg{display:flex}
+.lg button+button{border-left:0}
+.lg button[aria-pressed=true]{background:var(--ink);color:var(--w)}
+@media(min-width:820px){.tog{display:none}.nav{display:flex;position:static;border:0;background:none;padding:0;gap:1.75rem}.nav a{border:0}.hd .wrap{gap:2rem}.brand{margin-right:auto}}
+/* hero */
+.hero{padding:2.5rem 0 3rem}
+.hero .top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:.75rem;border-bottom:1px solid var(--ink)}
+.hero .grid{display:grid;gap:2.5rem;padding-top:2.5rem}
+.hero h1{font-weight:400;font-size:clamp(3rem,12.5vw,8.25rem);line-height:.94;letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--deep)}
+.hero .lede{font-size:1.25rem;max-width:34rem;margin:1.75rem 0 2rem;color:var(--ink)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.toc{background:var(--w);border:1px solid var(--bd);padding:1.5rem;align-self:start}
+.toc ol{margin-top:1rem}
+.toc li a{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:baseline;min-height:44px;padding:.6rem 0;border-top:1px solid var(--bd);text-decoration:none}
+.toc li a:hover{color:var(--deep)}
+.toc b{font-weight:400;font-size:1.5rem;font-style:italic;color:var(--deep)}
+.toc small{font:.75rem var(--sans);color:var(--mut)}
+@media(min-width:900px){.hero .grid{grid-template-columns:minmax(0,8fr) minmax(0,3.4fr);gap:4rem;align-items:end}}
+/* sections */
+section{scroll-margin-top:90px}
+.sec{padding:4.5rem 0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--ink);margin-bottom:2.5rem}
+.sh h2{font-weight:400;font-size:clamp(2.25rem,6vw,4rem);line-height:1;letter-spacing:-.02em}
+.sh .lbl{margin-left:auto}
+/* story */
+.story{background:var(--w);border-block:1px solid var(--bd)}
+.story .cols{display:grid;gap:2.5rem}
+.story aside{border-top:1px solid var(--ink);padding-top:1.25rem}
+.story blockquote{margin:1rem 0 1.5rem;font-size:1.75rem;line-height:1.25;font-style:italic;letter-spacing:-.01em}
+.story cite{display:block;margin-top:.75rem;font:.8125rem var(--sans);font-style:normal;color:var(--mut)}
+.facts{font-family:var(--sans);font-size:.875rem}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--bd)}
+.facts dt{color:var(--mut)}
+.facts dd{text-align:right}
+.body p+p{margin-top:1.15rem}
+.body .dc::first-letter{float:left;font-size:5.4em;line-height:.78;padding:.06em .1em 0 0;color:var(--deep)}
+.body{max-width:40rem}
+@media(min-width:900px){.story .cols{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6rem}.story .body{margin-left:auto}.story .body p{font-size:1.1875rem}}
+/* menu */
+.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.fl button{min-height:44px;padding:.5rem 1.1rem;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.fl button[aria-pressed=true]{background:var(--ink);color:var(--w)}
+.menu{display:grid;column-gap:4rem}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:start;padding:1.25rem 0;border-top:1px solid var(--bd)}
+.it[hidden]{display:none}
+.it svg{width:64px;height:64px;background:var(--s2);padding:4px}
+.it .no{font:600 .6875rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+.it h3{font-weight:400;font-size:1.5rem;line-height:1.15;margin:.15rem 0 .25rem}
+.it p{font-size:.95rem;color:var(--mut)}
+.it .pr{font:600 1rem var(--sans);white-space:nowrap}
+@media(min-width:900px){.menu{grid-template-columns:1fr 1fr}}
+.note{margin-top:1.5rem;font:.8125rem var(--sans);color:var(--mut)}
+/* visit */
+.visit{background:var(--s2)}
+.visit .cols{display:grid;gap:2.5rem}
+.visit address{font-style:normal;font-size:1.5rem;line-height:1.35;margin:.75rem 0 1.5rem}
+.hrs{font-family:var(--sans);font-size:.9375rem;width:100%;border-collapse:collapse}
+.hrs th,.hrs td{text-align:left;padding:.7rem 0;border-top:1px solid var(--ink);font-weight:400}
+.hrs td{text-align:right}
+.visit p.dir{margin-top:1.5rem}
+.map{position:relative;background:var(--w);border:1px solid var(--ink)}
+.map svg{width:100%;height:auto}
+.map figcaption{position:absolute;left:.75rem;bottom:.75rem;background:var(--ink);color:var(--w);font:600 .6875rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.4rem .7rem}
+@media(min-width:900px){.visit .cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5rem}}
+/* loyalty */
+.card{background:var(--w);border:1px solid var(--ink);padding:1.5rem;max-width:44rem;margin-top:2rem}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin:0 0 1.5rem}
+.stamps li{aspect-ratio:1;border:1px dashed var(--mut);border-radius:50%;display:grid;place-items:center;font:600 .8125rem var(--sans);color:var(--mut)}
+.stamps li.on{border:2px solid var(--deep);background:var(--pale);color:var(--deep);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+.lo{display:grid;gap:2rem}
+.lo .btns{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+#cnt{font:600 .875rem var(--sans);margin-left:.5rem}
+.lo p+p{margin-top:1rem}
+@media(min-width:900px){.lo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5rem;align-items:start}.card{margin-top:0}}
+/* footer */
+footer{background:var(--ink);color:var(--w);padding:3rem 0 2rem;font-family:var(--sans);font-size:.875rem}
+footer .big{font:400 2.5rem/1 var(--serif);letter-spacing:-.02em;margin-bottom:1rem}
+footer p{max-width:40rem;color:#E6E2DA}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--pale)}
+footer a:focus-visible{outline-color:var(--pale)}
+/* dialog */
+dialog{border:1px solid var(--ink);padding:0;max-width:min(32rem,calc(100% - 2rem));width:100%;background:var(--w);color:var(--ink)}
+dialog::backdrop{background:rgba(43,43,43,.55)}
+.dg{padding:1.75rem}
+.dg h2{font-weight:400;font-size:2rem;line-height:1.1;margin:.5rem 0 1rem}
+.dg li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--bd)}
+.dg li span:last-child{font:600 .9375rem var(--sans)}
+.dg .btn{margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="tplbanner" role="note"><span data-i18n="banner">Fictional website template / Sample data</span><a href="../index.html#templates" data-i18n="back">Back to KS Creative</a></div>
+
+<header class="hd">
+<div class="wrap">
+<a class="brand" href="#top">Jurnal Biji <i data-i18n="brand_sub">Coffee journal</i></a>
+<nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav_aria">
+<a href="#story" data-i18n="nav_story">Story</a>
+<a href="#menu" data-i18n="nav_menu">Menu</a>
+<a href="#visit" data-i18n="nav_visit">Visit</a>
+<a href="#loyalty" data-i18n="nav_loyalty">Loyalty</a>
+</nav>
+<div class="lg" role="group" aria-label="Language">
+<button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="ms" aria-pressed="false">BM</button>
+</div>
+<button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="tog_aria">
+<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="top lbl"><span data-i18n="issue">Issue No. 12, Winter edition</span><span data-i18n="place">Bandar Contoh</span></div>
+<div class="grid">
+<div>
+<h1 data-i18n-html="h1">Coffee, <em>read</em> slowly.</h1>
+<p class="lede" data-i18n="lede">Jurnal Biji is a fictional cafe journal: one small room, one slow bar, and a menu set out like the contents page of a magazine.</p>
+<div class="cta">
+<button type="button" class="btn" id="open" data-i18n="cta">Peek at the highlights</button>
+<a class="btn ghost" href="#menu" data-i18n="cta2">Read the menu</a>
+</div>
+</div>
+<aside class="toc" aria-labelledby="toch">
+<h2 class="lbl" id="toch" data-i18n="toc">In this issue</h2>
+<ol>
+<li><a href="#story"><b>01</b><span data-i18n="nav_story">Story</span><small>p. 02</small></a></li>
+<li><a href="#menu"><b>02</b><span data-i18n="nav_menu">Menu</span><small>p. 05</small></a></li>
+<li><a href="#visit"><b>03</b><span data-i18n="nav_visit">Visit</span><small>p. 09</small></a></li>
+<li><a href="#loyalty"><b>04</b><span data-i18n="nav_loyalty">Loyalty</span><small>p. 11</small></a></li>
+</ol>
+</aside>
+</div>
+</div>
+<div class="orn" aria-hidden="true" style="margin-top:3rem"></div>
+</section>
+
+<section class="sec story" id="story">
+<div class="wrap">
+<div class="sh"><h2 data-i18n="st_h">The story, set in type</h2><span class="lbl" data-i18n="st_k">Feature</span></div>
+<div class="cols">
+<aside>
+<span class="lbl" data-i18n="st_pull">Pull quote</span>
+<blockquote data-i18n="st_q">"A good cup is an editorial decision: what to leave out."<cite data-i18n="st_c">Head roaster, sample copy</cite></blockquote>
+<dl class="facts">
+<div><dt data-i18n="f1">Roasted</dt><dd data-i18n="f1v">Three small batches a week</dd></div>
+<div><dt data-i18n="f2">Rested</dt><dd data-i18n="f2v">Seven days</dd></div>
+<div><dt data-i18n="f3">Seats</dt><dd data-i18n="f3v">Eighteen, one long table</dd></div>
+</dl>
+</aside>
+<div class="body">
+<p class="dc" data-i18n="p1">Every issue begins the same way: a sack of green beans, a quiet morning and a question about what the room should taste like. We roast in small batches, rest them for a week, and then edit the menu down to what we would happily drink every day.</p>
+<p data-i18n="p2">The bar is built like a page. Wide margins, plenty of white, a single column of type. Nothing shouts, so the coffee can speak. Filter coffees change with every issue, while the espresso stays a steady, chocolate-led regular.</p>
+<p data-i18n="p3">Stay as long as you like. Read the shelf by the window, ask the barista for a tasting flight, or just watch the steam rise. This is a sample website, so all the names, prices and places here are made up.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="menu">
+<div class="wrap">
+<div class="sh"><h2 data-i18n="mn_h">The menu, numbered</h2><span class="lbl" data-i18n="mn_k">Contents</span></div>
+<div class="fl" role="group" aria-label="Filter" data-i18n-aria="fl_aria">
+<button type="button" data-cat="all" aria-pressed="true" data-i18n="c_all">All</button>
+<button type="button" data-cat="coffee" aria-pressed="false" data-i18n="c_coffee">Espresso</button>
+<button type="button" data-cat="filter" aria-pressed="false" data-i18n="c_filter">Filter</button>
+<button type="button" data-cat="cold" aria-pressed="false" data-i18n="c_cold">Cold</button>
+<button type="button" data-cat="bites" aria-pressed="false" data-i18n="c_bites">Bites</button>
+</div>
+<ul class="menu" id="list"></ul>
+<p class="note" data-i18n="mn_note">Sample data: prices are made up and nothing here can be ordered.</p>
+</div>
+</section>
+
+<section class="sec visit" id="visit">
+<div class="wrap">
+<div class="sh"><h2 data-i18n="vs_h">Visit the reading room</h2><span class="lbl" data-i18n="vs_k">Directions</span></div>
+<div class="cols">
+<div>
+<span class="lbl" data-i18n="vs_addr">Address</span>
+<address data-i18n-html="addr">Jalan Contoh 7,<br>Bandar Contoh</address>
+<span class="lbl" data-i18n="vs_hrs">Opening hours</span>
+<table class="hrs"><tbody>
+<tr><th scope="row" data-i18n="d1">Monday to Friday</th><td>08:00 to 18:00</td></tr>
+<tr><th scope="row" data-i18n="d2">Saturday and Sunday</th><td>09:00 to 20:00</td></tr>
+<tr><th scope="row" data-i18n="d3">Public holidays</th><td data-i18n="d3v">Closed</td></tr>
+</tbody></table>
+<p class="dir" data-i18n="dir">Directions: from the old clock tower, walk past the fabric shops and turn left at the corner with the green shutters. The door is the one with the tall window.</p>
+</div>
+<figure class="map">
+<svg viewBox="0 0 600 420" role="img" aria-label="Sample map" data-i18n-aria="map_aria">
+<rect width="600" height="420" fill="#F5F3EE"/>
+<g fill="#EFEAE0" stroke="#E6E2DA"><rect x="20" y="20" width="170" height="110"/><rect x="230" y="20" width="150" height="110"/><rect x="420" y="20" width="160" height="110"/><rect x="20" y="170" width="170" height="100"/><rect x="420" y="170" width="160" height="100"/><rect x="20" y="310" width="170" height="90"/><rect x="230" y="310" width="150" height="90"/><rect x="420" y="310" width="160" height="90"/></g>
+<rect x="230" y="170" width="150" height="100" fill="#F3E3C8" stroke="#8A5A12"/>
+<path d="M0 150H600M0 290H600M210 0V420M400 0V420" stroke="#2B2B2B" stroke-width="1.2" stroke-dasharray="2 6" fill="none"/>
+<path d="M305 245c-22-26-30-38-30-52a30 30 0 0 1 60 0c0 14-8 26-30 52z" fill="#2B2B2B"/><circle cx="305" cy="193" r="11" fill="#E3A75B"/>
+<path d="M525 60l10 28 28 10-28 10-10 28-10-28-28-10 28-10z" fill="none" stroke="#2B2B2B" stroke-width="1" transform="translate(-10 -10) scale(.8)"/>
+</svg>
+<figcaption data-i18n="map_cap">Sample map, not a real place</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="sec" id="loyalty">
+<div class="wrap">
+<div class="sh"><h2 data-i18n="ly_h">The reader's card</h2><span class="lbl" data-i18n="ly_k">Loyalty demo</span></div>
+<div class="lo">
+<div>
+<p data-i18n="ly_p">Collect ten stamps and the next filter coffee is on the house. That is how it would work in a real cafe.</p>
+<p data-i18n="ly_p2">This is a sample: the stamps live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.</p>
+</div>
+<div class="card">
+<ul class="stamps" id="stamps" aria-hidden="true"></ul>
+<div class="btns">
+<button type="button" class="btn" id="add" data-i18n="ly_add">Add a stamp</button>
+<button type="button" class="btn ghost" id="reset" data-i18n="ly_reset">Start over</button>
+<span id="cnt" role="status" aria-live="polite"></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="big">Jurnal Biji</div>
+<p data-i18n="ft">Fictional website template / Sample data. Jurnal Biji is not a real cafe, and every name, price and address is made up.</p>
+<a href="../index.html#templates" data-i18n="back">Back to KS Creative</a>
+</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dg">
+<span class="lbl" data-i18n="dg_k">Sample only</span>
+<h2 id="dt" data-i18n="dg_h">Highlights from this issue</h2>
+<p data-i18n="dg_p">This is a sample website for a fictional cafe. No orders are taken and nothing is sent anywhere.</p>
+<ul style="margin-top:1rem" id="hl"></ul>
+<button type="button" class="btn" id="close" data-i18n="dg_x">Close</button>
+</div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="s-espresso" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="50" rx="22" ry="5" fill="#fff"/><path d="M18 28h28v8a14 14 0 0 1-28 0z" fill="var(--f,#F3E3C8)"/><path d="M46 31h4a5 5 0 0 1 0 10h-5"/><path d="M26 22c-3-3 3-5 0-9M36 22c-3-3 3-5 0-9"/></g>
+<g id="s-mug" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="52" rx="24" ry="4" fill="#fff"/><path d="M12 24h36v10a18 18 0 0 1-36 0z" fill="#fff"/><path d="M48 28h4a6 6 0 0 1 0 12h-6"/><path d="M22 30c4 5 12 5 16 0-4 0-6 3-8 3s-4-3-8-3z" fill="#E3A75B"/><path d="M25 18c-3-3 3-5 0-8M37 18c-3-3 3-5 0-8"/></g>
+<g id="s-glass" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 22h24l-2 28H22z" fill="#fff"/><path d="M21.5 36h21l-1 14H22.5z" fill="#E3A75B"/><path d="M22 36h20"/><path d="M26 14c-3-3 3-5 0-8"/></g>
+<g id="s-dripper" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 14h36l-12 16H26z" fill="#F3E3C8"/><path d="M26 30v4h12v-4"/><path d="M20 38h24l-2 18H22z" fill="#fff"/><path d="M20.5 46h23l-1.5 10H22z" fill="#E3A75B"/><path d="M32 36v3"/></g>
+<g id="s-carafe" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 8h12v10l10 14v22H16V32l10-14z" fill="#fff"/><path d="M16.5 38h31v16h-31z" fill="#E3A75B"/><path d="M24 8h16"/></g>
+<g id="s-siphon" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="18" rx="10" ry="11" fill="#F3E3C8"/><path d="M32 29v14"/><circle cx="32" cy="48" r="10" fill="#fff"/><path d="M24 50a8 8 0 0 0 16 0z" fill="#E3A75B"/><path d="M44 8v44M40 52h8"/></g>
+<g id="s-iced" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 14h28l-3 40H21z" fill="#fff"/><path d="M19.5 26h25l-1.5 28H21z" fill="var(--f,#E3A75B)"/><rect x="23" y="30" width="9" height="9" fill="#fff" opacity=".8"/><rect x="33" y="37" width="8" height="8" fill="#fff" opacity=".8"/><path d="M38 4l-4 30"/></g>
+<g id="s-tonic" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10h28l-4 44H22z" fill="#fff"/><path d="M19.5 22h25l-2.5 32H22z" fill="#F3E3C8"/><path d="M20.5 38h23l-1.5 16H22z" fill="#E3A75B"/><circle cx="28" cy="30" r="2"/><circle cx="36" cy="26" r="1.6"/><circle cx="33" cy="34" r="2.2"/><path d="M40 14l6-8"/></g>
+<g id="s-croissant" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 42c0-14 10-24 26-24s26 10 26 24c-6 2-9-2-12-2-5 0-8 6-14 6s-9-6-14-6c-3 0-6 4-12 2z" fill="#E3A75B"/><path d="M22 21l4 20M32 18v26M42 21l-4 20"/></g>
+<g id="s-toast" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 24a10 10 0 0 1 8-14c4-3 16-3 20 0a10 10 0 0 1 8 14v26H14z" fill="#F3E3C8"/><path d="M20 28h24v18H20z" fill="#E3A75B" opacity=".85"/><path d="M24 34h16M24 40h10"/></g>
+<g id="s-loaf" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30c0-10 10-14 24-14s24 4 24 14v18H8z" fill="#E3A75B"/><path d="M8 30c8 4 40 4 48 0" fill="#F3E3C8"/><path d="M22 34v14M34 34v14M46 34v14"/><path d="M20 22c4-2 8-2 12 0"/></g>
+</defs></svg>
+
+<script>
+var I18N={en:{
+banner:'Fictional website template / Sample data',back:'Back to KS Creative',brand_sub:'Coffee journal',nav_aria:'Main navigation',tog_aria:'Toggle navigation',
+nav_story:'Story',nav_menu:'Menu',nav_visit:'Visit',nav_loyalty:'Loyalty',
+issue:'Issue No. 12, Winter edition',place:'Bandar Contoh',h1:'Coffee, <em>read</em> slowly.',
+lede:'Jurnal Biji is a fictional cafe journal: one small room, one slow bar, and a menu set out like the contents page of a magazine.',
+cta:'Peek at the highlights',cta2:'Read the menu',toc:'In this issue',
+st_h:'The story, set in type',st_k:'Feature',st_pull:'Pull quote',st_q:'"A good cup is an editorial decision: what to leave out."',st_c:'Head roaster, sample copy',
+f1:'Roasted',f1v:'Three small batches a week',f2:'Rested',f2v:'Seven days',f3:'Seats',f3v:'Eighteen, one long table',
+p1:'Every issue begins the same way: a sack of green beans, a quiet morning and a question about what the room should taste like. We roast in small batches, rest them for a week, and then edit the menu down to what we would happily drink every day.',
+p2:'The bar is built like a page. Wide margins, plenty of white, a single column of type. Nothing shouts, so the coffee can speak. Filter coffees change with every issue, while the espresso stays a steady, chocolate-led regular.',
+p3:'Stay as long as you like. Read the shelf by the window, ask the barista for a tasting flight, or just watch the steam rise. This is a sample website, so all the names, prices and places here are made up.',
+mn_h:'The menu, numbered',mn_k:'Contents',fl_aria:'Filter the menu',c_all:'All',c_coffee:'Espresso',c_filter:'Filter',c_cold:'Cold',c_bites:'Bites',
+mn_note:'Sample data: prices are made up and nothing here can be ordered.',no:'No.',
+vs_h:'Visit the reading room',vs_k:'Directions',vs_addr:'Address',addr:'Jalan Contoh 7,<br>Bandar Contoh',vs_hrs:'Opening hours',
+d1:'Monday to Friday',d2:'Saturday and Sunday',d3:'Public holidays',d3v:'Closed',
+dir:'Directions: from the old clock tower, walk past the fabric shops and turn left at the corner with the green shutters. The door is the one with the tall window.',
+map_aria:'Stylised sample map with a pin on a central block',map_cap:'Sample map, not a real place',
+ly_h:'The reader\'s card',ly_k:'Loyalty demo',
+ly_p:'Collect ten stamps and the next filter coffee is on the house. That is how it would work in a real cafe.',
+ly_p2:'This is a sample: the stamps live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.',
+ly_add:'Add a stamp',ly_reset:'Start over',ly_n:' of 10 stamps',ly_done:'Card complete. In a real cafe, a free filter coffee.',
+ft:'Fictional website template / Sample data. Jurnal Biji is not a real cafe, and every name, price and address is made up.',
+dg_k:'Sample only',dg_h:'Highlights from this issue',dg_p:'This is a sample website for a fictional cafe. No orders are taken and nothing is sent anywhere.',dg_x:'Close',
+title:'Jurnal Biji | Editorial coffee journal (sample)'},
+ms:{
+banner:'Templat laman web fiksyen / Data contoh',back:'Kembali ke KS Creative',brand_sub:'Jurnal kopi',nav_aria:'Navigasi utama',tog_aria:'Togol navigasi',
+nav_story:'Kisah',nav_menu:'Menu',nav_visit:'Lawat',nav_loyalty:'Kesetiaan',
+issue:'Keluaran No. 12, edisi Musim Sejuk',place:'Bandar Contoh',h1:'Kopi, <em>dibaca</em> perlahan.',
+lede:'Jurnal Biji ialah jurnal kafe fiksyen: satu ruang kecil, satu bar perlahan, dan menu yang disusun seperti halaman kandungan sebuah majalah.',
+cta:'Intai menu pilihan',cta2:'Baca menu',toc:'Dalam keluaran ini',
+st_h:'Kisah kami, dalam tulisan',st_k:'Rencana',st_pull:'Petikan',st_q:'"Secawan kopi yang baik ialah keputusan penyuntingan: apa yang ditinggalkan."',st_c:'Ketua pensangrai, teks contoh',
+f1:'Disangrai',f1v:'Tiga kelompok kecil seminggu',f2:'Direhatkan',f2v:'Tujuh hari',f3:'Tempat duduk',f3v:'Lapan belas, satu meja panjang',
+p1:'Setiap keluaran bermula dengan cara yang sama: sekarung biji hijau, pagi yang tenang dan satu soalan tentang rasa yang patut ada di ruang ini. Kami sangrai dalam kelompok kecil, rehatkan seminggu, kemudian sunting menu kepada apa yang kami sendiri sudi minum setiap hari.',
+p2:'Bar ini dibina seperti sehelai halaman. Jidar luas, banyak ruang putih, satu lajur tulisan. Tiada yang menjerit, jadi kopi boleh bersuara. Kopi tapis berubah setiap keluaran, manakala espresso kekal sebagai pelanggan tetap yang berasaskan coklat.',
+p3:'Duduklah selama mana anda mahu. Baca rak di tepi tingkap, minta barista sediakan sajian rasa, atau sekadar tonton wap naik. Ini laman web contoh, jadi semua nama, harga dan tempat di sini adalah rekaan.',
+mn_h:'Menu, bernombor',mn_k:'Kandungan',fl_aria:'Tapis menu',c_all:'Semua',c_coffee:'Espresso',c_filter:'Tapis',c_cold:'Sejuk',c_bites:'Hidangan',
+mn_note:'Data contoh: harga adalah rekaan dan tiada apa di sini boleh dipesan.',no:'No.',
+vs_h:'Lawati ruang bacaan',vs_k:'Arah tuju',vs_addr:'Alamat',addr:'Jalan Contoh 7,<br>Bandar Contoh',vs_hrs:'Waktu operasi',
+d1:'Isnin hingga Jumaat',d2:'Sabtu dan Ahad',d3:'Cuti umum',d3v:'Tutup',
+dir:'Arah tuju: dari menara jam lama, jalan melepasi kedai kain dan belok kiri di sudut yang berpenutup tingkap hijau. Pintunya ialah yang bertingkap tinggi.',
+map_aria:'Peta contoh bergaya dengan pin pada blok tengah',map_cap:'Peta contoh, bukan tempat sebenar',
+ly_h:'Kad pembaca',ly_k:'Demo kesetiaan',
+ly_p:'Kumpul sepuluh setem dan kopi tapis seterusnya percuma. Begitulah cara ia berfungsi di kafe sebenar.',
+ly_p2:'Ini contoh sahaja: setem hanya wujud dalam halaman ini, tiada apa dikumpul atau disimpan, dan ia hilang apabila anda muat semula. Tiada pendaftaran dan tiada pesanan.',
+ly_add:'Tambah setem',ly_reset:'Mula semula',ly_n:' daripada 10 setem',ly_done:'Kad penuh. Di kafe sebenar, kopi tapis percuma.',
+ft:'Templat laman web fiksyen / Data contoh. Jurnal Biji bukan kafe sebenar, dan setiap nama, harga dan alamat adalah rekaan.',
+dg_k:'Contoh sahaja',dg_h:'Menu pilihan keluaran ini',dg_p:'Ini laman web contoh untuk kafe fiksyen. Tiada pesanan diambil dan tiada apa dihantar ke mana-mana.',dg_x:'Tutup',
+title:'Jurnal Biji | Jurnal kopi editorial (contoh)'}};
+
+// c=category, s=svg symbol, f=fill override, p=price, n/d=[en,ms]
+var ITEMS=[
+{c:'coffee',s:'espresso',p:'RM8.00',n:['Espresso','Espresso'],d:['Dark chocolate, orange peel, a long finish.','Coklat gelap, kulit oren, rasa yang lama.']},
+{c:'coffee',s:'mug',p:'RM12.50',n:['Flat White','Flat White'],d:['Double ristretto with silky steamed milk.','Ristretto berganda dengan susu kukus yang licin.']},
+{c:'coffee',s:'glass',p:'RM11.00',n:['Cortado','Cortado'],d:['Equal parts espresso and warm milk.','Espresso dan susu suam dalam kadar sama.']},
+{c:'filter',s:'dripper',p:'RM16.00',n:['Pour Over, Kerinci','Tuang Tapis, Kerinci'],d:['Hand-poured single origin, floral and bright.','Asal tunggal dituang tangan, berbunga dan segar.']},
+{c:'filter',s:'carafe',p:'RM10.00',n:['Batch Brew','Seduhan Kelompok'],d:['Today\'s house filter, clean and easy.','Kopi tapis rumah hari ini, bersih dan mudah.']},
+{c:'filter',s:'siphon',p:'RM22.00',n:['Siphon Tasting','Sajian Siphon'],d:['Three small cups, brewed at the table.','Tiga cawan kecil, diseduh di meja.']},
+{c:'cold',s:'iced',p:'RM13.00',n:['Cold Brew','Cold Brew'],d:['Steeped for eighteen hours, over ice.','Direndam lapan belas jam, bersama ais.']},
+{c:'cold',s:'iced',f:'#F3E3C8',p:'RM14.50',n:['Iced Oat Latte','Latte Oat Ais'],d:['Espresso, oat milk and a little palm sugar.','Espresso, susu oat dan sedikit gula melaka.']},
+{c:'cold',s:'tonic',p:'RM14.00',n:['Sparkling Cold Brew','Cold Brew Berbuih'],d:['Cold brew, tonic water and a lime twist.','Cold brew, air tonik dan kepingan limau.']},
+{c:'bites',s:'croissant',p:'RM9.00',n:['Butter Croissant','Croissant Mentega'],d:['Baked each morning, crisp and layered.','Dibakar setiap pagi, rangup dan berlapis.']},
+{c:'bites',s:'toast',p:'RM10.50',n:['Kaya Toast','Roti Bakar Kaya'],d:['Thick toast, pandan kaya and cold butter.','Roti tebal, kaya pandan dan mentega sejuk.']},
+{c:'bites',s:'loaf',p:'RM8.50',n:['Banana Loaf','Kek Pisang'],d:['Brown butter, walnut and a pinch of salt.','Mentega perang, walnut dan secubit garam.']}
+];
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var lang='en',cat='all',stamps=0;
+var list=$('#list'),hl=$('#hl'),cnt=$('#cnt'),st=$('#stamps');
+function t(k){return I18N[lang][k]}
+function pad(n){return (n<10?'0':'')+n}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderMenu(){
+  var i=lang==='en'?0:1;
+  list.innerHTML=ITEMS.map(function(x,k){
+    return '<li class="it" data-cat="'+x.c+'"'+(cat==='all'||cat===x.c?'':' hidden')+'><svg viewBox="0 0 64 64" aria-hidden="true"'+(x.f?' style="--f:'+x.f+'"':'')+'><use href="#s-'+x.s+'"/></svg><div><div class="no">'+t('no')+' '+pad(k+1)+'</div><h3>'+esc(x.n[i])+'</h3><p>'+esc(x.d[i])+'</p></div><div class="pr">'+x.p+'</div></li>';
+  }).join('');
+  hl.innerHTML=[0,3,9].map(function(k){var x=ITEMS[k];return '<li><span>'+t('no')+' '+pad(k+1)+' '+esc(x.n[i])+'</span><span>'+x.p+'</span></li>'}).join('');
+}
+function renderStamps(){
+  st.innerHTML='';
+  for(var k=1;k<=10;k++){var li=document.createElement('li');li.textContent=pad(k);if(k<=stamps)li.className='on';st.appendChild(li)}
+  cnt.textContent=stamps+t('ly_n')+(stamps===10?'. '+t('ly_done'):'');
+  $('#add').disabled=stamps>=10;
+}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.title=t('title');
+  $$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+  $$('[data-i18n-html]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-i18n-html'))});
+  $$('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+  $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
+  renderMenu();renderStamps();
+}
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+$$('.fl button').forEach(function(b){b.addEventListener('click',function(){
+  cat=b.getAttribute('data-cat');
+  $$('.fl button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+  $$('.it').forEach(function(li){li.hidden=!(cat==='all'||li.getAttribute('data-cat')===cat)});
+})});
+// nav
+var nav=$('#nav'),tog=$('#tog');
+function navSet(o){nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)}
+tog.addEventListener('click',function(){navSet(tog.getAttribute('aria-expanded')!=='true')});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')navSet(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tog.getAttribute('aria-expanded')==='true'){navSet(false);tog.focus()}});
+// dialog
+var dlg=$('#dlg'),opener=$('#open');
+opener.addEventListener('click',function(){dlg.showModal()});
+$('#close').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('close',function(){opener.focus()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+// stamps
+$('#add').addEventListener('click',function(){if(stamps<10){stamps++;renderStamps()}});
+$('#reset').addEventListener('click',function(){stamps=0;renderStamps();$('#add').focus()});
+setLang('en');
+})();
+</script>
+</body>
+</html>

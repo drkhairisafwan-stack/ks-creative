@@ -71,7 +71,9 @@ section{padding:56px 0}
 .steps li::before{content:counter(s);position:absolute;top:18px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
 .switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .switch .btn{border-color:transparent;min-height:44px}
-.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px}
+.plans{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:640px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.plans{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .plan{display:flex;flex-direction:column;position:relative}
 .plan.rec{border:2px solid var(--g)}
 .tag{position:absolute;top:-13px;left:16px;background:var(--gold);color:var(--ink);font-weight:700;font-size:.8125rem;padding:2px 12px;border-radius:99px}
@@ -107,6 +109,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
 /* gold primary/selected override */
 .btn.pri,.btn[aria-pressed=true],.lang button[aria-pressed=true]{background:#E3A75B;border-color:#E3A75B;color:#2B2B2B}
 .btn.pri:hover:not(:disabled),.btn[aria-pressed=true]:hover:not(:disabled),.lang button[aria-pressed=true]:hover{background:#D39A50;border-color:#D39A50;color:#2B2B2B}
+/* premium upgrade: hero stage, batik ornament, Lengkap card, template gallery */
+.batik,.stage::before{background-image:radial-gradient(circle at 50% 50%,transparent 0 11px,rgba(138,90,18,.14) 11px 12px,transparent 12px 17px,rgba(138,90,18,.1) 17px 18px,transparent 18px),radial-gradient(circle at 0 0,transparent 0 11px,rgba(138,90,18,.1) 11px 12px,transparent 12px),radial-gradient(circle at 100% 100%,transparent 0 11px,rgba(138,90,18,.1) 11px 12px,transparent 12px);background-size:40px 40px}
+.orn{height:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background-color:#fff}
+.hero-r{display:grid;gap:16px;min-width:0}
+.stage{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#fff,#EFEAE0);box-shadow:var(--sh);pointer-events:none}
+@media(min-width:960px){.stage{aspect-ratio:2/1}}
+.stage::before{content:"";position:absolute;inset:0;opacity:.8}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage canvas{opacity:0;transition:opacity .6s}
+.stage .fb{transition:opacity .6s}
+.stage.on canvas{opacity:1}
+.stage.on .fb{opacity:0}
+.plan .tlink{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.plan .tlink:hover{color:#70480E}
+.tplsec{background:#EFEAE0}
+.tpls{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.tpls{grid-template-columns:repeat(6,minmax(0,1fr))}.tpls li{grid-column:span 2}.tpls li:nth-child(-n+2){grid-column:span 3}}
+.tpl{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.tpl svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.tpl .tb{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.tpl .btn{margin-top:auto;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -122,6 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
    <a href="#get" data-i18n="nav_get">What you get</a>
    <a href="#setup" data-i18n="nav_setup">Setup</a>
    <a href="#plans" data-i18n="nav_plans">Plans</a>
+    <a href="#templates" data-i18n="nav_tpl">Websites</a>
    <a href="#faq" data-i18n="nav_faq">Questions</a>
   </nav>
   <div class="tools">
@@ -146,7 +171,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
     </div>
     <p class="pilot"><i aria-hidden="true"></i><span data-i18n="pilot">In pilot preparation. Not open to every cafe yet.</span></p>
    </div>
-   <div class="card prev" id="preview">
+    <div class="hero-r">
+    <div class="stage" id="stage" aria-hidden="true">
+     <svg class="fb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <rect x="38" y="38" width="124" height="92" rx="8" fill="#fff" stroke="#E6E2DA"/>
+      <rect x="54" y="92" width="14" height="24" fill="#E3A75B"/><rect x="76" y="76" width="14" height="40" fill="#8A5A12"/><rect x="98" y="84" width="14" height="32" fill="#E3A75B"/><rect x="120" y="62" width="14" height="54" fill="#8A5A12"/><rect x="142" y="80" width="10" height="36" fill="#E3A75B"/>
+      <rect x="250" y="62" width="112" height="80" rx="8" fill="#F3E3C8" stroke="#E6E2DA"/>
+      <circle cx="274" cy="88" r="9" fill="#8A5A12"/><circle cx="306" cy="88" r="9" fill="#8A5A12"/><circle cx="338" cy="88" r="9" fill="none" stroke="#8A5A12" stroke-dasharray="3 3"/><rect x="264" y="112" width="84" height="6" rx="3" fill="#E3A75B"/>
+      <ellipse cx="200" cy="152" rx="56" ry="9" fill="#F3E3C8" stroke="#8A5A12" stroke-opacity=".4"/>
+      <path d="M166 98h68l-7 44q-27 8-54 0z" fill="#E3A75B"/>
+      <ellipse cx="200" cy="98" rx="34" ry="6" fill="#8A5A12"/>
+      <path d="M234 108q22 2 18 16q-4 12-24 12" fill="none" stroke="#E3A75B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M190 84q-7-9 0-17M206 84q-7-9 0-17" fill="none" stroke="#8A5A12" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="140" cy="158" r="13" fill="#F3E3C8" stroke="#8A5A12"/><path d="M134 158l4 4 8-9" fill="none" stroke="#8A5A12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="268" cy="166" r="11" fill="#F3E3C8" stroke="#8A5A12"/><path d="M263 166l3.5 3.5 7-8" fill="none" stroke="#8A5A12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+     </svg>
+     <canvas id="hero3d" aria-hidden="true"></canvas>
+    </div>
+    <div class="card prev" id="preview">
     <div class="prevhead"><b>Kopi Contoh</b><span class="badge" data-i18n="sample">Sample data</span></div>
     <div class="mini" id="pk" aria-live="polite"></div>
     <div class="prevgrid">
@@ -154,6 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
      <div><h3 data-i18n="pv_card">Loyalty card</h3><div id="pcard"></div></div>
     </div>
    </div>
+    </div>
   </div>
  </section>
 
@@ -223,8 +266,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
      <p class="setup"><span data-i18n="setup_l">Setup, once:</span> <span class="su">RM899</span></p>
      <ul class="feat" data-feat="cawangan"></ul>
     </article>
+     <article class="card plan" data-plan="lengkap">
+      <span class="tag" hidden></span>
+      <h3>Lengkap</h3><p class="muted" data-i18n="lengkap_d">Everything in Cawangan, plus a managed cafe website.</p>
+      <p class="price"><span class="amt">RM399</span> <small class="per">a month</small></p>
+      <p class="setup"><span data-i18n="setup_l">Setup, once:</span> <span class="su">RM1,499</span></p>
+      <ul class="feat" data-feat="lengkap"></ul>
+      <a class="tlink" href="#templates" data-i18n="lengkap_link">See website templates</a>
+     </article>
    </div>
    <p class="note" data-i18n="founding">Founding offer: the first 5 cafes get the first month free, in return for honest feedback.</p>
+    <p class="note" data-i18n="lengkap_ex">Lengkap does not include photography, ads, payment processing, custom integrations, unlimited revisions or any search ranking guarantee. Prices are proposed. The website service is also in pilot preparation.</p>
 
    <div class="chooser">
     <form class="card" id="chooser" onsubmit="return false">
@@ -234,12 +286,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
      <fieldset><legend data-i18n="ch_want">What do you want?</legend>
       <label class="opt"><input type="radio" name="want" value="both" checked><span data-i18n="ch_both">Dashboard and loyalty card</span></label>
       <label class="opt"><input type="radio" name="want" value="card"><span data-i18n="ch_card">Loyalty card only</span></label>
+       <label class="opt"><input type="radio" name="want" value="web"><span data-i18n="ch_web">Dashboard, loyalty card and a cafe website</span></label>
      </fieldset>
     </form>
     <div class="result" id="result" role="status" aria-live="polite"></div>
    </div>
   </div>
  </section>
+
+  <div class="orn batik" aria-hidden="true"></div>
+  <section id="templates" class="tplsec">
+   <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="tpl_h">Five cafe website templates</h2><p class="muted" data-i18n="tpl_p">These are fictional demo templates with sample data, so you can see what a Lengkap website could feel like. They are not live customer sites. Nothing in them takes orders, payments or personal details.</p></div>
+    <ul class="grid tpls">
+     <li class="card tpl">
+      <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect width="200" height="110" fill="#F5F3EE"/><rect x="14" y="16" width="86" height="8" fill="#2B2B2B"/><rect x="14" y="30" width="62" height="8" fill="#2B2B2B"/><rect x="14" y="52" width="70" height="3" fill="#6B6B6B"/><rect x="14" y="60" width="56" height="3" fill="#6B6B6B"/><circle cx="148" cy="52" r="34" fill="#E3A75B"/><circle cx="148" cy="52" r="20" fill="none" stroke="#8A5A12" stroke-width="2"/><rect x="14" y="86" width="40" height="3" fill="#8A5A12"/></svg>
+      <div class="tb"><h3>Jurnal Biji</h3><p class="muted" data-i18n="t1_p">Editorial coffee journal. Large type, an issue-style menu and a story column.</p><span class="badge" data-i18n="sample">Sample data</span><a class="btn" href="templates/01-editorial.html" data-i18n="t1_b">Open Jurnal Biji</a></div>
+     </li>
+     <li class="card tpl">
+      <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect width="200" height="110" fill="#F3E3C8"/><ellipse cx="100" cy="58" rx="46" ry="22" fill="#E3A75B" stroke="#8A5A12" stroke-width="2"/><path d="M78 40q6 18 0 36M100 37q6 21 0 42M122 40q6 18 0 36" fill="none" stroke="#8A5A12" stroke-width="2"/><rect x="30" y="92" width="140" height="3" fill="#8A5A12"/></svg>
+      <div class="tb"><h3>Roti Tukang</h3><p class="muted" data-i18n="t2_p">Artisan bakery. Warm cream cards, a daily bake list and hand-drawn pastries.</p><span class="badge" data-i18n="sample">Sample data</span><a class="btn" href="templates/02-artisan.html" data-i18n="t2_b">Open Roti Tukang</a></div>
+     </li>
+     <li class="card tpl">
+      <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect width="200" height="110" fill="#F5F3EE"/><path d="M100 104V28" stroke="#5E7050" stroke-width="3"/><path d="M100 72c-30-4-40-24-40-34 28 2 40 14 40 34zM100 54c28-2 40-20 40-30-28 0-40 12-40 30z" fill="#7A8B6A"/><circle cx="160" cy="82" r="14" fill="#E3A75B"/></svg>
+      <div class="tb"><h3>Taman Sarapan</h3><p class="muted" data-i18n="t3_p">Botanical brunch. Leaf motifs, an airy layout and a sunny brunch menu.</p><span class="badge" data-i18n="sample">Sample data</span><a class="btn" href="templates/03-garden.html" data-i18n="t3_b">Open Taman Sarapan</a></div>
+     </li>
+     <li class="card tpl">
+      <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect width="200" height="110" fill="#2B2B2B"/><path d="M70 40h60l-6 38q-24 8-48 0z" fill="#E3A75B"/><ellipse cx="100" cy="82" rx="46" ry="7" fill="#8A5A12"/><path d="M130 48q18 2 14 14q-3 10-18 10" fill="none" stroke="#E3A75B" stroke-width="5"/><path d="M90 30q-6-8 0-14M104 30q-6-8 0-14" fill="none" stroke="#F3E3C8"/></svg>
+      <div class="tb"><h3>Malam Espresso</h3><p class="muted" data-i18n="t4_p">Dark espresso bar. Low light, gold accents and a short drink list.</p><span class="badge" data-i18n="sample">Sample data</span><a class="btn" href="templates/04-night.html" data-i18n="t4_b">Open Malam Espresso</a></div>
+     </li>
+     <li class="card tpl">
+      <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><defs><pattern id="ck" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#F5F3EE"/><rect x="10" y="10" width="10" height="10" fill="#F5F3EE"/></pattern></defs><rect width="200" height="110" fill="#EFEAE0"/><rect width="200" height="110" fill="url(#ck)"/><ellipse cx="100" cy="84" rx="40" ry="7" fill="#fff" stroke="#8A5A12"/><path d="M76 50h48l-4 32h-40z" fill="#fff" stroke="#8A5A12" stroke-width="2"/><rect x="76" y="50" width="48" height="8" fill="#8A5A12"/></svg>
+      <div class="tb"><h3>Kopitiam Jiran</h3><p class="muted" data-i18n="t5_p">Neighbourhood kopitiam. A marble tabletop feel, kopitiam classics and a friendly tone.</p><span class="badge" data-i18n="sample">Sample data</span><a class="btn" href="templates/05-neighbourhood.html" data-i18n="t5_b">Open Kopitiam Jiran</a></div>
+     </li>
+    </ul>
+   </div>
+  </section>
 
  <section id="faq" class="band">
   <div class="wrap">
@@ -249,6 +331,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
    <details><summary data-i18n="q3">Can I see older sales?</summary><p data-i18n="a3">Loyverse shares only the last 31 days without its paid Unlimited Sales History add-on. So we keep your history from the day you join.</p></details>
    <details><summary data-i18n="q4">Is it ready now?</summary><p data-i18n="a4">The product is in pilot preparation. The demo shows how it will work, using sample data. Prices are proposed launch pricing.</p></details>
    <details><summary data-i18n="q5">How do you connect to Loyverse?</summary><p data-i18n="a5">With Loyverse's own sign-in and read-only access. We do not collect personal access tokens.</p></details>
+    <details><summary data-i18n="q6">Are the templates live customer sites?</summary><p data-i18n="a6">No. The five templates are fictional demos with sample data. They do not take orders, payments or personal details. A Lengkap website would be built for your own cafe.</p></details>
+    <details><summary data-i18n="q7">What does Lengkap not include?</summary><p data-i18n="a7">Photography, ads, payment processing, custom integrations, unlimited revisions and any guarantee of search ranking. The website traffic summary is a proposed integration, not tracking that runs today.</p></details>
   </div>
  </section>
 
@@ -275,15 +359,17 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const sum=a=>a.reduce((x,y)=>x+y,0);
 
 /* one price table, used by cards and chooser */
-const PLANS={kad:{m:49,s:199},kedai:{m:129,s:499},cawangan:{m:229,s:899}};
+const PLANS={kad:{m:49,s:199},kedai:{m:129,s:499},cawangan:{m:229,s:899},lengkap:{m:399,s:1499}};
 const FEATS={
  kad:['f_card','f_pin','f_nfc'],
  kedai:['f_kad','f_dash','f_sync','f_close','f_week'],
- cawangan:['f_kedai','f_three','f_cmp']};
+  cawangan:['f_kedai','f_three','f_cmp'],
+  lengkap:['f_cawangan','f_site','f_dom','f_menu','f_links','f_signup','f_seo','f_traffic','f_upd']};
 
 const I18N={en:{
 title:"KS Creative Solution | Know your cafe's day before you lock the door",skip:'Skip to content',brand_l:'KS Creative Solution, home',nav_l:'Page sections',lang_l:'Language',
 nav_problem:'The problem',nav_get:'What you get',nav_setup:'Setup',nav_plans:'Plans',nav_faq:'Questions',cta_demo:'Try the demo',cta_plans:'See plans',
+nav_tpl:'Websites',
 hero_h:"Know your cafe's day before you lock the door.",hero_p:'An owner dashboard and a digital loyalty card for small cafes that already use Loyverse. You keep your till. We set it up in person.',
 pilot:'In pilot preparation. Not open to every cafe yet.',sample:'Sample data',
 pv_hour:'Sales by hour',pv_card:'Loyalty card',pv_net:'Net sales',pv_rec:'Receipts',pv_avg:'Average receipt',
@@ -321,10 +407,37 @@ q3:'Can I see older sales?',a3:'Loyverse shares only the last 31 days without it
 q4:'Is it ready now?',a4:'The product is in pilot preparation. The demo shows how it will work, using sample data. Prices are proposed launch pricing.',
 q5:'How do you connect to Loyverse?',a5:"With Loyverse's own sign-in and read-only access. We do not collect personal access tokens.",
 fin_h:'See it with sample data',fin_p:'Click through the demo for a fictional cafe called Kopi Contoh.',
+lengkap_d:'Everything in Cawangan, plus a managed cafe website.',
+f_cawangan:'Everything in Cawangan',f_site:'One managed bilingual cafe website, up to 5 pages',f_dom:'Custom domain, HTTPS, standard domain renewal and hosting',f_menu:'Menu photos, prices and categories',f_links:'WhatsApp, directions and delivery links',f_signup:'Loyalty sign-up integration',f_seo:'Basic local SEO',f_traffic:'Website traffic summary (proposed integration, not live tracking)',f_upd:'Two small content update requests a month',
+lengkap_link:'See website templates',
+lengkap_ex:'Lengkap does not include photography, ads, payment processing, custom integrations, unlimited revisions or any search ranking guarantee. Prices are proposed. The website service is also in pilot preparation.',
+ch_web:'Dashboard, loyalty card and a cafe website',res_lengkap:'Everything in Cawangan for up to {n} outlets, plus one managed bilingual cafe website of up to 5 pages.',
+tpl_h:'Five cafe website templates',tpl_p:'These are fictional demo templates with sample data, so you can see what a Lengkap website could feel like. They are not live customer sites. Nothing in them takes orders, payments or personal details.',
+t1_p:'Editorial coffee journal. Large type, an issue-style menu and a story column.',t1_b:'Open Jurnal Biji',
+t2_p:'Artisan bakery. Warm cream cards, a daily bake list and hand-drawn pastries.',t2_b:'Open Roti Tukang',
+t3_p:'Botanical brunch. Leaf motifs, an airy layout and a sunny brunch menu.',t3_b:'Open Taman Sarapan',
+t4_p:'Dark espresso bar. Low light, gold accents and a short drink list.',t4_b:'Open Malam Espresso',
+t5_p:'Neighbourhood kopitiam. A marble tabletop feel, kopitiam classics and a friendly tone.',t5_b:'Open Kopitiam Jiran',
+q6:'Are the templates live customer sites?',a6:'No. The five templates are fictional demos with sample data. They do not take orders, payments or personal details. A Lengkap website would be built for your own cafe.',
+q7:'What does Lengkap not include?',a7:'Photography, ads, payment processing, custom integrations, unlimited revisions and any guarantee of search ranking. The website traffic summary is a proposed integration, not tracking that runs today.',
 foot:'In pilot preparation. Sample data shown is for the fictional Kopi Contoh.'},
 ms:{
+lengkap_d:'Semua dalam Cawangan, serta laman web kafe yang diuruskan.',
+f_cawangan:'Semua dalam Cawangan',f_site:'Satu laman web kafe dwibahasa yang diuruskan, sehingga 5 halaman',f_dom:'Domain tersuai, HTTPS, pembaharuan domain standard dan pengehosan',f_menu:'Foto menu, harga dan kategori',f_links:'Pautan WhatsApp, arah dan penghantaran',f_signup:'Integrasi pendaftaran kesetiaan',f_seo:'SEO tempatan asas',f_traffic:'Ringkasan trafik laman web (integrasi dicadangkan, bukan penjejakan aktif)',f_upd:'Dua permintaan kemas kini kandungan kecil sebulan',
+lengkap_link:'Lihat templat laman web',
+lengkap_ex:'Lengkap tidak termasuk fotografi, iklan, pemprosesan bayaran, integrasi tersuai, semakan tanpa had atau sebarang jaminan kedudukan carian. Harga dicadangkan. Perkhidmatan laman web ini juga dalam persediaan pilot.',
+ch_web:'Papan pemuka, kad kesetiaan dan laman web kafe',res_lengkap:'Semua dalam Cawangan untuk sehingga {n} cawangan, serta satu laman web kafe dwibahasa yang diuruskan, sehingga 5 halaman.',
+tpl_h:'Lima templat laman web kafe',tpl_p:'Ini ialah templat demo rekaan dengan data contoh, supaya anda dapat lihat rupa laman web Lengkap. Ia bukan laman web pelanggan yang aktif. Tiada apa-apa di dalamnya menerima pesanan, bayaran atau butiran peribadi.',
+t1_p:'Jurnal kopi gaya editorial. Tulisan besar, menu gaya keluaran dan lajur cerita.',t1_b:'Buka Jurnal Biji',
+t2_p:'Bakeri artisan. Kad krim hangat, senarai bakar harian dan pastri lukisan tangan.',t2_b:'Buka Roti Tukang',
+t3_p:'Brunch botani. Motif daun, susun atur lapang dan menu brunch yang ceria.',t3_b:'Buka Taman Sarapan',
+t4_p:'Bar espresso gelap. Cahaya malap, aksen emas dan senarai minuman ringkas.',t4_b:'Buka Malam Espresso',
+t5_p:'Kopitiam kejiranan. Rasa meja marmar, hidangan kopitiam klasik dan nada mesra.',t5_b:'Buka Kopitiam Jiran',
+q6:'Adakah templat ini laman web pelanggan yang aktif?',a6:'Tidak. Kelima-lima templat ialah demo rekaan dengan data contoh. Ia tidak menerima pesanan, bayaran atau butiran peribadi. Laman web Lengkap akan dibina untuk kafe anda sendiri.',
+q7:'Apa yang tidak termasuk dalam Lengkap?',a7:'Fotografi, iklan, pemprosesan bayaran, integrasi tersuai, semakan tanpa had dan sebarang jaminan kedudukan carian. Ringkasan trafik laman web ialah integrasi yang dicadangkan, bukan penjejakan yang berjalan hari ini.',
 title:'KS Creative Solution | Tahu hari kafe anda sebelum anda kunci pintu',skip:'Terus ke kandungan',brand_l:'KS Creative Solution, laman utama',nav_l:'Bahagian laman',lang_l:'Bahasa',
 nav_problem:'Masalah',nav_get:'Apa yang anda dapat',nav_setup:'Persediaan',nav_plans:'Pelan',nav_faq:'Soalan',cta_demo:'Cuba demo',cta_plans:'Lihat pelan',
+nav_tpl:'Laman web',
 hero_h:'Tahu hari kafe anda sebelum anda kunci pintu.',hero_p:'Papan pemuka pemilik dan kad kesetiaan digital untuk kafe kecil yang sudah guna Loyverse. Anda kekalkan mesin kasir anda. Kami buat persediaan secara bersemuka.',
 pilot:'Dalam persediaan pilot. Belum dibuka kepada semua kafe.',sample:'Data contoh',
 pv_hour:'Jualan mengikut jam',pv_card:'Kad kesetiaan',pv_net:'Jualan bersih',pv_rec:'Resit',pv_avg:'Purata resit',
@@ -391,10 +504,10 @@ function renderPreview(){
 }
 
 /* plans + chooser */
-const names={kad:'Kad',kedai:'Kedai',cawangan:'Cawangan'};
+const names={kad:'Kad',kedai:'Kedai',cawangan:'Cawangan',lengkap:'Lengkap'};
 function recommend(){
  const want=$('input[name=want]:checked').value,o=+$('#outlets').value;
- return want==='card'?'kad':o===1?'kedai':'cawangan';
+  return want==='web'?'lengkap':want==='card'?'kad':o===1?'kedai':'cawangan';
 }
 const price=id=>bill==='yearly'?PLANS[id].m*10:PLANS[id].m;
 function renderPlans(){
@@ -420,6 +533,89 @@ $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang
 $$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;renderPlans()}));
 $('#chooser').addEventListener('change',renderPlans);
 applyLang();
+})();
+</script>
+<script>
+/* Hero 3D: decorative only. three.js is loaded locally and only when motion is allowed. */
+(function(){
+'use strict';
+const stage=document.getElementById('stage'),cv=document.getElementById('hero3d');
+if(!stage||!cv)return;
+const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(mq.matches)return; /* static SVG fallback stays, three.js is never downloaded */
+const small=window.matchMedia('(max-width:700px)').matches||window.matchMedia('(pointer:coarse)').matches;
+let renderer,scene,camera,tokens=[],panels=[],root,raf=0,visible=true,live=false,last=0,time=0;
+
+function build(T){
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1},o||{}));
+ const gold=M(0xE3A75B,{metalness:.3,roughness:.4}),deep=M(0x8A5A12,{roughness:.6}),pale=M(0xF3E3C8,{roughness:.7}),white=M(0xFFFFFF,{roughness:.8}),brew=M(0x4A2F0F,{roughness:.3});
+ const seg=small?16:36,v=(x,y)=>new T.Vector2(x,y);
+ root=new T.Group();scene.add(root);
+ const cup=new T.Group();cup.position.y=-1.2;root.add(cup);
+ const body=new T.Mesh(new T.LatheGeometry([v(0,0),v(.5,0),v(.6,.08),v(.98,1),v(1.02,1.12),v(.94,1.12),v(.9,1),v(.5,.22),v(0,.2)],seg),gold);
+ body.material.side=T.DoubleSide;cup.add(body);
+ const coffee=new T.Mesh(new T.CircleGeometry(.92,seg),brew);coffee.rotation.x=-Math.PI/2;coffee.position.y=.98;cup.add(coffee);
+ const saucer=new T.Mesh(new T.LatheGeometry([v(0,-.04),v(1.2,-.04),v(1.7,.1),v(1.8,.16),v(1.72,.18),v(1.2,.04),v(0,.04)],seg),pale);saucer.material.side=T.DoubleSide;cup.add(saucer);
+ const handle=new T.Mesh(new T.TorusGeometry(.38,.09,8,small?10:20,Math.PI*1.2),gold);handle.position.set(1.02,.62,0);handle.rotation.z=-Math.PI*.6;cup.add(handle);
+ /* loyalty stamp tokens */
+ for(let i=0;i<3;i++){
+  const g=new T.Group(),m=i===1?deep:pale;
+  const disc=new T.Mesh(new T.CylinderGeometry(.46,.46,.09,seg),m);disc.rotation.x=Math.PI/2;g.add(disc);
+  const ring=new T.Mesh(new T.TorusGeometry(.28,.04,6,seg),i===1?pale:gold);ring.position.z=.06;g.add(ring);
+  scene.add(g);tokens.push(g);
+ }
+ /* dashboard planes */
+ const a=new T.Group();a.position.set(-3.2,.8,-1.4);a.rotation.y=.45;
+ a.add(new T.Mesh(new T.BoxGeometry(2.6,1.7,.07),white));
+ [.5,.9,.7,1.1,.6].forEach((h,i)=>{const b=new T.Mesh(new T.BoxGeometry(.3,h,.05),i%2?deep:gold);b.position.set(-.9+i*.45,-.7+h/2,.06);a.add(b)});
+ scene.add(a);panels.push(a);
+ const b2=new T.Group();b2.position.set(3.3,.5,-1.8);b2.rotation.y=-.5;
+ b2.add(new T.Mesh(new T.BoxGeometry(2.2,1.4,.07),pale));
+ for(let i=0;i<3;i++){const c=new T.Mesh(new T.CylinderGeometry(.2,.2,.05,seg),i<2?deep:gold);c.rotation.x=Math.PI/2;c.position.set(-.6+i*.6,.25,.06);b2.add(c)}
+ const bar=new T.Mesh(new T.BoxGeometry(1.6,.14,.05),gold);bar.position.set(0,-.35,.06);b2.add(bar);
+ scene.add(b2);panels.push(b2);
+}
+function update(t){
+ root.rotation.y=Math.sin(t*.35)*.25;
+ tokens.forEach((g,i)=>{const a=t*.5+i*Math.PI*2/3;g.position.set(Math.cos(a)*3,.3+Math.sin(t+i)*.3,Math.sin(a)*1.3);g.rotation.y=t*.8+i});
+ panels.forEach((p,i)=>{p.position.y=(i?.5:.8)+Math.sin(t*.6+i*2)*.12});
+}
+function size(){
+ const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=10.5*Math.max(1,1.8/camera.aspect);camera.updateProjectionMatrix();
+ if(!raf)renderer.render(scene,camera);
+}
+function frame(now){
+ raf=requestAnimationFrame(frame);
+ time+=Math.min((now-last)/1000,.1);last=now;
+ update(time);renderer.render(scene,camera);
+}
+function sync(){
+ const go=live&&visible&&!document.hidden&&!mq.matches;
+ if(go&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}
+ else if(!go&&raf){cancelAnimationFrame(raf);raf=0}
+}
+function start(){
+ const T=window.THREE;if(!T)return;
+ try{renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!small,powerPreference:'low-power'})}catch(e){return}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,small?1.5:2));
+ renderer.setClearColor(0x000000,0);
+ scene=new T.Scene();camera=new T.PerspectiveCamera(32,2,.1,60);camera.position.set(0,1.2,10.5);camera.lookAt(0,-.2,0);
+ scene.add(new T.HemisphereLight(0xffffff,0xEFEAE0,2.2));
+ const d=new T.DirectionalLight(0xFFF1DC,2.6);d.position.set(3,5,6);scene.add(d);
+ try{build(T);update(0);size()}catch(e){return}
+ renderer.render(scene,camera);
+ live=true;stage.classList.add('on');
+ if('ResizeObserver' in window)new ResizeObserver(size).observe(stage);else window.addEventListener('resize',size);
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;sync()}).observe(stage);
+ document.addEventListener('visibilitychange',sync);
+ mq.addEventListener('change',sync);
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();live=false;stage.classList.remove('on');sync()});
+ sync();
+}
+const s=document.createElement('script');
+s.src='assets/three.min.js';s.async=true;s.onload=start;
+document.head.appendChild(s);
 })();
 </script>
 </body>

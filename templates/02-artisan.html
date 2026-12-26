@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tepung Api | Artisan bakehouse (sample)</title>
+<meta name="description" content="Fictional website template with sample data: Tepung Api, an artisan bakehouse.">
+<style>:root{--w:#fff;--s1:#F5F3EE;--s2:#EFEAE0;--ink:#2B2B2B;--mut:#6B6B6B;--bd:#E6E2DA;--gold:#E3A75B;--pale:#F3E3C8;--deep:#8A5A12;--serif:Georgia,'Times New Roman',serif;--sans:'Trebuchet MS',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--s1);color:var(--ink);font:1rem/1.65 var(--sans);overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+section{scroll-margin-top:96px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:700}
+.k{display:inline-block;font:700 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--deep);border:1.5px dashed var(--deep);border-radius:99px;padding:.2rem .8rem}
+.btn{font:700 .9375rem var(--sans);min-height:48px;padding:.75rem 1.6rem;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--w);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:3px 3px 0 var(--gold);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--gold)}
+.btn.ghost{background:var(--w);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.tplbanner{background:var(--ink);color:var(--w);font:.8125rem/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:center;padding:.25rem 1rem}
+.tplbanner a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--pale);font-weight:700}
+.tplbanner a:focus-visible,footer a:focus-visible,.craft :focus-visible{outline-color:var(--pale)}
+.hd{position:sticky;top:0;z-index:20;background:var(--s1);border-bottom:2px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;gap:.75rem;min-height:72px;position:relative}
+.brand{font-size:1.5rem;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.6rem;min-height:44px}
+.brand small{font:700 .6875rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--w);border:2px solid var(--ink);border-top:0;border-radius:0 0 18px 18px;padding:.5rem 1.25rem 1rem}
+.nav.open{display:block}
+.nav a{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none;border-bottom:1px dashed var(--mut)}
+.nav a:hover{color:var(--deep)}
+.tog,.lg button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:var(--w);color:var(--ink);font:700 .8125rem var(--sans);cursor:pointer}
+.tog{border-radius:12px;display:flex;align-items:center;justify-content:center}
+.lg{display:flex}
+.lg button:first-child{border-radius:99px 0 0 99px}
+.lg button:last-child{border-radius:0 99px 99px 0;border-left:0}
+.lg button[aria-pressed=true]{background:var(--ink);color:var(--w)}
+@media(min-width:820px){.tog{display:none}.nav{display:flex;position:static;border:0;background:none;padding:0;gap:.25rem}.nav a{border:0;padding:0 1rem;border-radius:99px}.nav a:hover{background:var(--s2)}}
+.hero{padding:3rem 0 4rem;background:var(--s1)}
+.hero .g{display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.75rem,10vw,5.5rem);line-height:1;letter-spacing:-.02em;margin:1.25rem 0}
+.hero h1 em{color:var(--deep)}
+.hero .lede{font-size:1.2rem;max-width:32rem;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.art{position:relative;max-width:400px;margin-inline:auto;width:100%}
+.arch{border:2px solid var(--ink);border-radius:999px 999px 20px 20px;overflow:hidden;background:var(--pale);box-shadow:8px 8px 0 var(--gold)}
+.arch svg{width:100%;height:auto}
+.stk{position:absolute;right:-.5rem;bottom:2rem;width:112px;height:112px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;font:700 .8125rem/1.2 var(--serif);padding:.75rem;transform:rotate(-10deg)}
+@media(min-width:900px){.hero .g{grid-template-columns:1.2fr 1fr;gap:4rem}}
+.vals{background:var(--s2);border-block:2px solid var(--ink)}
+.vals ul{display:grid}
+.vals li{padding:1.5rem 0;border-top:1.5px dashed var(--mut)}
+.vals li:first-child{border:0}
+.vals h3{font-size:1.25rem}
+.vals p{font-size:.9375rem}
+@media(min-width:760px){.vals ul{grid-template-columns:repeat(3,1fr)}.vals li{border:0;border-left:1.5px dashed var(--mut);padding:2rem 1.5rem}.vals li:first-child{border-left:0;padding-left:0}}
+.sec{padding:4.5rem 0}
+.sh{margin-bottom:2.5rem}
+.sh h2{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin-top:.75rem;letter-spacing:-.01em}
+.craft{background:var(--ink);color:var(--w)}
+.craft .k{color:var(--pale);border-color:var(--pale)}
+.steps{display:grid;gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;border:1.5px solid #6B6B6B;border-radius:18px;padding:1.5rem}
+.steps li::before{content:counter(s,decimal-leading-zero);font:700 2.5rem/1 var(--serif);color:var(--gold);display:block;margin-bottom:.75rem}
+.steps h3{font-size:1.5rem}
+.steps p{color:var(--bd)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}.steps li:nth-child(2){margin-top:2rem}.steps li:nth-child(3){margin-top:4rem}}
+.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.fl button{min-height:44px;padding:.4rem 1.2rem;border:2px solid var(--ink);border-radius:99px;background:var(--w);color:var(--ink);font:700 .875rem var(--sans);cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--ink);color:var(--w)}
+.menu{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.it{background:var(--w);border:2px solid var(--ink);border-radius:20px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.it[hidden]{display:none}
+.pic{background:var(--s2);border-radius:999px 999px 12px 12px;padding:1rem 0 .5rem}
+.pic svg{width:96px;height:96px;margin:auto}
+.it h3{font-size:1.25rem;line-height:1.2}
+.it p{font-size:.9375rem;color:var(--mut);flex:1}
+.pr{align-self:flex-start;background:var(--gold);border-radius:99px;padding:.15rem .8rem;font-weight:700}
+.note{margin-top:1.5rem;font-size:.875rem;color:var(--mut)}
+.visit{background:var(--s2);border-top:2px solid var(--ink)}
+.visit .cols,.lo{display:grid;gap:2.5rem}
+.visit address{font:700 1.5rem/1.35 var(--serif);margin:.5rem 0 1.5rem}
+.hrs{width:100%;border-collapse:collapse;margin:.5rem 0 1.5rem}
+.hrs th,.hrs td{text-align:left;padding:.65rem 0;border-bottom:1.5px dashed var(--mut);font-weight:400}
+.hrs td{text-align:right;font-weight:700}
+.lb{font:700 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.map{position:relative;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--w)}
+.map svg{width:100%;height:auto}
+.map figcaption{position:absolute;left:.75rem;bottom:.75rem;background:var(--ink);color:var(--w);font:700 .75rem var(--sans);padding:.3rem .8rem;border-radius:99px}
+@media(min-width:900px){.visit .cols,.lo{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}}
+.card{background:var(--pale);border:2px dashed var(--deep);border-radius:24px;padding:1.5rem}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+.stamps li{background:var(--w);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;opacity:.35;border:1.5px dashed var(--mut)}
+.stamps li.on{opacity:1;border:2px solid var(--ink);animation:pop .3s ease}
+.stamps svg{width:70%;height:70%}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+#cnt{font-weight:700}
+.lo p+p{margin-top:1rem}
+footer{background:var(--ink);color:var(--w);padding:3rem 0 2rem;font-size:.9375rem}
+footer .big{font:700 2.25rem/1 var(--serif);margin-bottom:1rem}
+footer p{max-width:40rem;color:var(--bd)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--pale)}
+dialog{border:2px solid var(--ink);border-radius:24px;padding:0;max-width:min(32rem,calc(100% - 2rem));width:100%;background:var(--w);color:var(--ink);box-shadow:8px 8px 0 var(--gold)}
+dialog::backdrop{background:rgba(43,43,43,.6)}
+.dg{padding:1.75rem}
+.dg h2{font-size:1.9rem;line-height:1.1;margin:.75rem 0 1rem}
+.dg li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1.5px dashed var(--mut)}
+.dg li span:last-child{font-weight:700}
+.dg .btn{margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="tplbanner" role="note"><span data-i18n="banner">Fictional website template / Sample data</span><a href="../index.html#templates" data-i18n="back">Back to KS Creative</a></div><header class="hd"><div class="wrap"><a class="brand" href="#top"><svg width="28" height="34" viewBox="0 0 28 34" fill="none" stroke="#8A5A12" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 33V6M14 10c-5-1-7-4-7-7 5 0 7 3 7 7zM14 10c5-1 7-4 7-7-5 0-7 3-7 7zM14 19c-5-1-7-4-7-7 5 0 7 3 7 7zM14 19c5-1 7-4 7-7-5 0-7 3-7 7z"/></svg>Tepung Api <small data-i18n="brand_sub">Bakehouse</small></a>
+<nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav_aria"><a href="#craft" data-i18n="nav_craft">Craft</a>
+<a href="#menu" data-i18n="nav_menu">Menu</a>
+<a href="#visit" data-i18n="nav_visit">Visit</a>
+<a href="#loyalty" data-i18n="nav_loyalty">Loyalty</a>
+</nav><div class="lg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="ms" aria-pressed="false">BM</button>
+</div><button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="tog_aria"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><main id="top"><section class="hero"><div class="wrap g"><div><span class="k" data-i18n="k_hero">Small-batch bakehouse</span>
+<h1 data-i18n-html="h1">Slow dough, <em>warm hands.</em></h1>
+<p class="lede" data-i18n="lede">Tepung Api is a fictional bakehouse: long-fermented loaves, butter pastry and a short list of good coffee, all baked before the town wakes up.</p>
+<div class="cta"><button type="button" class="btn" id="open" data-i18n="cta">See today's bake</button>
+<a class="btn ghost" href="#menu" data-i18n="cta2">Browse the menu</a>
+</div></div><div class="art"><div class="arch"><svg viewBox="0 0 400 480" role="img" aria-label="A scored sourdough loaf on a wooden board with wheat stalks" data-i18n-aria="art_aria">
+<circle cx="200" cy="190" r="92" fill="#E3A75B"/>
+<g stroke="#8A5A12" stroke-width="3" stroke-linecap="round"><path d="M200 60v22M110 100l14 16M290 100l-14 16M72 190h22M306 190h22"/></g>
+<path d="M0 400h400v80H0z" fill="#EFEAE0"/>
+<rect x="60" y="380" width="280" height="34" rx="10" fill="#8A5A12" stroke="#2B2B2B" stroke-width="3"/>
+<path d="M110 380c-10-70 30-120 90-120s100 50 90 120z" fill="#E3A75B" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M150 372c-6-40 4-70 20-90M200 372c-4-40-2-80 6-100M250 372c6-40 4-70-8-92" fill="none" stroke="#F3E3C8" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 372c-6-40 4-70 20-90M200 372c-4-40-2-80 6-100M250 372c6-40 4-70-8-92" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<g fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"><path d="M40 420c4-90 8-150 4-220M360 420c-4-90-8-150-4-220"/></g>
+<g fill="#F3E3C8" stroke="#2B2B2B" stroke-width="2.5"><ellipse cx="44" cy="200" rx="8" ry="16"/><ellipse cx="36" cy="232" rx="8" ry="16" transform="rotate(-18 36 232)"/><ellipse cx="54" cy="232" rx="8" ry="16" transform="rotate(18 54 232)"/><ellipse cx="356" cy="200" rx="8" ry="16"/><ellipse cx="364" cy="232" rx="8" ry="16" transform="rotate(18 364 232)"/><ellipse cx="346" cy="232" rx="8" ry="16" transform="rotate(-18 346 232)"/></g>
+</svg></div><div class="stk" aria-hidden="true"><span data-i18n="stk">Fresh from the oven</span></div></div></div></section><section class="vals" aria-label="Values" data-i18n-aria="vals_aria"><div class="wrap"><ul><li><h3 data-i18n="v1h">Long ferment</h3><p data-i18n="v1p">Every dough rests for a full day.</p></li><li><h3 data-i18n="v2h">Stone-milled flour</h3><p data-i18n="v2p">Grain from an imaginary mill down the road.</p></li><li><h3 data-i18n="v3h">Out at six</h3><p data-i18n="v3p">The first trays leave the oven at dawn.</p></li></ul></div></section><section class="sec craft" id="craft"><div class="wrap"><div class="sh"><span class="k" data-i18n="cr_k">Our craft</span><h2 data-i18n="cr_h">From dough to door</h2></div><ol class="steps"><li><h3 data-i18n="s1h">Mix</h3><p data-i18n="s1p">Flour, water and salt, folded by hand with a spoonful of old starter.</p></li><li><h3 data-i18n="s2h">Rest</h3><p data-i18n="s2p">A slow night in the cool, where the flavour and the crumb are made.</p></li><li><h3 data-i18n="s3h">Bake</h3><p data-i18n="s3p">A hot stone oven, a splash of steam and a crust that crackles as it cools.</p></li></ol></div></section><section class="sec" id="menu"><div class="wrap"><div class="sh"><span class="k" data-i18n="mn_k">Menu</span><h2 data-i18n="mn_h">The bake list</h2></div><div class="fl" role="group" aria-label="Filter the menu" data-i18n-aria="fl_aria"><button type="button" data-cat="all" aria-pressed="true" data-i18n="c_all">All</button>
+<button type="button" data-cat="bread" aria-pressed="false" data-i18n="c_bread">Bread</button>
+<button type="button" data-cat="pastry" aria-pressed="false" data-i18n="c_pastry">Pastry</button>
+<button type="button" data-cat="sweet" aria-pressed="false" data-i18n="c_sweet">Sweet</button>
+<button type="button" data-cat="drinks" aria-pressed="false" data-i18n="c_drinks">Drinks</button>
+</div><ul class="menu" id="list"></ul><p class="note" data-i18n="mn_note">Sample data: prices are made up and nothing here can be ordered.</p>
+</div></section><section class="sec visit" id="visit"><div class="wrap cols"><div><span class="k" data-i18n="vs_k">Visit</span>
+<h2 style="font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:.75rem 0 1.5rem" data-i18n="vs_h">Find the bakehouse</h2>
+<span class="lb" data-i18n="vs_addr">Address</span>
+<address data-i18n-html="addr">Lorong Gandum 3,<br>Pekan Contoh</address>
+<span class="lb" data-i18n="vs_hrs">Opening hours</span>
+<table class="hrs"><tbody><tr><th scope="row" data-i18n="d1">Tuesday to Saturday</th><td>07:00 to 16:00</td></tr><tr><th scope="row" data-i18n="d2">Sunday</th><td>07:00 to 13:00</td></tr><tr><th scope="row" data-i18n="d3">Monday</th><td data-i18n="d3v">Closed</td></tr></tbody></table><p data-i18n="dir">Directions: look for the tall chimney behind the old rice shop, then follow the smell of warm bread. The blue door is ours.</p>
+</div><figure class="map"><svg viewBox="0 0 600 440" role="img" aria-label="Sketch map" data-i18n-aria="map_aria">
+<rect width="600" height="440" fill="#fff"/>
+<path d="M0 300C150 260 300 340 600 280V340C300 400 150 320 0 360z" fill="#F3E3C8" stroke="#2B2B2B" stroke-width="2"/>
+<path d="M300 0C290 90 330 160 300 300" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-dasharray="3 8"/>
+<g fill="#EFEAE0" stroke="#2B2B2B" stroke-width="2"><rect x="40" y="50" width="180" height="120" rx="10"/><rect x="380" y="40" width="170" height="110" rx="10"/><rect x="360" y="190" width="190" height="70" rx="10"/></g>
+<rect x="60" y="190" width="200" height="60" rx="10" fill="#E3A75B" stroke="#2B2B2B" stroke-width="3"/>
+<path d="M110 190v-50h24v50" fill="#8A5A12" stroke="#2B2B2B" stroke-width="2"/>
+<rect x="150" y="214" width="30" height="36" rx="4" fill="#fff" stroke="#2B2B2B" stroke-width="2"/>
+<g fill="#8A5A12" stroke="#2B2B2B" stroke-width="2"><circle cx="470" cy="340" r="18"/><circle cx="510" cy="360" r="14"/></g>
+<path d="M165 140c-14-16-18-24-18-32a18 18 0 0 1 36 0c0 8-4 16-18 32z" fill="#2B2B2B"/><circle cx="165" cy="108" r="7" fill="#E3A75B"/>
+</svg>
+<figcaption data-i18n="map_cap">Sample sketch, not a real place</figcaption>
+</figure></div></section><section class="sec" id="loyalty"><div class="wrap lo"><div><span class="k" data-i18n="ly_k">Loyalty demo</span>
+<h2 style="font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:.75rem 0 1.5rem" data-i18n="ly_h">The bread card</h2>
+<p data-i18n="ly_p">Collect eight punches and the next loaf is on the house. That is how it would work in a real bakery.</p>
+<p data-i18n="ly_p2">This is a sample: the punches live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.</p>
+</div><div class="card"><ul class="stamps" id="stamps" aria-hidden="true"></ul><div class="btns"><button type="button" class="btn" id="add" data-i18n="ly_add">Punch the card</button>
+<button type="button" class="btn ghost" id="reset" data-i18n="ly_reset">Start over</button>
+<span id="cnt" role="status" aria-live="polite"></span>
+</div></div></div></section></main><footer><div class="wrap"><div class="big">Tepung Api</div><p data-i18n="ft">Fictional website template / Sample data. Tepung Api is not a real bakery, and every name, price and address is made up.</p>
+<a href="../index.html#templates" data-i18n="back">Back to KS Creative</a>
+</div></footer><dialog id="dlg" aria-labelledby="dt"><div class="dg"><span class="k" data-i18n="dg_k">Sample only</span>
+<h2 id="dt" data-i18n="dg_h">Today's bake</h2>
+<p data-i18n="dg_p">This is a sample website for a fictional bakery. No orders are taken and nothing is sent anywhere.</p>
+<ul style="margin-top:1rem" id="hl"></ul><button type="button" class="btn" id="close" data-i18n="dg_x">Close</button>
+</div></dialog><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="s-boule" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 44c-2-20 12-32 24-32s26 12 24 32z" fill="var(--f,#E3A75B)"/><path d="M22 42c-3-10 0-18 6-22M34 42c-2-10 0-18 5-22" stroke="#fff" stroke-width="4"/></g>
+<g id="s-oval" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="34" rx="26" ry="14" fill="var(--f,#8A5A12)"/><path d="M18 30l6 8M30 28l6 10M42 30l6 8" stroke="#F3E3C8" stroke-width="3"/></g>
+<g id="s-croissant" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 42c0-14 10-24 26-24s26 10 26 24c-6 2-9-2-12-2-5 0-8 6-14 6s-9-6-14-6c-3 0-6 4-12 2z" fill="#E3A75B"/><path d="M22 21l4 20M32 18v26M42 21l-4 20"/></g>
+<g id="s-swirl" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="24" fill="#E3A75B"/><path d="M32 32m0-4a4 4 0 1 1-4 4a9 9 0 1 1 9 9a14 14 0 1 1-14-14" stroke="#F3E3C8" stroke-width="4"/></g>
+<g id="s-danish" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6l26 26-26 26L6 32z" fill="#E3A75B"/><circle cx="32" cy="32" r="9" fill="#F3E3C8"/><circle cx="32" cy="32" r="3.5" fill="#8A5A12"/></g>
+<g id="s-cookie" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="24" fill="#F3E3C8"/><path d="M22 24h.1M40 22h.1M28 38h.1M42 38h.1M32 30h.1" stroke-width="6" stroke="#8A5A12"/></g>
+<g id="s-tart" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30h48l-5 20H13z" fill="#F3E3C8"/><path d="M12 30c0-10 40-10 40 0" fill="#8A5A12"/><path d="M20 40v6M32 40v6M44 40v6"/></g>
+<g id="s-cup" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24h34v12a17 17 0 0 1-34 0z" fill="#fff"/><path d="M46 28h4a6 6 0 0 1 0 12h-6"/><path d="M18 28h22v4H18z" fill="var(--f,#8A5A12)"/><path d="M24 18c-3-3 3-5 0-8M34 18c-3-3 3-5 0-8"/></g>
+<g id="s-glass" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12h32l-4 44H20z" fill="#fff"/><path d="M18 26h28l-2.5 30h-23z" fill="var(--f,#E3A75B)"/><rect x="24" y="32" width="9" height="9" fill="#fff" opacity=".8"/><path d="M40 6l-4 28"/></g>
+</defs></svg>
+<script>
+var I18N={en:{
+banner:'Fictional website template / Sample data',back:'Back to KS Creative',brand_sub:'Bakehouse',nav_aria:'Main navigation',tog_aria:'Toggle navigation',
+nav_craft:'Craft',nav_menu:'Menu',nav_visit:'Visit',nav_loyalty:'Loyalty',
+k_hero:'Small-batch bakehouse',h1:'Slow dough, <em>warm hands.</em>',
+lede:'Tepung Api is a fictional bakehouse: long-fermented loaves, butter pastry and a short list of good coffee, all baked before the town wakes up.',
+cta:'See today\'s bake',cta2:'Browse the menu',art_aria:'A scored sourdough loaf on a wooden board with wheat stalks',stk:'Fresh from the oven',vals_aria:'Our values',
+v1h:'Long ferment',v1p:'Every dough rests for a full day.',v2h:'Stone-milled flour',v2p:'Grain from an imaginary mill down the road.',v3h:'Out at six',v3p:'The first trays leave the oven at dawn.',
+cr_k:'Our craft',cr_h:'From dough to door',s1h:'Mix',s1p:'Flour, water and salt, folded by hand with a spoonful of old starter.',s2h:'Rest',s2p:'A slow night in the cool, where the flavour and the crumb are made.',s3h:'Bake',s3p:'A hot stone oven, a splash of steam and a crust that crackles as it cools.',
+mn_k:'Menu',mn_h:'The bake list',fl_aria:'Filter the menu',c_all:'All',c_bread:'Bread',c_pastry:'Pastry',c_sweet:'Sweet',c_drinks:'Drinks',
+mn_note:'Sample data: prices are made up and nothing here can be ordered.',
+vs_k:'Visit',vs_h:'Find the bakehouse',vs_addr:'Address',addr:'Lorong Gandum 3,<br>Pekan Contoh',vs_hrs:'Opening hours',
+d1:'Tuesday to Saturday',d2:'Sunday',d3:'Monday',d3v:'Closed',
+dir:'Directions: look for the tall chimney behind the old rice shop, then follow the smell of warm bread. The blue door is ours.',
+map_aria:'Hand-drawn sample map with a pin on the bakehouse',map_cap:'Sample sketch, not a real place',
+ly_k:'Loyalty demo',ly_h:'The bread card',ly_p:'Collect eight punches and the next loaf is on the house. That is how it would work in a real bakery.',
+ly_p2:'This is a sample: the punches live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.',
+ly_add:'Punch the card',ly_reset:'Start over',ly_n:' of 8 punches',ly_done:'Card complete. In a real bakery, a free loaf.',
+ft:'Fictional website template / Sample data. Tepung Api is not a real bakery, and every name, price and address is made up.',
+dg_k:'Sample only',dg_h:'Today\'s bake',dg_p:'This is a sample website for a fictional bakery. No orders are taken and nothing is sent anywhere.',dg_x:'Close',
+title:'Tepung Api | Artisan bakehouse (sample)'},
+ms:{
+banner:'Templat laman web fiksyen / Data contoh',back:'Kembali ke KS Creative',brand_sub:'Rumah roti',nav_aria:'Navigasi utama',tog_aria:'Togol navigasi',
+nav_craft:'Kraf',nav_menu:'Menu',nav_visit:'Lawat',nav_loyalty:'Kesetiaan',
+k_hero:'Rumah roti kelompok kecil',h1:'Doh perlahan, <em>tangan hangat.</em>',
+lede:'Tepung Api ialah rumah roti fiksyen: roti peram panjang, pastri mentega dan senarai kopi yang ringkas, semuanya dibakar sebelum pekan bangun.',
+cta:'Lihat bakar hari ini',cta2:'Layari menu',art_aria:'Sebuku roti sourdough berhiris di atas papan kayu dengan batang gandum',stk:'Baru keluar oven',vals_aria:'Nilai kami',
+v1h:'Peram panjang',v1p:'Setiap doh direhatkan sehari penuh.',v2h:'Tepung kisar batu',v2p:'Bijirin dari kilang rekaan di hujung jalan.',v3h:'Siap jam enam',v3p:'Dulang pertama keluar dari oven waktu subuh.',
+cr_k:'Kraf kami',cr_h:'Dari doh ke pintu',s1h:'Uli',s1p:'Tepung, air dan garam, dilipat dengan tangan bersama sesudu pengasas lama.',s2h:'Rehat',s2p:'Satu malam perlahan di tempat sejuk, di mana rasa dan isi roti terbentuk.',s3h:'Bakar',s3p:'Oven batu panas, sedikit wap dan kerak yang berderak apabila sejuk.',
+mn_k:'Menu',mn_h:'Senarai bakar',fl_aria:'Tapis menu',c_all:'Semua',c_bread:'Roti',c_pastry:'Pastri',c_sweet:'Manis',c_drinks:'Minuman',
+mn_note:'Data contoh: harga adalah rekaan dan tiada apa di sini boleh dipesan.',
+vs_k:'Lawat',vs_h:'Cari rumah roti',vs_addr:'Alamat',addr:'Lorong Gandum 3,<br>Pekan Contoh',vs_hrs:'Waktu operasi',
+d1:'Selasa hingga Sabtu',d2:'Ahad',d3:'Isnin',d3v:'Tutup',
+dir:'Arah tuju: cari serombong tinggi di belakang kedai beras lama, kemudian ikut bau roti hangat. Pintu biru itu milik kami.',
+map_aria:'Peta contoh lukisan tangan dengan pin pada rumah roti',map_cap:'Lakaran contoh, bukan tempat sebenar',
+ly_k:'Demo kesetiaan',ly_h:'Kad roti',ly_p:'Kumpul lapan tebukan dan sebuku roti seterusnya percuma. Begitulah cara ia berfungsi di rumah roti sebenar.',
+ly_p2:'Ini contoh sahaja: tebukan hanya wujud dalam halaman ini, tiada apa dikumpul atau disimpan, dan ia hilang apabila anda muat semula. Tiada pendaftaran dan tiada pesanan.',
+ly_add:'Tebuk kad',ly_reset:'Mula semula',ly_n:' daripada 8 tebukan',ly_done:'Kad penuh. Di rumah roti sebenar, sebuku roti percuma.',
+ft:'Templat laman web fiksyen / Data contoh. Tepung Api bukan rumah roti sebenar, dan setiap nama, harga dan alamat adalah rekaan.',
+dg_k:'Contoh sahaja',dg_h:'Bakar hari ini',dg_p:'Ini laman web contoh untuk rumah roti fiksyen. Tiada pesanan diambil dan tiada apa dihantar ke mana-mana.',dg_x:'Tutup',
+title:'Tepung Api | Rumah roti artisan (contoh)'}};
+var ITEMS=[
+['bread','boule','','RM14.00',['Country Sourdough','Sourdough Kampung'],['Open crumb, blistered crust, 24 hour ferment.','Isi terbuka, kerak melepuh, peram 24 jam.']],
+['bread','oval','','RM16.00',['Seeded Rye','Rai Berbiji'],['Dense, malty and packed with toasted seeds.','Padat, berempah malt dan penuh biji panggang.']],
+['bread','boule','#F3E3C8','RM9.00',['Milk Bun Four-Pack','Roti Susu Empat Biji'],['Soft, pillowy and lightly sweet.','Lembut, gebu dan sedikit manis.']],
+['pastry','croissant','','RM9.00',['Butter Croissant','Croissant Mentega'],['Thirty layers, baked until deep gold.','Tiga puluh lapisan, dibakar hingga keemasan.']],
+['pastry','swirl','','RM9.50',['Cinnamon Knot','Simpul Kayu Manis'],['Twisted dough, cinnamon sugar and a glaze.','Doh berpintal, gula kayu manis dan sapuan gula.']],
+['pastry','danish','','RM10.00',['Pandan Kaya Danish','Danish Kaya Pandan'],['Flaky pastry around a spoon of pandan kaya.','Pastri berkeping dengan sesudu kaya pandan.']],
+['sweet','cookie','','RM6.00',['Brown Butter Cookie','Biskut Mentega Perang'],['Chewy middle, crisp edge, sea salt.','Tengah kenyal, tepi rangup, garam laut.']],
+['sweet','tart','','RM11.00',['Gula Melaka Tart','Tart Gula Melaka'],['Buttery shell and a dark palm sugar filling.','Kulit berbuah mentega dan inti gula melaka pekat.']],
+['sweet','cookie','#E3A75B','RM7.50',['Banana Walnut Slice','Hirisan Pisang Walnut'],['Moist banana cake with toasted walnuts.','Kek pisang lembap dengan walnut panggang.']],
+['drinks','cup','','RM11.00',['Flat White','Flat White'],['Double shot with silky steamed milk.','Dua syot dengan susu kukus yang licin.']],
+['drinks','cup','#E3A75B','RM12.00',['Oat Latte','Latte Oat'],['Espresso, oat milk and a pinch of cinnamon.','Espresso, susu oat dan secubit kayu manis.']],
+['drinks','glass','','RM7.00',['Iced Barley Tea','Teh Barli Ais'],['Roasted barley, lightly sweet, over ice.','Barli panggang, sedikit manis, bersama ais.']]
+];
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var lang='en',cat='all',n=0,TOP=8;
+var list=$('#list'),hl=$('#hl'),cnt=$('#cnt'),st=$('#stamps');
+function t(k){return I18N[lang][k]}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderMenu(){
+var i=lang==='en'?0:1;
+list.innerHTML=ITEMS.map(function(x){
+return '<li class="it" data-cat="'+x[0]+'"'+(cat==='all'||cat===x[0]?'':' hidden')+'><div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"'+(x[2]?' style="--f:'+x[2]+'"':'')+'><use href="#s-'+x[1]+'"/></svg></div><h3>'+esc(x[4][i])+'</h3><p>'+esc(x[5][i])+'</p><span class="pr">'+x[3]+'</span></li>';
+}).join('');
+hl.innerHTML=[0,3,7,9].map(function(k){var x=ITEMS[k];return '<li><span>'+esc(x[4][i])+'</span><span>'+x[3]+'</span></li>'}).join('');
+}
+function renderStamps(){
+var h='';
+for(var k=1;k<=TOP;k++)h+='<li'+(k<=n?' class="on"':'')+'><svg viewBox="0 0 64 64"><use href="#s-boule"/></svg></li>';
+st.innerHTML=h;
+cnt.textContent=n+t('ly_n')+(n===TOP?'. '+t('ly_done'):'');
+$('#add').disabled=n>=TOP;
+}
+function setLang(l){
+lang=l;document.documentElement.lang=l;document.title=t('title');
+$$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+$$('[data-i18n-html]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-i18n-html'))});
+$$('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+$$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
+renderMenu();renderStamps();
+}
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+$$('.fl button').forEach(function(b){b.addEventListener('click',function(){
+cat=b.getAttribute('data-cat');
+$$('.fl button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+$$('.it').forEach(function(li){li.hidden=!(cat==='all'||li.getAttribute('data-cat')===cat)});
+})});
+var nav=$('#nav'),tog=$('#tog');
+function navSet(o){nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)}
+tog.addEventListener('click',function(){navSet(tog.getAttribute('aria-expanded')!=='true')});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')navSet(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tog.getAttribute('aria-expanded')==='true'){navSet(false);tog.focus()}});
+var dlg=$('#dlg'),opener=$('#open');
+opener.addEventListener('click',function(){dlg.showModal()});
+$('#close').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('close',function(){opener.focus()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+$('#add').addEventListener('click',function(){if(n<TOP){n++;renderStamps()}});
+$('#reset').addEventListener('click',function(){n=0;renderStamps();$('#add').focus()});
+setLang('en');
+})();
+</script>
+</body>
+</html>

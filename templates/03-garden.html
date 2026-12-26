@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taman Sarapan | Botanical brunch (sample)</title>
+<meta name="description" content="Fictional website template with sample data: Taman Sarapan, a botanical brunch garden cafe.">
+<style>:root{--w:#fff;--s1:#F5F3EE;--s2:#EFEAE0;--ink:#2B2B2B;--mut:#6B6B6B;--bd:#E6E2DA;--gold:#E3A75B;--pale:#F3E3C8;--deep:#8A5A12;--g:#3F5B3A;--g2:#DCE5D3;--serif:Georgia,'Palatino Linotype',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--w);color:var(--ink);font:1.0625rem/1.7 var(--sans);overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+section{scroll-margin-top:90px}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:400}
+.k{font:600 .75rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.btn{font:600 .9375rem var(--sans);min-height:48px;padding:.75rem 1.75rem;border:1.5px solid var(--g);border-radius:12px 28px 12px 28px;background:var(--g);color:var(--w);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--g)}
+.btn.ghost:hover{background:var(--g);color:var(--w);border-color:var(--g)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tplbanner{background:var(--g);color:var(--w);font:.8125rem/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:center;padding:.25rem 1rem}
+.tplbanner a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--w);font-weight:600}
+.tplbanner a:focus-visible,footer a:focus-visible,.dark :focus-visible{outline-color:var(--pale)}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd)}
+.hd .wrap{display:flex;align-items:center;gap:.75rem;min-height:68px;position:relative}
+.brand{font-size:1.5rem;font-style:italic;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.5rem;min-height:44px;color:var(--g)}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--w);border-bottom:1px solid var(--bd);padding:.5rem 1.25rem 1rem}
+.nav.open{display:block}
+.nav a{display:flex;align-items:center;min-height:48px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--bd)}
+.nav a:hover{color:var(--g)}
+.tog,.lg button{min-width:44px;min-height:44px;border:1.5px solid var(--g);background:var(--w);color:var(--g);font:600 .8125rem var(--sans);cursor:pointer}
+.tog{border-radius:12px 20px 12px 20px;display:flex;align-items:center;justify-content:center}
+.lg{display:flex}
+.lg button:first-child{border-radius:12px 0 0 12px}
+.lg button:last-child{border-radius:0 12px 12px 0;border-left:0}
+.lg button[aria-pressed=true]{background:var(--g);color:var(--w)}
+@media(min-width:820px){.tog{display:none}.nav{display:flex;position:static;border:0;background:none;padding:0;gap:1.75rem}.nav a{border:0}}
+.hero{background:linear-gradient(var(--g2),var(--w));text-align:center;padding:3rem 0 4rem}
+.wreath{width:min(300px,72vw);margin:0 auto 1.5rem}
+.hero h1{font-size:clamp(2.75rem,10vw,5.5rem);line-height:1;letter-spacing:-.02em;margin:.75rem 0 1.25rem;color:var(--g)}
+.hero h1 em{color:var(--deep)}
+.hero .lede{max-width:34rem;margin:0 auto 2rem;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.sec{padding:4.5rem 0}
+.sh{text-align:center;margin-bottom:2.5rem}
+.sh h2{font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;margin-top:.5rem}
+.sh svg{margin:1rem auto 0}
+.day{display:grid;gap:1.25rem}
+.day li{background:var(--s1);border-radius:60px 60px 16px 16px;padding:2rem 1.5rem;text-align:center}
+.day svg{margin:0 auto .75rem}
+.day h3{font-size:1.5rem;font-style:italic}
+.day b{display:block;font:600 .8125rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--deep);margin-bottom:.5rem}
+.day p{font-size:.9375rem;color:var(--mut)}
+@media(min-width:760px){.day{grid-template-columns:repeat(3,1fr)}.day li:nth-child(2){margin-top:2rem}}
+.fl{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2.5rem}
+.fl button{min-height:44px;padding:.4rem 1.3rem;border:1.5px solid var(--g);border-radius:12px 24px 12px 24px;background:var(--w);color:var(--g);font:600 .875rem var(--sans);cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--g);color:var(--w)}
+.menu{display:grid;column-gap:4rem}
+.it{display:grid;grid-template-columns:56px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px dotted var(--mut)}
+.it[hidden]{display:none}
+.it svg{width:56px;height:56px;background:var(--g2);border-radius:50% 50% 50% 8px;padding:5px}
+.it .r{display:flex;align-items:baseline;gap:.5rem}
+.it h3{font-size:1.25rem;line-height:1.25}
+.it .ln{flex:1;border-bottom:1px dotted var(--mut);min-width:1rem;transform:translateY(-.3rem)}
+.it .pr{font-weight:600;white-space:nowrap}
+.it p{font-size:.9375rem;color:var(--mut)}
+@media(min-width:900px){.menu{grid-template-columns:1fr 1fr}}
+.note{text-align:center;margin-top:2rem;font-size:.875rem;color:var(--mut)}
+.dark{background:var(--g);color:var(--w)}
+.dark .k{color:var(--pale)}
+.dark .cols{display:grid;gap:2.5rem}
+.dark address{font:italic 1.6rem/1.35 var(--serif);margin:.5rem 0 1.5rem}
+.hrs{width:100%;border-collapse:collapse;margin:.5rem 0 1.5rem}
+.hrs th,.hrs td{text-align:left;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.35);font-weight:400}
+.hrs td{text-align:right;font-weight:600}
+.map{background:var(--w);border-radius:120px 120px 16px 16px;overflow:hidden;position:relative;color:var(--ink)}
+.map svg{width:100%;height:auto}
+.map figcaption{text-align:center;font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:.75rem;background:var(--pale)}
+@media(min-width:900px){.dark .cols{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}}
+.lo{display:grid;gap:2.5rem}
+.lo p+p{margin-top:1rem}
+.card{background:var(--s1);border:1.5px solid var(--g);border-radius:20px 60px 20px 60px;padding:1.75rem}
+.seeds{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+.seeds li{aspect-ratio:1;background:var(--w);border:1.5px dashed var(--mut);border-radius:50%;display:grid;place-items:center;filter:grayscale(1);opacity:.5}
+.seeds li.on{filter:none;opacity:1;border:1.5px solid var(--g);background:var(--g2);animation:pop .35s ease}
+.seeds svg{width:62%;height:62%}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+#cnt{font-weight:600}
+@media(min-width:900px){.lo{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}}
+footer{background:var(--ink);color:var(--w);padding:3rem 0 2rem;font-size:.9375rem;text-align:center}
+footer .big{font:italic 2.25rem/1 var(--serif);margin-bottom:1rem}
+footer p{max-width:38rem;margin:0 auto .5rem;color:var(--bd)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--pale)}
+dialog{border:1.5px solid var(--g);border-radius:20px 56px 20px 56px;padding:0;max-width:min(32rem,calc(100% - 2rem));width:100%;background:var(--w);color:var(--ink)}
+dialog::backdrop{background:rgba(43,43,43,.55)}
+.dg{padding:2rem}
+.dg h2{font-size:2rem;line-height:1.1;margin:.5rem 0 1rem;font-style:italic;color:var(--g)}
+.dg li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px dotted var(--mut)}
+.dg li span:last-child{font-weight:600}
+.dg .btn{margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="tplbanner" role="note"><span data-i18n="banner">Fictional website template / Sample data</span><a href="../index.html#templates" data-i18n="back">Back to KS Creative</a></div><header class="hd"><div class="wrap"><a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><use href="#leaf"/></svg>Taman Sarapan</a>
+<nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav_aria"><a href="#day" data-i18n="nav_day">Brunch</a>
+<a href="#menu" data-i18n="nav_menu">Menu</a>
+<a href="#visit" data-i18n="nav_visit">Visit</a>
+<a href="#loyalty" data-i18n="nav_loyalty">Loyalty</a>
+</nav><div class="lg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="ms" aria-pressed="false">BM</button>
+</div><button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="tog_aria"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><main id="top"><section class="hero"><div class="wrap"><svg class="wreath" viewBox="0 0 300 300" role="img" aria-label="A wreath of leaves around a fried egg on toast" data-i18n-aria="art_aria">
+<g id="ring"></g>
+<circle cx="150" cy="150" r="78" fill="#fff" stroke="#3F5B3A" stroke-width="2"/>
+<path d="M92 170c0-30 26-52 58-52s58 22 58 52c0 14-12 22-58 22s-58-8-58-22z" fill="#F3E3C8" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M112 150c4-14 16-20 30-18 12-6 30-2 36 10 10 6 8 20-6 22-14 6-36 6-48-2-8-2-14-6-12-12z" fill="#fff" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="150" cy="148" r="14" fill="#E3A75B" stroke="#2B2B2B" stroke-width="2.5"/>
+<path d="M200 118c8-10 18-12 24-8-4 10-14 12-24 8z" fill="#3F5B3A"/>
+</svg>
+<span class="k" data-i18n="k_hero">Botanical brunch garden</span>
+<h1 data-i18n-html="h1">Brunch, <em>in bloom.</em></h1>
+<p class="lede" data-i18n="lede">Taman Sarapan is a fictional garden cafe: eggs, greens and fruit from imaginary beds, served slowly under a canopy of ferns.</p>
+<div class="cta"><button type="button" class="btn" id="open" data-i18n="cta">Peek at brunch for two</button>
+<a class="btn ghost" href="#menu" data-i18n="cta2">See the menu</a>
+</div></div></section><section class="sec" id="day"><div class="wrap"><div class="sh"><span class="k" data-i18n="dy_k">From the garden</span><h2 data-i18n="dy_h">Three slow hours</h2></div><ul class="day"><li><svg width="48" height="48" viewBox="0 0 26 26" aria-hidden="true"><use href="#leaf"/></svg><b>09:00</b><h3 data-i18n="t1h">Early greens</h3><p data-i18n="t1p">Herb omelettes, grain bowls and a pot of mint tea while the dew dries.</p></li><li><svg width="48" height="48" viewBox="0 0 26 26" aria-hidden="true"><use href="#leaf"/></svg><b>11:00</b><h3 data-i18n="t2h">Long table</h3><p data-i18n="t2p">Sharing plates, toast with whipped ricotta and fruit from the morning pick.</p></li><li><svg width="48" height="48" viewBox="0 0 26 26" aria-hidden="true"><use href="#leaf"/></svg><b>14:00</b><h3 data-i18n="t3h">Golden hour</h3><p data-i18n="t3p">Cakes, cold drinks and a seat under the tallest fern.</p></li></ul></div></section><section class="sec" id="menu" style="background:var(--s1)"><div class="wrap"><div class="sh"><span class="k" data-i18n="mn_k">Menu</span><h2 data-i18n="mn_h">What is growing</h2></div><div class="fl" role="group" aria-label="Filter the menu" data-i18n-aria="fl_aria"><button type="button" data-cat="all" aria-pressed="true" data-i18n="c_all">All</button>
+<button type="button" data-cat="eggs" aria-pressed="false" data-i18n="c_eggs">Eggs</button>
+<button type="button" data-cat="bowls" aria-pressed="false" data-i18n="c_bowls">Bowls</button>
+<button type="button" data-cat="sweet" aria-pressed="false" data-i18n="c_sweet">Sweet</button>
+<button type="button" data-cat="drinks" aria-pressed="false" data-i18n="c_drinks">Drinks</button>
+</div><ul class="menu" id="list"></ul><p class="note" data-i18n="mn_note">Sample data: prices are made up and nothing here can be ordered.</p>
+</div></section><section class="sec dark" id="visit"><div class="wrap cols"><div><span class="k" data-i18n="vs_k">Visit</span>
+<h2 style="font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;margin:.5rem 0 1.5rem" data-i18n="vs_h">Find the garden</h2>
+<span class="k" data-i18n="vs_addr">Address</span>
+<address data-i18n-html="addr">Jalan Pakis 12,<br>Taman Contoh</address>
+<span class="k" data-i18n="vs_hrs">Opening hours</span>
+<table class="hrs"><tbody><tr><th scope="row" data-i18n="d1">Wednesday to Sunday</th><td>08:30 to 16:00</td></tr><tr><th scope="row" data-i18n="d2">Monday and Tuesday</th><td data-i18n="d2v">Closed</td></tr></tbody></table><p data-i18n="dir">Directions: enter through the green gate beside the flower stall, follow the stepping stones and the garden room is on your right.</p>
+</div><figure class="map"><svg viewBox="0 0 600 440" role="img" aria-label="Sample garden map" data-i18n-aria="map_aria">
+<rect width="600" height="440" fill="#fff"/>
+<path d="M0 340c150-30 300 20 600-20v120H0z" fill="#DCE5D3"/>
+<g fill="#F5F3EE" stroke="#3F5B3A" stroke-width="2"><rect x="50" y="120" width="140" height="100" rx="40"/><rect x="410" y="110" width="140" height="110" rx="40"/></g>
+<rect x="225" y="100" width="150" height="120" rx="60" fill="#F3E3C8" stroke="#8A5A12" stroke-width="3"/>
+<path d="M300 440c0-60 40-80 20-130s-30-50-20-90" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="#3F5B3A"><circle cx="100" cy="300" r="22"/><circle cx="500" cy="290" r="28"/><circle cx="440" cy="340" r="16"/></g>
+<path d="M300 190c-18-20-24-30-24-40a24 24 0 0 1 48 0c0 10-6 20-24 40z" fill="#2B2B2B"/><circle cx="300" cy="150" r="9" fill="#E3A75B"/>
+</svg>
+<figcaption data-i18n="map_cap">Sample map, not a real place</figcaption>
+</figure></div></section><section class="sec" id="loyalty"><div class="wrap lo"><div><span class="k" data-i18n="ly_k">Loyalty demo</span>
+<h2 style="font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;margin:.5rem 0 1.25rem" data-i18n="ly_h">The seed card</h2>
+<p data-i18n="ly_p">Plant six seeds and the next brunch drink is on the house. That is how it would work in a real cafe.</p>
+<p data-i18n="ly_p2">This is a sample: the seeds live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.</p>
+</div><div class="card"><ul class="seeds" id="stamps" aria-hidden="true"></ul><div class="btns"><button type="button" class="btn" id="add" data-i18n="ly_add">Plant a seed</button>
+<button type="button" class="btn ghost" id="reset" data-i18n="ly_reset">Start over</button>
+<span id="cnt" role="status" aria-live="polite"></span>
+</div></div></div></section></main><footer><div class="wrap"><div class="big">Taman Sarapan</div><p data-i18n="ft">Fictional website template / Sample data. Taman Sarapan is not a real cafe, and every name, price and address is made up.</p>
+<a href="../index.html#templates" data-i18n="back">Back to KS Creative</a>
+</div></footer><dialog id="dlg" aria-labelledby="dt"><div class="dg"><span class="k" data-i18n="dg_k">Sample only</span>
+<h2 id="dt" data-i18n="dg_h">Brunch for two</h2>
+<p data-i18n="dg_p">This is a sample website for a fictional cafe. No orders are taken and nothing is sent anywhere.</p>
+<ul style="margin-top:1rem" id="hl"></ul><button type="button" class="btn" id="close" data-i18n="dg_x">Close</button>
+</div></dialog><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="leaf"><path d="M3 23C3 10 10 3 23 3c0 13-7 20-20 20z" fill="#3F5B3A"/><path d="M5 21L18 8" stroke="#DCE5D3" stroke-width="1.6" fill="none"/></g>
+<g id="s-egg" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 30c0-12 10-18 22-18 14 0 22 8 20 20-2 12-14 20-26 18-10-2-16-8-16-20z" fill="#fff"/><circle cx="30" cy="30" r="9" fill="#E3A75B"/></g>
+<g id="s-toast" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 26a10 10 0 0 1 6-14c4-3 24-3 28 0a10 10 0 0 1 6 14v26H12z" fill="#F3E3C8"/><path d="M20 30h24v16H20z" fill="#3F5B3A"/><circle cx="32" cy="38" r="5" fill="#E3A75B"/></g>
+<g id="s-bowl" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 28h52c0 18-10 28-26 28S6 46 6 28z" fill="#fff"/><path d="M12 28c2-10 10-14 14-10 4-8 14-6 14 2 6-4 12 0 12 8z" fill="#3F5B3A"/><circle cx="44" cy="22" r="6" fill="#E3A75B"/></g>
+<g id="s-berry" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 30h44l-4 24H14z" fill="#fff"/><path d="M12 30c0-8 40-8 40 0" fill="#F3E3C8"/><circle cx="24" cy="22" r="6" fill="#8A5A12"/><circle cx="36" cy="20" r="6" fill="#E3A75B"/><circle cx="44" cy="26" r="5" fill="#3F5B3A"/></g>
+<g id="s-cake" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 52h48V30H8z" fill="#F3E3C8"/><path d="M8 38h48M8 30c4-8 10-8 12 0s8 8 12 0 10-8 12 0 8 8 12 0" fill="#fff"/><circle cx="32" cy="20" r="5" fill="#E3A75B"/><path d="M32 15v-6"/></g>
+<g id="s-cup" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26h34v10a17 17 0 0 1-34 0z" fill="#fff"/><path d="M44 30h4a6 6 0 0 1 0 12h-6"/><path d="M16 30h22v4H16z" fill="var(--f,#8A5A12)"/><path d="M22 20c-3-3 3-5 0-8M32 20c-3-3 3-5 0-8"/></g>
+<g id="s-glass" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 12h32l-4 44H20z" fill="#fff"/><path d="M18 26h28l-2.5 30h-23z" fill="var(--f,#E3A75B)"/><circle cx="28" cy="38" r="3"/><circle cx="36" cy="44" r="2.4"/><path d="M40 6l-4 28"/></g>
+</defs></svg>
+<script>
+var I18N={en:{
+banner:'Fictional website template / Sample data',back:'Back to KS Creative',nav_aria:'Main navigation',tog_aria:'Toggle navigation',
+nav_day:'Brunch',nav_menu:'Menu',nav_visit:'Visit',nav_loyalty:'Loyalty',
+art_aria:'A wreath of leaves around a fried egg on toast',k_hero:'Botanical brunch garden',h1:'Brunch, <em>in bloom.</em>',
+lede:'Taman Sarapan is a fictional garden cafe: eggs, greens and fruit from imaginary beds, served slowly under a canopy of ferns.',
+cta:'Peek at brunch for two',cta2:'See the menu',
+dy_k:'From the garden',dy_h:'Three slow hours',t1h:'Early greens',t1p:'Herb omelettes, grain bowls and a pot of mint tea while the dew dries.',t2h:'Long table',t2p:'Sharing plates, toast with whipped ricotta and fruit from the morning pick.',t3h:'Golden hour',t3p:'Cakes, cold drinks and a seat under the tallest fern.',
+mn_k:'Menu',mn_h:'What is growing',fl_aria:'Filter the menu',c_all:'All',c_eggs:'Eggs',c_bowls:'Bowls',c_sweet:'Sweet',c_drinks:'Drinks',
+mn_note:'Sample data: prices are made up and nothing here can be ordered.',
+vs_k:'Visit',vs_h:'Find the garden',vs_addr:'Address',addr:'Jalan Pakis 12,<br>Taman Contoh',vs_hrs:'Opening hours',
+d1:'Wednesday to Sunday',d2:'Monday and Tuesday',d2v:'Closed',
+dir:'Directions: enter through the green gate beside the flower stall, follow the stepping stones and the garden room is on your right.',
+map_aria:'Stylised sample garden map with a pin on the central glasshouse',map_cap:'Sample map, not a real place',
+ly_k:'Loyalty demo',ly_h:'The seed card',ly_p:'Plant six seeds and the next brunch drink is on the house. That is how it would work in a real cafe.',
+ly_p2:'This is a sample: the seeds live only in this page, nothing is collected or stored, and they vanish when you reload. There is no sign-up and no ordering.',
+ly_add:'Plant a seed',ly_reset:'Start over',ly_n:' of 6 seeds',ly_done:'Card in full bloom. In a real cafe, a free drink.',
+ft:'Fictional website template / Sample data. Taman Sarapan is not a real cafe, and every name, price and address is made up.',
+dg_k:'Sample only',dg_h:'Brunch for two',dg_p:'This is a sample website for a fictional cafe. No orders are taken and nothing is sent anywhere.',dg_x:'Close',
+title:'Taman Sarapan | Botanical brunch (sample)'},
+ms:{
+banner:'Templat laman web fiksyen / Data contoh',back:'Kembali ke KS Creative',nav_aria:'Navigasi utama',tog_aria:'Togol navigasi',
+nav_day:'Sarapan',nav_menu:'Menu',nav_visit:'Lawat',nav_loyalty:'Kesetiaan',
+art_aria:'Kalungan daun mengelilingi telur goreng di atas roti bakar',k_hero:'Taman sarapan botani',h1:'Sarapan, <em>berkembang.</em>',
+lede:'Taman Sarapan ialah kafe taman fiksyen: telur, sayur dan buah dari batas rekaan, dihidang perlahan di bawah naungan pakis.',
+cta:'Intai sarapan untuk dua',cta2:'Lihat menu',
+dy_k:'Dari taman',dy_h:'Tiga jam perlahan',t1h:'Sayur pagi',t1p:'Omelet herba, mangkuk bijirin dan seteko teh pudina sementara embun mengering.',t2h:'Meja panjang',t2p:'Hidangan berkongsi, roti bakar dengan ricotta putar dan buah dari petikan pagi.',t3h:'Waktu emas',t3p:'Kek, minuman sejuk dan tempat duduk di bawah pakis tertinggi.',
+mn_k:'Menu',mn_h:'Apa yang tumbuh',fl_aria:'Tapis menu',c_all:'Semua',c_eggs:'Telur',c_bowls:'Mangkuk',c_sweet:'Manis',c_drinks:'Minuman',
+mn_note:'Data contoh: harga adalah rekaan dan tiada apa di sini boleh dipesan.',
+vs_k:'Lawat',vs_h:'Cari taman kami',vs_addr:'Alamat',addr:'Jalan Pakis 12,<br>Taman Contoh',vs_hrs:'Waktu operasi',
+d1:'Rabu hingga Ahad',d2:'Isnin dan Selasa',d2v:'Tutup',
+dir:'Arah tuju: masuk melalui pintu pagar hijau di sebelah gerai bunga, ikut batu loncatan dan bilik taman berada di sebelah kanan anda.',
+map_aria:'Peta taman contoh bergaya dengan pin pada rumah kaca tengah',map_cap:'Peta contoh, bukan tempat sebenar',
+ly_k:'Demo kesetiaan',ly_h:'Kad benih',ly_p:'Tanam enam benih dan minuman sarapan seterusnya percuma. Begitulah cara ia berfungsi di kafe sebenar.',
+ly_p2:'Ini contoh sahaja: benih hanya wujud dalam halaman ini, tiada apa dikumpul atau disimpan, dan ia hilang apabila anda muat semula. Tiada pendaftaran dan tiada pesanan.',
+ly_add:'Tanam benih',ly_reset:'Mula semula',ly_n:' daripada 6 benih',ly_done:'Kad berkembang penuh. Di kafe sebenar, minuman percuma.',
+ft:'Templat laman web fiksyen / Data contoh. Taman Sarapan bukan kafe sebenar, dan setiap nama, harga dan alamat adalah rekaan.',
+dg_k:'Contoh sahaja',dg_h:'Sarapan untuk dua',dg_p:'Ini laman web contoh untuk kafe fiksyen. Tiada pesanan diambil dan tiada apa dihantar ke mana-mana.',dg_x:'Tutup',
+title:'Taman Sarapan | Sarapan botani (contoh)'}};
+var ITEMS=[
+['eggs','egg','','RM18.00',['Herb Omelette','Omelet Herba'],['Soft eggs, chives, dill and garden greens.','Telur lembut, kucai, dill dan sayur taman.']],
+['eggs','toast','','RM21.00',['Ricotta Toast','Roti Bakar Ricotta'],['Whipped ricotta, roasted tomato and basil.','Ricotta putar, tomato panggang dan selasih.']],
+['eggs','egg','#F3E3C8','RM19.50',['Eggs on Sourdough','Telur atas Sourdough'],['Two poached eggs, sauteed spinach and chilli oil.','Dua telur rebus, bayam tumis dan minyak cili.']],
+['bowls','bowl','','RM22.00',['Garden Grain Bowl','Mangkuk Bijirin Taman'],['Quinoa, roasted pumpkin, pickles and tahini.','Kinoa, labu panggang, jeruk dan tahini.']],
+['bowls','bowl','','RM20.00',['Ulam Salad Bowl','Mangkuk Ulam'],['Local herbs, cucumber, toasted coconut, lime dressing.','Ulam tempatan, timun, kelapa panggang, sos limau.']],
+['bowls','berry','','RM16.00',['Yoghurt and Fruit','Yogurt dan Buah'],['Thick yoghurt, seasonal fruit and honey granola.','Yogurt pekat, buah bermusim dan granola madu.']],
+['sweet','cake','','RM13.00',['Lemon Olive Cake','Kek Lemon Zaitun'],['Moist, citrusy and finished with a light glaze.','Lembap, bersitrus dan disudahi sapuan gula nipis.']],
+['sweet','cake','','RM12.00',['Pandan Chiffon','Kek Chiffon Pandan'],['Cloud-light, with coconut cream on the side.','Seringan awan, dengan krim kelapa di sisi.']],
+['drinks','cup','','RM11.00',['Flat White','Flat White'],['Double shot with silky steamed milk.','Dua syot dengan susu kukus yang licin.']],
+['drinks','cup','#3F5B3A','RM12.50',['Matcha Latte','Latte Matcha'],['Ceremonial-style matcha, oat milk, lightly sweet.','Matcha gaya upacara, susu oat, sedikit manis.']],
+['drinks','glass','','RM10.00',['Mint Lime Cooler','Pendingin Pudina Limau'],['Fresh mint, lime and sparkling water.','Pudina segar, limau dan air berkarbonat.']],
+['drinks','glass','#F3E3C8','RM11.50',['Butterfly Pea Lemonade','Limau Bunga Telang'],['Floral, tart and cold, with a colour change.','Berbunga, masam dan sejuk, dengan perubahan warna.']]
+];
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var lang='en',cat='all',n=0,TOP=6;
+var list=$('#list'),hl=$('#hl'),cnt=$('#cnt'),st=$('#stamps');
+var ring='';for(var a=0;a<12;a++)ring+='<use href="#leaf" width="26" height="26" x="137" y="12" transform="rotate('+a*30+' 150 150)"/>';
+$('#ring').innerHTML=ring;
+function t(k){return I18N[lang][k]}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderMenu(){
+var i=lang==='en'?0:1;
+list.innerHTML=ITEMS.map(function(x){
+return '<li class="it" data-cat="'+x[0]+'"'+(cat==='all'||cat===x[0]?'':' hidden')+'><svg viewBox="0 0 64 64" aria-hidden="true"'+(x[2]?' style="--f:'+x[2]+'"':'')+'><use href="#s-'+x[1]+'"/></svg><div><div class="r"><h3>'+esc(x[4][i])+'</h3><span class="ln"></span><span class="pr">'+x[3]+'</span></div><p>'+esc(x[5][i])+'</p></div></li>';
+}).join('');
+hl.innerHTML=[1,3,11].map(function(k){var x=ITEMS[k];return '<li><span>'+esc(x[4][i])+'</span><span>'+x[3]+'</span></li>'}).join('');
+}
+function renderStamps(){
+var h='';
+for(var k=1;k<=TOP;k++)h+='<li'+(k<=n?' class="on"':'')+'><svg viewBox="0 0 26 26"><use href="#leaf"/></svg></li>';
+st.innerHTML=h;
+cnt.textContent=n+t('ly_n')+(n===TOP?'. '+t('ly_done'):'');
+$('#add').disabled=n>=TOP;
+}
+function setLang(l){
+lang=l;document.documentElement.lang=l;document.title=t('title');
+$$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+$$('[data-i18n-html]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-i18n-html'))});
+$$('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+$$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
+renderMenu();renderStamps();
+}
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+$$('.fl button').forEach(function(b){b.addEventListener('click',function(){
+cat=b.getAttribute('data-cat');
+$$('.fl button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+$$('.it').forEach(function(li){li.hidden=!(cat==='all'||li.getAttribute('data-cat')===cat)});
+})});
+var nav=$('#nav'),tog=$('#tog');
+function navSet(o){nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)}
+tog.addEventListener('click',function(){navSet(tog.getAttribute('aria-expanded')!=='true')});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')navSet(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tog.getAttribute('aria-expanded')==='true'){navSet(false);tog.focus()}});
+var dlg=$('#dlg'),opener=$('#open');
+opener.addEventListener('click',function(){dlg.showModal()});
+$('#close').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('close',function(){opener.focus()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+$('#add').addEventListener('click',function(){if(n<TOP){n++;renderStamps()}});
+$('#reset').addEventListener('click',function(){n=0;renderStamps();$('#add').focus()});
+setLang('en');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kopitiam Lorong Senja | Fictional template</title>
+<meta name="description" content="Fictional neighbourhood kopitiam website template with sample data.">
+<style>
+:root{--bg:#f5f3ee;--st:#efeae0;--w:#fff;--ink:#2b2b2b;--mut:#5f5a52;--bd:#e0d9cb;--g:#e3a75b;--pg:#f3e3c8;--dg:#8a5a12;--red:#a8432b;--grn:#2f5d50;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15}
+h1{font-size:clamp(2.3rem,6.5vw,4.2rem);color:var(--grn)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--grn)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+.tplbanner{background:var(--ink);color:#fff;font:.8125rem/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:center;padding:.25rem 1rem;text-align:center}
+.tplbanner a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--pg);font-weight:600}
+.tile{height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,var(--pg) 28px 56px,var(--grn) 56px 84px,var(--pg) 84px 112px)}
+.hd{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--bd)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.15rem var(--serif);color:var(--red)}
+nav{display:flex;align-items:center;gap:.25rem}
+nav a,.btn,.tog,.lg button,.fl button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:600 .95rem var(--sans);cursor:pointer}
+nav a{padding:0 .8rem;text-decoration:none}
+nav a:hover{color:var(--red)}
+.lg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.lg button{background:var(--w);border:0;color:var(--ink);padding:0 .8rem;min-width:44px}
+.lg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tog{display:none;background:var(--w);border:2px solid var(--ink);color:var(--ink);width:44px;border-radius:8px}
+.btn{padding:0 1.5rem;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn.o{background:var(--w);color:var(--red)}
+.hero{padding:3rem 0 4rem;background:var(--pg)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.k{display:inline-block;background:var(--grn);color:#fff;font:700 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.25rem .7rem;border-radius:4px;margin-bottom:1rem}
+.hero p{max-width:32rem;margin:1.1rem 0 1.8rem;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem}
+.art svg{width:100%;height:auto;max-height:380px}
+.sec{padding:4.5rem 0}
+.sec.alt{background:var(--st)}
+.sh{margin-bottom:1.75rem}
+.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.fl button{padding:0 1.1rem;border-radius:8px;border:2px solid var(--ink);background:var(--w);color:var(--ink)}
+.fl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.menu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.it{background:var(--w);border:2px solid var(--ink);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.it[hidden]{display:none}
+.it svg{width:100%;height:84px;background:var(--st);border-radius:8px}
+.it .r{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.it h3{font-size:1.1rem}
+.pr{color:var(--red);font:700 1rem var(--sans);white-space:nowrap}
+.it p{color:var(--mut);font-size:.9rem}
+.note{color:var(--mut);font-size:.9rem}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.bx{background:var(--w);border:2px solid var(--ink);border-radius:12px;padding:1.25rem}
+.bx h3{font-size:1.2rem;margin-bottom:.5rem;color:var(--red)}
+.bx .btn{margin-top:1rem;min-height:44px}
+.ly{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.card{background:var(--w);border:2px dashed var(--red);border-radius:14px;padding:1.5rem;transform:rotate(-1.5deg)}
+.card h3{font-size:1.25rem;margin-bottom:1rem;color:var(--red)}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.st span{aspect-ratio:1;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;font-weight:700;color:#fff}
+.st span.on{background:var(--red);border-color:var(--red)}
+.card small{display:block;margin-top:.9rem;color:var(--mut)}
+footer{background:var(--ink);color:#e8e2d6;padding:2rem 0;font-size:.9rem}
+dialog{margin:auto;max-width:min(30rem,92vw);background:var(--w);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:0}
+dialog::backdrop{background:rgba(43,43,43,.7)}
+.dg{padding:1.75rem}.dg h2{margin-bottom:.7rem}.dg p{color:var(--mut);margin-bottom:1.25rem}
+@media(max-width:860px){
+.tog{display:inline-flex}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--w);border-bottom:2px solid var(--ink);flex-direction:column;align-items:stretch;padding:.5rem 1.25rem 1rem}
+nav.open{display:flex}
+.hero .wrap,.ly,.vs{grid-template-columns:1fr}
+.menu{grid-template-columns:1fr 1fr}
+.sec{padding:3rem 0}
+.art{max-width:300px;margin:0 auto}
+}
+@media(max-width:480px){.menu{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<div class="tplbanner" role="note"><span data-i="banner">Fictional website template / Sample data</span><a href="../index.html#templates" data-i="back">Back to KS Creative</a></div>
+<div class="tile" aria-hidden="true"></div>
+<header class="hd"><div class="wrap">
+<a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="#a8432b"/><path d="M8 12h12v6q0 5-6 5t-6-5zM20 14h2a2 2 0 0 1 0 5h-2" fill="none" stroke="#f3e3c8" stroke-width="2"/></svg>Kopitiam Lorong Senja</a>
+<nav id="nav" aria-label="Main"><a href="#menu" data-i="n_menu">Menu</a><a href="#visit" data-i="n_visit">Visit</a><a href="#loyalty" data-i="n_loy">Loyalty</a>
+<div class="lg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div></nav>
+<button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div>
+<span class="k" data-i="h_k">Your corner kopitiam</span>
+<h1 data-i="h_h">Kopi, kaya toast and a seat for everyone.</h1>
+<p data-i="h_p">Marble tables, a ceiling fan and the same friendly faces every morning. Sample copy for a fictional neighbourhood cafe.</p>
+<div class="cta"><a class="btn" href="#menu" data-i="h_c1">See today's menu</a><button type="button" class="btn o" id="open" data-i="h_c2">Plan a visit (demo)</button></div>
+</div>
+<div class="art"><svg viewBox="0 0 400 340" role="img" aria-label="Illustrated kopitiam table with coffee, toast and eggs"><rect width="400" height="340" rx="20" fill="#fff"/><path d="M0 230h400v110H0z" fill="#efeae0"/><path d="M40 40h320v8H40z" fill="#a8432b"/><g fill="none" stroke="#2f5d50" stroke-width="3"><circle cx="200" cy="80" r="14"/><path d="M200 66v28M186 80h28M190 70l20 20M210 70l-20 20"/></g>
+<ellipse cx="200" cy="296" rx="170" ry="16" fill="#e0d9cb"/>
+<path d="M70 190h90v40q0 40-45 40t-45-40z" fill="#fff" stroke="#2b2b2b" stroke-width="4"/><path d="M160 205h14q14 0 14 14t-14 14h-12" fill="none" stroke="#2b2b2b" stroke-width="4"/><ellipse cx="115" cy="190" rx="45" ry="8" fill="#6b3f12"/><path d="M95 170q-8-14 0-26M120 170q-8-14 0-26" stroke="#8a5a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="215" y="214" width="80" height="60" rx="10" fill="#f3e3c8" stroke="#2b2b2b" stroke-width="4"/><rect x="225" y="224" width="60" height="40" rx="6" fill="#e3a75b"/><rect x="225" y="236" width="60" height="8" fill="#8a5a12"/>
+<ellipse cx="330" cy="262" rx="46" ry="20" fill="#fff" stroke="#2b2b2b" stroke-width="4"/><ellipse cx="330" cy="258" rx="22" ry="10" fill="#fff6d8" stroke="#e3a75b" stroke-width="2"/><circle cx="330" cy="257" r="8" fill="#e3a75b"/></svg></div></div></section>
+<div class="tile" aria-hidden="true"></div>
+
+<section class="sec" id="menu"><div class="wrap"><div class="sh"><span class="k" data-i="m_k">Menu</span><h2 data-i="m_h">Everyday favourites</h2></div>
+<div class="fl" role="group" aria-label="Filter">
+<button type="button" data-cat="all" aria-pressed="true" data-i="c_all">All</button>
+<button type="button" data-cat="breakfast" aria-pressed="false" data-i="c_bre">Breakfast</button>
+<button type="button" data-cat="rice" aria-pressed="false" data-i="c_ric">Rice and noodles</button>
+<button type="button" data-cat="drinks" aria-pressed="false" data-i="c_dri">Drinks</button></div>
+<ul class="menu" id="list"></ul>
+<p class="note" style="margin-top:1rem" data-i="m_n">Sample prices in RM. Not a working order form.</p></div></section>
+
+<section class="sec alt" id="visit"><div class="wrap"><div class="sh"><span class="k" data-i="v_k">Visit</span><h2 data-i="v_h">Come on over</h2></div>
+<div class="vs">
+<div class="bx"><h3 data-i="v_a">Where</h3><p data-i="v_ad">12 Lorong Senja, Taman Rekaan (fictional address)</p><button type="button" class="btn" data-dlg data-i="v_c">Get directions (demo)</button></div>
+<div class="bx"><h3 data-i="v_o">When</h3><p data-i="v_oh">Every day, 6am to 3pm. Closed on the first Monday of the month.</p></div>
+<div class="bx"><h3 data-i="v_w">Good to know</h3><p data-i="v_wd">Shared tables, high chairs available, cash and e-wallet (sample).</p></div></div></div></section>
+
+<section class="sec" id="loyalty"><div class="wrap ly"><div><span class="k" data-i="l_k">Loyalty demo</span><h2 data-i="l_h">Ten kopi, the eleventh is ours</h2>
+<p style="margin:1rem 0 1.5rem" data-i="l_p">Sample mode: this card shows how a digital stamp card could look. No stamps are collected and no details are stored.</p>
+<button type="button" class="btn" data-dlg data-i="l_c">Try the stamp card</button></div>
+<div class="card"><h3 data-i="l_t">Pelanggan Tetap Card</h3><div class="st" aria-hidden="true"><span class="on">&#10003;</span><span class="on">&#10003;</span><span class="on">&#10003;</span><span class="on">&#10003;</span><span class="on">&#10003;</span><span></span><span></span><span></span><span></span><span></span></div><small data-i="l_s">5 of 10 stamps (sample)</small></div></div></section>
+</main>
+<footer><div class="wrap"><span data-i="f">Kopitiam Lorong Senja is a fictional cafe. Sample data only.</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dg"><h2 id="dt" data-i="d_h">Sample mode</h2><p data-i="d_p">This is a template preview. Directions, visits and loyalty stamps are not connected, and nothing you do here is saved or sent.</p><button type="button" class="btn" id="close" data-i="d_c">Got it</button></div></dialog>
+
+<script>
+(function(){
+var T={en:{banner:'Fictional website template / Sample data',back:'Back to KS Creative',n_menu:'Menu',n_visit:'Visit',n_loy:'Loyalty',h_k:'Your corner kopitiam',h_h:'Kopi, kaya toast and a seat for everyone.',h_p:'Marble tables, a ceiling fan and the same friendly faces every morning. Sample copy for a fictional neighbourhood cafe.',h_c1:"See today's menu",h_c2:'Plan a visit (demo)',m_k:'Menu',m_h:'Everyday favourites',c_all:'All',c_bre:'Breakfast',c_ric:'Rice and noodles',c_dri:'Drinks',m_n:'Sample prices in RM. Not a working order form.',v_k:'Visit',v_h:'Come on over',v_a:'Where',v_ad:'12 Lorong Senja, Taman Rekaan (fictional address)',v_o:'When',v_oh:'Every day, 6am to 3pm. Closed on the first Monday of the month.',v_w:'Good to know',v_wd:'Shared tables, high chairs available, cash and e-wallet (sample).',v_c:'Get directions (demo)',l_k:'Loyalty demo',l_h:'Ten kopi, the eleventh is ours',l_p:'Sample mode: this card shows how a digital stamp card could look. No stamps are collected and no details are stored.',l_c:'Try the stamp card',l_t:'Pelanggan Tetap Card',l_s:'5 of 10 stamps (sample)',f:'Kopitiam Lorong Senja is a fictional cafe. Sample data only.',d_h:'Sample mode',d_p:'This is a template preview. Directions, visits and loyalty stamps are not connected, and nothing you do here is saved or sent.',d_c:'Got it'},
+ms:{banner:'Templat laman web fiksyen / Data contoh',back:'Kembali ke KS Creative',n_menu:'Menu',n_visit:'Lawatan',n_loy:'Kesetiaan',h_k:'Kopitiam sudut anda',h_h:'Kopi, roti bakar kaya dan tempat untuk semua.',h_p:'Meja marmar, kipas siling dan wajah mesra yang sama setiap pagi. Teks contoh untuk kafe kejiranan fiksyen.',h_c1:'Lihat menu hari ini',h_c2:'Rancang lawatan (demo)',m_k:'Menu',m_h:'Kegemaran harian',c_all:'Semua',c_bre:'Sarapan',c_ric:'Nasi dan mi',c_dri:'Minuman',m_n:'Harga contoh dalam RM. Bukan borang pesanan sebenar.',v_k:'Lawatan',v_h:'Jemput singgah',v_a:'Lokasi',v_ad:'12 Lorong Senja, Taman Rekaan (alamat fiksyen)',v_o:'Waktu',v_oh:'Setiap hari, 6 pagi hingga 3 petang. Tutup pada Isnin pertama setiap bulan.',v_w:'Maklumat berguna',v_wd:'Meja berkongsi, kerusi bayi disediakan, tunai dan e-dompet (contoh).',v_c:'Dapatkan arah (demo)',l_k:'Demo kesetiaan',l_h:'Sepuluh kopi, yang kesebelas percuma',l_p:'Mod contoh: kad ini menunjukkan rupa kad cop digital. Tiada cop dikumpul dan tiada butiran disimpan.',l_c:'Cuba kad cop',l_t:'Kad Pelanggan Tetap',l_s:'5 daripada 10 cop (contoh)',f:'Kopitiam Lorong Senja ialah kafe fiksyen. Data contoh sahaja.',d_h:'Mod contoh',d_p:'Ini pratonton templat. Arah, lawatan dan cop kesetiaan tidak disambungkan, dan tiada apa yang anda lakukan di sini disimpan atau dihantar.',d_c:'Faham'}};
+var M=[['breakfast','toast',4.5,'Kaya Toast Set','Set Roti Bakar Kaya','Charcoal toast, two soft eggs, kopi.','Roti bakar arang, dua telur separuh masak, kopi.'],
+['breakfast','egg',3.8,'Soft Boiled Eggs','Telur Separuh Masak','Pair of eggs with soy and pepper.','Sepasang telur dengan kicap dan lada.'],
+['breakfast','toast',5.5,'Roti Bakar Peanut','Roti Bakar Kacang','Thick toast, crushed peanut and butter.','Roti tebal, kacang tumbuk dan mentega.'],
+['rice','bowl',9.5,'Nasi Lemak Biasa','Nasi Lemak Biasa','Coconut rice, sambal, egg, anchovies.','Nasi santan, sambal, telur, ikan bilis.'],
+['rice','bowl',10,'Mee Rebus Senja','Mee Rebus Senja','Sweet potato gravy, egg and lime.','Kuah ubi keledek, telur dan limau.'],
+['rice','bowl',11,'Kuey Teow Goreng','Kuey Teow Goreng','Wok-fried flat noodles, sample recipe.','Kuey teow goreng wok, resipi contoh.'],
+['drinks','cup',2.8,'Kopi O','Kopi O','Black kopi, sweetened to taste.','Kopi hitam, manis ikut selera.'],
+['drinks','cup',3.5,'Teh Tarik','Teh Tarik','Pulled milk tea, hot or iced.','Teh tarik, panas atau ais.'],
+['drinks','cup',4,'Milo Dinosaur','Milo Dinosaur','Iced chocolate malt with extra scoop.','Milo ais dengan tambahan serbuk.']];
+var lang='en',cat='all',$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var C='stroke="#2b2b2b" stroke-width="3"';
+var I={toast:'<rect x="22" y="18" width="36" height="34" rx="8" fill="#f3e3c8" '+C+'/><rect x="28" y="24" width="24" height="22" rx="4" fill="#e3a75b"/>',egg:'<ellipse cx="40" cy="34" rx="12" ry="15" fill="#fff" '+C+'/><ellipse cx="40" cy="46" rx="22" ry="6" fill="#e0d9cb"/>',bowl:'<path d="M16 30h48q0 24-24 24T16 30z" fill="#fff" '+C+'/><path d="M26 28q6-10 14 0t14 0" fill="none" stroke="#a8432b" stroke-width="4"/>',cup:'<path d="M24 24h28v14q0 14-14 14T24 38z" fill="#fff" '+C+'/><path d="M52 28h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#2b2b2b" stroke-width="3"/><ellipse cx="38" cy="24" rx="14" ry="3" fill="#8a5a12"/>'};
+function render(){var h='';M.forEach(function(x){var i=lang==='en'?3:4;h+='<li class="it" data-cat="'+x[0]+'"'+(cat==='all'||cat===x[0]?'':' hidden')+'><svg viewBox="0 0 80 70" aria-hidden="true">'+I[x[1]]+'</svg><div class="r"><h3>'+x[i]+'</h3><span class="pr">RM'+x[2].toFixed(2)+'</span></div><p>'+x[i+2]+'</p></li>'});$('#list').innerHTML=h}
+function setLang(l){lang=l;document.documentElement.lang=l;$$('[data-i]').forEach(function(e){var v=T[l][e.getAttribute('data-i')];if(v)e.textContent=v});$$('.lg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});render()}
+$$('.lg button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+$$('.fl button').forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');$$('.fl button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});$$('.it').forEach(function(li){li.hidden=!(cat==='all'||li.getAttribute('data-cat')===cat)})})});
+var nav=$('#nav'),tog=$('#tog');
+function navSet(o){nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)}
+tog.addEventListener('click',function(){navSet(tog.getAttribute('aria-expanded')!=='true')});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')navSet(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tog.getAttribute('aria-expanded')==='true'){navSet(false);tog.focus()}});
+var dlg=$('#dlg');
+function openD(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+function closeD(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+$$('#open,[data-dlg]').forEach(function(b){b.addEventListener('click',openD)});
+$('#close').addEventListener('click',closeD);
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeD()});
+setLang('en');
+})();
+</script>
+</body>
+</html>
