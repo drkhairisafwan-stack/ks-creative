@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KS Creative demo dashboard | Kopi Contoh</title>
 <style>
-:root{--bg:#F6F7F4;--ink:#16211D;--mut:#59665F;--line:#DDE3DE;--g:#0F5B47;--g2:#5B8F7C;--gold:#F2B441;--bad:#A63D2F;--sel:#E8F0EC;--r:14px;--sh:0 1px 2px rgba(22,33,29,.05),0 4px 14px rgba(22,33,29,.05)}
+:root{--bg:#F5F3EE;--ink:#2B2B2B;--mut:#6B6B6B;--line:#E6E2DA;--g:#8A5A12;--g2:#B57B35;--gold:#E3A75B;--bad:#A5472F;--sel:#F3E3C8;--r:14px;--sh:0 1px 2px rgba(22,33,29,.05),0 4px 14px rgba(22,33,29,.05)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -53,7 +53,7 @@ main>section{display:grid;gap:16px}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
 .btn:hover:not(:disabled){border-color:var(--g)}
 .btn.pri{background:var(--g);border-color:var(--g);color:#fff}
-.btn:disabled{background:#EEF1EE;color:var(--mut);cursor:not-allowed}
+.btn:disabled{background:#EFEAE0;color:var(--mut);cursor:not-allowed}
 .btn[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .btn.ic{min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -74,7 +74,7 @@ main>section{display:grid;gap:16px}
 .readout{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rtext{flex:1;min-width:0;font-size:.9rem;min-height:2.7em;overflow-wrap:anywhere}
 .plot svg{display:block;max-width:100%}
-.plot text{font-size:12px;fill:#59665F;font-family:inherit}
+.plot text{font-size:12px;fill:#6B6B6B;font-family:inherit}
 .hit{fill:transparent;cursor:pointer}
 .hit.sel{fill:var(--sel)}
 .hit:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
@@ -90,12 +90,12 @@ tfoot td{font-weight:700;border-bottom:0}
 .sortb{min-height:44px;background:none;border:0;font:600 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:0 4px}
 .stamps{display:block;width:100%;max-width:400px;margin:0 auto}
 label{display:block;font-weight:600;margin-bottom:4px}
-input{width:100%;min-height:44px;padding:0 12px;border:1px solid #8A968F;border-radius:10px;font:inherit;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+input{width:100%;min-height:44px;padding:0 12px;border:1px solid #A49580;border-radius:10px;font:inherit;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
 input[aria-invalid=true]{border-color:var(--bad);border-width:2px}
 .err{color:var(--bad);font-size:.875rem;min-height:1.3em;margin-top:2px}
 .fields{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.state{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;border:2px solid var(--g);background:#F1F7F4;margin-top:12px}
+.state{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;border:2px solid var(--g);background:#F5F3EE;margin-top:12px}
 .state.short,.state.over{border-color:var(--bad);background:#FBF1EF}
 .state.over{border-style:dashed}
 .state svg{flex:none;width:28px;height:28px}
@@ -104,13 +104,16 @@ dl.calc{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0
 dl.calc dt{color:var(--mut)}dl.calc dd{margin:0;text-align:right;font-weight:600}
 .foot{font-size:.8125rem;color:var(--mut);margin-top:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* gold primary/selected override */
+.btn.pri,.btn[aria-pressed=true],.lang button[aria-pressed=true]{background:#E3A75B;border-color:#E3A75B;color:#2B2B2B}
+.btn.pri:hover:not(:disabled),.btn[aria-pressed=true]:hover:not(:disabled),.lang button[aria-pressed=true]:hover{background:#D39A50;border-color:#D39A50;color:#2B2B2B}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top">
  <a class="brand" href="index.html" data-i18n-aria="back" aria-label="Back to site">
-  <svg viewBox="0 0 32 32" role="img" aria-label="KS Creative Solution"><rect width="32" height="32" rx="8" fill="#0F5B47"/><text x="14" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,Arial,sans-serif">KS</text><circle cx="25" cy="8" r="3" fill="#F2B441"/></svg>
+  <svg viewBox="0 0 32 32" role="img" aria-label="KS Creative Solution"><rect width="32" height="32" rx="8" fill="#8A5A12"/><text x="14" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,Arial,sans-serif">KS</text><circle cx="25" cy="8" r="3" fill="#E3A75B"/></svg>
   <span>KS Creative</span>
  </a>
  <div class="lang" role="group" data-i18n-aria="langgrp" aria-label="Language">
@@ -320,7 +323,7 @@ const HSALES=alloc(NET,RCPT.map((r,i)=>r*RK[i]));
 const RECEIPTS=sum(RCPT),AVG=Math.round(NET/RECEIPTS);
 const EXPH=SHARE.map(s=>Math.round(TARGET*s/100));
 const EXPNOW=sum(EXPH.slice(0,RCPT.length));
-const PAYK=[['cash',28,'#0F5B47','pay_cash'],['qr',36,'#5B8F7C','pay_qr'],['ew',24,'#F2B441','pay_ew'],['card',12,'#9AA7A0','pay_card']];
+const PAYK=[['cash',28,'#8A5A12','pay_cash'],['qr',36,'#B57B35','pay_qr'],['ew',24,'#E3A75B','pay_ew'],['card',12,'#A49580','pay_card']];
 const PAYV=alloc(NET,PAYK.map(p=>p[1]));
 const CASH=PAYV[0];
 const OUT=[{n:'Jalan Utama',base:2500,tr:.0025,avg:1520,tw:46},{n:'Tepi Sungai',base:1800,tr:.0005,avg:1380,tw:32},{n:'Dekat Kampus',base:1200,tr:-.002,avg:1210,tw:22}];
@@ -353,13 +356,13 @@ function chart(id,o){
  const mx=[1,2,4,6,8,10,12,16,20].map(m=>m*p).find(m=>m>=top)||top;
  const iw=W-L-R,ih=H-T-B,st=iw/n,bw=Math.min(st*.62,44),y=v=>T+ih-ih*v/mx,k=Math.max(1,Math.ceil((o.lw||40)/st));
  let g='';
- for(let j=0;j<=4;j++){const v=mx*j/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#DDE3DE"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+o.ax(v)+'</text>'}
+ for(let j=0;j<=4;j++){const v=mx*j/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#E6E2DA"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+o.ax(v)+'</text>'}
  let hits='',bars='';
  for(let i=0;i<n;i++){
   const x0=L+st*i,cx=x0+st/2;
   hits+='<rect class="hit" data-i="'+i+'" tabindex="0" role="img" aria-label="'+o.text(i).replace(/"/g,'&quot;')+'" x="'+x0+'" y="'+T+'" width="'+st+'" height="'+(ih+B)+'"/>';
   let acc=0;o.series.forEach(s=>{const v=s.v[i];if(v){bars+='<rect class="pe" x="'+(cx-bw/2)+'" y="'+y(acc+v)+'" width="'+bw+'" height="'+(ih*v/mx)+'" rx="3" fill="'+s.c+'"/>';acc+=v}});
-  if(o.ghost&&o.ghost[i]!=null)bars+='<line class="pe" x1="'+(cx-bw/2-3)+'" x2="'+(cx+bw/2+3)+'" y1="'+y(o.ghost[i])+'" y2="'+y(o.ghost[i])+'" stroke="#16211D" stroke-width="3" stroke-linecap="round"/>';
+  if(o.ghost&&o.ghost[i]!=null)bars+='<line class="pe" x1="'+(cx-bw/2-3)+'" x2="'+(cx+bw/2+3)+'" y1="'+y(o.ghost[i])+'" y2="'+y(o.ghost[i])+'" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>';
   if((n-1-i)%k===0)bars+='<text class="pe" x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+o.labels[i]+'</text>';
  }
  plot.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+g+hits+bars+'</svg>';
@@ -383,9 +386,9 @@ function renderToday(){
  $('#pfill').style.width=Math.min(100,NET/TARGET*100)+'%';$('#pmark').style.left=(EXPNOW/TARGET*100)+'%';
  $('#pdetail').textContent=t('pace_detail',{n:rm(NET),t:rm(TARGET),p:pct(NET/TARGET),h:hh,e:rm(EXPNOW)});
  const ne=RCPT.length,hl=HOURS.map(h=>h+':00');
- chart('c-hourly',{series:[{v:HSALES,c:'#0F5B47'}],ghost:EXPH,labels:HOURS.map(String),lw:22,ax:axRM,def:ne-1,
+ chart('c-hourly',{series:[{v:HSALES,c:'#8A5A12'}],ghost:EXPH,labels:HOURS.map(String),lw:22,ax:axRM,def:ne-1,
   text:i=>i<ne?t('hr_text',{h:hl[i],s:rm(HSALES[i]),r:RCPT[i],e:rm(EXPH[i])}):t('hr_future',{h:hl[i],e:rm(EXPH[i])}),
-  legend:[{c:'#0F5B47',name:t('lg_actual')},{tick:1,name:t('lg_usual')}]});
+  legend:[{c:'#8A5A12',name:t('lg_actual')},{tick:1,name:t('lg_usual')}]});
  $('#pay').innerHTML='<div class="stack" aria-hidden="true">'+PAYK.map((p,i)=>'<i style="width:'+(PAYV[i]/NET*100)+'%;background:'+p[2]+'"></i>').join('')+'</div><ul class="list">'+PAYK.map((p,i)=>'<li class="li"><span><span class="sw" style="background:'+p[2]+'"></span>'+t(p[3])+'</span><span>'+rm(PAYV[i])+' ('+pct(PAYV[i]/NET)+')</span></li>').join('')+'</ul>';
  const best=[...ITEMS].sort((a,b)=>b.q-a.q).slice(0,5),mq=best[0].q;
  $('#best').innerHTML=best.map(b=>'<li class="li"><span>'+b.n+'</span><span>'+t('units',{n:b.q})+'</span><span class="t"><i style="width:'+(b.q/mq*100)+'%"></i></span></li>').join('');
@@ -399,9 +402,9 @@ function renderSales(){
  $$('[data-range]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.range===range));
  const P=period(range),chg=P.cs-P.ps,best=P.cur.reduce((a,b)=>b.s>a.s?b:a);
  $('#skpis').innerHTML=kpi(t('s_net'),rm(P.cs))+kpi(t('s_prev',{n:range}),rm(P.ps))+kpi(t('s_chg'),signed(P.cs/P.ps-1),rm(Math.abs(chg)),chg<0?'badc':'good')+kpi(t('s_rec'),nf(P.cr,0))+kpi(t('s_avgday'),rm(Math.round(P.cs/range)))+kpi(t('s_best'),rm(best.s),dLong(best.d));
- chart('c-sales',{series:[{v:P.cur.map(x=>x.s),c:'#0F5B47'}],ghost:P.prev.map(x=>x.s),labels:P.cur.map(x=>dShort(x.d)),lw:48,ax:axRM,
+ chart('c-sales',{series:[{v:P.cur.map(x=>x.s),c:'#8A5A12'}],ghost:P.prev.map(x=>x.s),labels:P.cur.map(x=>dShort(x.d)),lw:48,ax:axRM,
   text:i=>t('sales_text',{d:dLong(P.cur[i].d),s:rm(P.cur[i].s),r:P.cur[i].r,pd:dShort(P.prev[i].d),ps:rm(P.prev[i].s)}),
-  legend:[{c:'#0F5B47',name:t('lg_actual')},{tick:1,name:t('lg_prev')}]});
+  legend:[{c:'#8A5A12',name:t('lg_actual')},{tick:1,name:t('lg_prev')}]});
  $('#cmp').textContent=t('sales_cmp',{n:range,a:rm(P.cs),b:rm(P.ps),c:(chg<0?'-':'+')+rm(Math.abs(chg)),p:signed(P.cs/P.ps-1)});
  const rev=alloc(P.cs,ITEMS.map(i=>i.p*i.q)),rows=ITEMS.map((it,i)=>({n:it.n,r:rev[i],u:Math.round(rev[i]/it.p)})).sort((a,b)=>b.r-a.r);
  $('#items').innerHTML=rows.map(r=>'<tr><td>'+r.n+'</td><td>'+nf(r.u,0)+'</td><td>'+rm(r.r)+'</td><td>'+pct(r.r/P.cs)+'</td></tr>').join('');
@@ -419,9 +422,9 @@ function exportCsv(){
 function cardSvg(){
  let s='<svg class="stamps" viewBox="0 0 340 150" role="img" aria-label="'+t('st_n',{n:state.stamps,m:10-state.stamps})+'">';
  for(let i=0;i<10;i++){const cx=34+62*(i%5),cy=42+66*Math.floor(i/5),on=i<state.stamps;
-  s+=on?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#0F5B47"/><path d="M'+(cx-9)+' '+cy+'l6 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-  :i===9?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#F2B441" stroke="#16211D" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#16211D">10</text>'
-  :'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#fff" stroke="#59665F" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="15" fill="#59665F">'+(i+1)+'</text>';}
+  s+=on?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#8A5A12"/><path d="M'+(cx-9)+' '+cy+'l6 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  :i===9?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#E3A75B" stroke="#2B2B2B" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#2B2B2B">10</text>'
+  :'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#fff" stroke="#6B6B6B" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="15" fill="#6B6B6B">'+(i+1)+'</text>';}
  return s+'</svg>';
 }
 function renderLoyalty(){
@@ -432,9 +435,9 @@ function renderLoyalty(){
  $('#redhint').textContent=full?t('redeem_ready'):t('redeem_hint');
  const nw=sum(LOY.nw),rv=sum(LOY.rv),extra=state.redeemed*10+n;
  $('#mtot').innerHTML=kpi(t('m_members'),nf(LOY.base+nw,0))+kpi(t('m_new'),nf(nw,0))+kpi(t('m_ret'),nf(rv,0))+kpi(t('m_share'),pct(rv/(rv+nw)))+kpi(t('m_stamps'),nf(rv+nw+extra,0))+kpi(t('m_red'),nf(LOY.redBase+state.redeemed,0));
- chart('c-loy',{series:[{v:LOY.rv,c:'#0F5B47'},{v:LOY.nw,c:'#5B8F7C'}],labels:LOY.rv.map((_,i)=>dShort(weekDate(i))),lw:48,ax:axN,
+ chart('c-loy',{series:[{v:LOY.rv,c:'#8A5A12'},{v:LOY.nw,c:'#B57B35'}],labels:LOY.rv.map((_,i)=>dShort(weekDate(i))),lw:48,ax:axN,
   text:i=>t('loy_text',{d:dShort(weekDate(i)),r:LOY.rv[i],n:LOY.nw[i]}),
-  legend:[{c:'#0F5B47',name:t('lg_ret')},{c:'#5B8F7C',name:t('lg_new')}]});
+  legend:[{c:'#8A5A12',name:t('lg_ret')},{c:'#B57B35',name:t('lg_new')}]});
 }
 
 const FIELDS=['float','counted','out'];
@@ -453,7 +456,7 @@ function renderClosing(){
  if(!c){el.innerHTML='<p class="muted">'+t('cl_none')+'</p><p class="foot">'+t('formula')+'</p>';return}
  const k=c.diff===0?'match':c.diff<0?'short':'over';
  const ic={match:'<path d="M5 13l4 4L19 7"/>',short:'<path d="M12 5v14M6 13l6 6 6-6"/>',over:'<path d="M12 19V5M6 11l6-6 6 6"/>'}[k];
- el.innerHTML='<div class="state '+k+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="'+(k==='match'?'#0F5B47':'#A63D2F')+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><div><b>'+(k==='match'?t('res_match'):t('res_'+k,{a:rm(Math.abs(c.diff))}))+'</b><span>'+t('res_'+k+'_d')+'</span></div></div>'
+ el.innerHTML='<div class="state '+k+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="'+(k==='match'?'#8A5A12':'#A5472F')+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><div><b>'+(k==='match'?t('res_match'):t('res_'+k,{a:rm(Math.abs(c.diff))}))+'</b><span>'+t('res_'+k+'_d')+'</span></div></div>'
   +'<dl class="calc"><dt>'+t('r_float')+'</dt><dd>'+rm(c.float)+'</dd><dt>'+t('r_cash')+'</dt><dd>+ '+rm(CASH)+'</dd><dt>'+t('r_out')+'</dt><dd>- '+rm(c.out)+'</dd><dt>'+t('r_exp')+'</dt><dd>'+rm(c.exp)+'</dd><dt>'+t('r_cnt')+'</dt><dd>'+rm(c.cnt)+'</dd><dt>'+t('r_diff')+'</dt><dd>'+(c.diff>0?'+':c.diff<0?'-':'')+rm(Math.abs(c.diff))+'</dd></dl><p class="foot">'+t('formula')+'</p>';
 }
 
@@ -468,9 +471,9 @@ function renderOutlets(){
  const all=OUTROWS(),n=sum(all.map(r=>r.net)),p=sum(all.map(r=>r.prev)),rc=sum(all.map(r=>r.rec));
  $('#otfoot').innerHTML='<tr><td>'+t('total')+'</td><td>'+rm(n)+'</td><td>'+nf(rc,0)+'</td><td>'+rm(Math.round(n/rc))+'</td><td>'+cl(n/p-1)+'</td><td>'+rm(sum(all.map(r=>r.today)))+'</td></tr>';
  const by=[...OUTROWS()].sort((a,b)=>b.net-a.net);
- chart('c-out',{series:[{v:by.map(r=>r.net),c:'#0F5B47'}],ghost:by.map(r=>r.prev),labels:by.map(r=>r.name),lw:110,ax:axRM,
+ chart('c-out',{series:[{v:by.map(r=>r.net),c:'#8A5A12'}],ghost:by.map(r=>r.prev),labels:by.map(r=>r.name),lw:110,ax:axRM,
   text:i=>t('out_text',{o:by[i].name,a:rm(by[i].net),b:rm(by[i].prev)}),
-  legend:[{c:'#0F5B47',name:t('lg_cur30')},{tick:1,name:t('lg_prev30')}]});
+  legend:[{c:'#8A5A12',name:t('lg_cur30')},{tick:1,name:t('lg_prev30')}]});
 }
 
 const RENDER={today:renderToday,sales:renderSales,loyalty:renderLoyalty,closing:renderClosing,outlets:renderOutlets};
