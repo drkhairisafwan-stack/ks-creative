@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS Creative demo dashboard | Kopi Contoh</title>
+<style>
+:root{--bg:#F6F7F4;--ink:#16211D;--mut:#59665F;--line:#DDE3DE;--g:#0F5B47;--g2:#5B8F7C;--gold:#F2B441;--bad:#A63D2F;--sel:#E8F0EC;--r:14px;--sh:0 1px 2px rgba(22,33,29,.05),0 4px 14px rgba(22,33,29,.05)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.5rem;line-height:1.2}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:4px}
+h3{font-size:1rem;margin-bottom:10px}
+.muted{color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--g);color:#fff;padding:12px 16px;border-radius:8px;z-index:20}
+.skip:focus{top:8px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700}
+.brand svg{width:32px;height:32px;flex:none}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.shell{display:block}
+main{min-width:0;padding:16px 16px 100px;max-width:1120px}
+main>section{display:grid;gap:16px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{min-height:56px;min-width:0;border:0;background:none;color:var(--mut);font:600 12px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 2px}
+.nav button[aria-current=page]{color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:800px){
+ .shell{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start}
+ .nav{position:sticky;top:0;grid-template-columns:1fr;align-content:start;gap:4px;padding:16px 12px;border:0;border-right:1px solid var(--line);background:transparent;height:calc(100vh - 61px);bottom:auto}
+ .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:0 12px;border-radius:10px;min-height:46px}
+ .nav button[aria-current=page]{background:#fff;box-shadow:var(--sh);border:1px solid var(--line)}
+ main{padding:24px 28px 40px}
+}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;min-width:0}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cols{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .lbl{color:var(--mut);font-size:.875rem}
+.kpi .val{font-size:clamp(1.15rem,.9rem + 1vw,1.6rem);font-weight:700;line-height:1.25;white-space:nowrap}
+.kpi .sub{color:var(--mut);font-size:.8125rem}
+.good{color:var(--g)}.badc{color:var(--bad)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.badge{display:inline-block;padding:4px 10px;border:1px solid var(--g);color:var(--g);border-radius:99px;font-size:.8125rem;font-weight:600;background:#fff}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--g)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn:disabled{background:#EEF1EE;color:var(--mut);cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.btn.ic{min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{position:relative;height:14px;background:var(--line);border-radius:99px;margin:14px 0 8px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:99px;transition:width .3s}
+.bar .mark{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.li .t{height:8px;background:var(--line);border-radius:99px;grid-column:1/-1;overflow:hidden}
+.li .t i{display:block;height:100%;background:var(--g);border-radius:99px}
+.stack{display:flex;gap:2px;height:20px;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.stack i{display:block;height:100%}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alerts li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:10px;border-left:5px solid var(--g)}
+.alerts li.warn{border-left-color:var(--bad)}
+.alerts p{flex:1 1 220px}
+.readout{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rtext{flex:1;min-width:0;font-size:.9rem;min-height:2.7em;overflow-wrap:anywhere}
+.plot svg{display:block;max-width:100%}
+.plot text{font-size:12px;fill:#59665F;font-family:inherit}
+.hit{fill:transparent;cursor:pointer}
+.hit.sel{fill:var(--sel)}
+.hit:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
+.pe{pointer-events:none}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;font-size:.8125rem;color:var(--mut)}
+.tk{display:inline-block;width:14px;height:0;border-top:3px solid var(--ink);margin-right:6px;vertical-align:3px}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:.8125rem}
+tfoot td{font-weight:700;border-bottom:0}
+.sortb{min-height:44px;background:none;border:0;font:600 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:0 4px}
+.stamps{display:block;width:100%;max-width:400px;margin:0 auto}
+label{display:block;font-weight:600;margin-bottom:4px}
+input{width:100%;min-height:44px;padding:0 12px;border:1px solid #8A968F;border-radius:10px;font:inherit;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+.err{color:var(--bad);font-size:.875rem;min-height:1.3em;margin-top:2px}
+.fields{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.state{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;border:2px solid var(--g);background:#F1F7F4;margin-top:12px}
+.state.short,.state.over{border-color:var(--bad);background:#FBF1EF}
+.state.over{border-style:dashed}
+.state svg{flex:none;width:28px;height:28px}
+.state b{font-size:1.15rem;display:block}
+dl.calc{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0}
+dl.calc dt{color:var(--mut)}dl.calc dd{margin:0;text-align:right;font-weight:600}
+.foot{font-size:.8125rem;color:var(--mut);margin-top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+ <a class="brand" href="index.html" data-i18n-aria="back" aria-label="Back to site">
+  <svg viewBox="0 0 32 32" role="img" aria-label="KS Creative Solution"><rect width="32" height="32" rx="8" fill="#0F5B47"/><text x="14" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,Arial,sans-serif">KS</text><circle cx="25" cy="8" r="3" fill="#F2B441"/></svg>
+  <span>KS Creative</span>
+ </a>
+ <div class="lang" role="group" data-i18n-aria="langgrp" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+ </div>
+</header>
+<div class="shell">
+<nav class="nav" data-i18n-aria="navlabel" aria-label="Dashboard views">
+ <button type="button" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg><span data-i18n="nav_today">Today</span></button>
+ <button type="button" data-view="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i18n="nav_sales">Sales</span></button>
+ <button type="button" data-view="loyalty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg><span data-i18n="nav_loyalty">Loyalty</span></button>
+ <button type="button" data-view="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-i18n="nav_closing">Closing</span></button>
+ <button type="button" data-view="outlets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg><span data-i18n="nav_outlets">Outlets</span></button>
+</nav>
+<main id="main">
+ <div class="head" style="margin-bottom:16px">
+  <h1>Kopi Contoh</h1><span class="badge" data-i18n="sample">Sample data</span>
+ </div>
+
+ <section data-view="today" aria-labelledby="h-today">
+  <div><h2 id="h-today" tabindex="-1" data-i18n="today_h">Today so far</h2><p class="muted" id="asof"></p></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="card"><h3 data-i18n="pace_h">Pace against target</h3><p id="pacetxt" aria-live="polite"></p><div class="bar" aria-hidden="true"><span class="fill" id="pfill"></span><span class="mark" id="pmark"></span></div><p class="foot" id="pdetail"></p></div>
+  <div class="card"><h3 data-i18n="hourly_h">Sales by hour</h3><p class="muted" style="font-size:.875rem;margin:-6px 0 10px" data-i18n="hourly_note"></p><div id="c-hourly"></div></div>
+  <div class="grid cols">
+   <div class="card"><h3 data-i18n="pay_h">Payment mix</h3><div id="pay"></div></div>
+   <div class="card"><h3 data-i18n="best_h">Best sellers</h3><ul class="list" id="best"></ul></div>
+  </div>
+  <div class="card"><h3 data-i18n="alerts_h">Alerts</h3><ul class="alerts" id="alerts"></ul></div>
+ </section>
+
+ <section data-view="sales" aria-labelledby="h-sales" hidden>
+  <div><h2 id="h-sales" tabindex="-1" data-i18n="sales_h">Sales</h2><p class="muted" data-i18n="sales_sub"></p></div>
+  <div class="row">
+   <div class="row" role="group" data-i18n-aria="range_l" aria-label="Period">
+    <button type="button" class="btn" data-range="7" data-i18n="d7">7 days</button>
+    <button type="button" class="btn" data-range="14" data-i18n="d14">14 days</button>
+    <button type="button" class="btn" data-range="30" data-i18n="d30">30 days</button>
+   </div>
+   <button type="button" class="btn" id="export" data-i18n="export">Export CSV</button>
+   <span class="muted" id="exportmsg" role="status"></span>
+  </div>
+  <div class="grid kpis" id="skpis" aria-live="polite"></div>
+  <div class="card"><h3 data-i18n="sales_chart_h">Daily net sales</h3><div id="c-sales"></div><p id="cmp" style="margin-top:10px" aria-live="polite"></p></div>
+  <div class="card"><h3 data-i18n="items_h">Top items</h3><div class="tbl" tabindex="0" role="region" data-i18n-aria="items_h" aria-label="Top items"><table><thead><tr><th scope="col" data-i18n="th_item">Item</th><th scope="col" data-i18n="th_units">Units</th><th scope="col" data-i18n="th_sales">Sales</th><th scope="col" data-i18n="th_share">Share</th></tr></thead><tbody id="items"></tbody><tfoot id="itemsf"></tfoot></table></div></div>
+ </section>
+
+ <section data-view="loyalty" aria-labelledby="h-loyalty" hidden>
+  <div><h2 id="h-loyalty" tabindex="-1" data-i18n="loy_h">Loyalty card</h2><p class="muted" data-i18n="card_hint"></p></div>
+  <div class="grid cols">
+   <div class="card">
+    <h3 data-i18n="card_title">Kopi Contoh stamp card</h3>
+    <div id="card"></div>
+    <p id="cardst" role="status" style="margin:10px 0"></p>
+    <div class="row">
+     <button type="button" class="btn pri" id="add" data-i18n="add">Add stamp</button>
+     <button type="button" class="btn" id="undo" data-i18n="undo">Undo</button>
+     <button type="button" class="btn" id="redeem" data-i18n="redeem">Redeem reward</button>
+    </div>
+    <p class="foot" id="redhint"></p>
+   </div>
+   <div class="card"><h3 data-i18n="tot_h">Member totals</h3><div class="grid kpis" id="mtot" aria-live="polite"></div></div>
+  </div>
+  <div class="card"><h3 data-i18n="ret_h">Returning customers by week</h3><div id="c-loy"></div></div>
+ </section>
+
+ <section data-view="closing" aria-labelledby="h-closing" hidden>
+  <div><h2 id="h-closing" tabindex="-1" data-i18n="cl_h">Cash closing</h2><p class="muted" data-i18n="cl_intro"></p></div>
+  <form class="card" id="cform" novalidate>
+   <div class="fields">
+    <div><label for="f-float" data-i18n="f_float">Opening float</label><input id="f-float" inputmode="decimal" autocomplete="off" aria-describedby="hint e-float"><p class="err" id="e-float"></p></div>
+    <div><label for="f-counted" data-i18n="f_counted">Counted cash</label><input id="f-counted" inputmode="decimal" autocomplete="off" aria-describedby="hint e-counted"><p class="err" id="e-counted"></p></div>
+    <div><label for="f-out" data-i18n="f_out">Cash paid out</label><input id="f-out" inputmode="decimal" autocomplete="off" aria-describedby="hint e-out"><p class="err" id="e-out"></p></div>
+   </div>
+   <p class="foot" id="hint" data-i18n="f_hint"></p>
+   <div class="row" style="margin-top:12px">
+    <button type="submit" class="btn pri" data-i18n="check">Check closing</button>
+    <button type="button" class="btn" id="cex" data-i18n="example">Fill example</button>
+    <button type="button" class="btn" id="cclr" data-i18n="clear">Clear</button>
+   </div>
+  </form>
+  <div class="card" id="cres" role="status" aria-live="polite"></div>
+ </section>
+
+ <section data-view="outlets" aria-labelledby="h-outlets" hidden>
+  <div><h2 id="h-outlets" tabindex="-1" data-i18n="out_h">Outlets</h2><p class="muted" data-i18n="out_note"></p></div>
+  <div class="card"><h3 data-i18n="out_chart_h">Net sales by outlet</h3><div id="c-out"></div></div>
+  <div class="card"><div class="tbl" tabindex="0" role="region" data-i18n-aria="out_h" aria-label="Outlets"><table><thead id="othead"></thead><tbody id="otbody"></tbody><tfoot id="otfoot"></tfoot></table></div><p class="sr" id="sortmsg" role="status"></p></div>
+ </section>
+
+ <p class="foot" style="margin-top:24px" data-i18n="foot"></p>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+/* ---------- text ---------- */
+const I18N={en:{
+title:'KS Creative demo dashboard | Kopi Contoh',skip:'Skip to content',back:'KS Creative, back to site',langgrp:'Language',navlabel:'Dashboard views',
+sample:'Sample data',nav_today:'Today',nav_sales:'Sales',nav_loyalty:'Loyalty',nav_closing:'Closing',nav_outlets:'Outlets',
+today_h:'Today so far',asof:'As of {t}. Kopi Contoh, all 3 outlets. A fictional cafe.',
+k_net:'Net sales',k_rec:'Receipts',k_avg:'Average receipt',k_pace:'Pace',pace_vs:'against the usual pace by {h}',
+pace_ahead:'Sales are {p} ahead of the usual pace.',pace_behind:'Sales are {p} behind the usual pace.',pace_on:'Sales are on the usual pace.',
+pace_h:'Pace against target',pace_detail:'Net sales {n} of a {t} daily target ({p}). The black mark is where a usual day is by {h}: {e}.',
+hourly_h:'Sales by hour',hourly_note:'Bars are net sales. Marks show the usual pace.',lg_actual:'Net sales',lg_usual:'Usual pace',
+hr_text:'{h}: {s}, {r} receipts. Usual pace {e}.',hr_future:'{h}: no sales yet. Usual pace {e}.',
+step_prev:'Previous bar',step_next:'Next bar',
+pay_h:'Payment mix',pay_cash:'Cash',pay_qr:'DuitNow QR',pay_ew:'E-wallet',pay_card:'Card',
+best_h:'Best sellers',units:'{n} sold',alerts_h:'Alerts',
+al_loy:'{n} members are 1 stamp away from a free drink.',al_close:'Cash closing is not done yet. Cash sales so far: {c}.',al_out:'{o} is {p} below the previous 30 days.',
+open_sales:'Open sales',open_loyalty:'Open loyalty',open_closing:'Open closing',open_outlets:'Open outlets',
+sales_h:'Sales',sales_sub:'All 3 outlets, up to yesterday.',range_l:'Period',d7:'7 days',d14:'14 days',d30:'30 days',
+s_net:'Net sales',s_prev:'Previous {n} days',s_chg:'Change',s_rec:'Receipts',s_avgday:'Average per day',s_best:'Best day',
+sales_chart_h:'Daily net sales',lg_prev:'Same day in the previous period',
+sales_text:'{d}: {s}, {r} receipts. Previous period ({pd}): {ps}.',
+sales_cmp:'Last {n} days: {a}. Previous {n} days: {b}. Change: {c} ({p}).',
+items_h:'Top items',th_item:'Item',th_units:'Units',th_sales:'Sales',th_share:'Share',total:'Total',
+export:'Export CSV',exported:'CSV saved: {n} days.',
+loy_h:'Loyalty card',card_title:'Kopi Contoh stamp card',card_hint:'Collect 10 stamps for a free drink.',
+add:'Add stamp',undo:'Undo',redeem:'Redeem reward',
+st_n:'{n} of 10 stamps. {m} more for a free drink.',st_full:'10 of 10 stamps. The reward is ready to redeem.',
+redeem_hint:'Redeem unlocks at 10 stamps.',redeem_ready:'The card is full. Press Redeem reward.',
+msg_added:'Stamp added.',msg_undo:'Last stamp removed.',msg_red:'Reward redeemed. The card starts again at 0.',
+tot_h:'Member totals',m_members:'Members',m_new:'New members, 8 weeks',m_ret:'Returning visits, 8 weeks',m_share:'Returning share of visits',m_stamps:'Stamps given, 8 weeks',m_red:'Rewards redeemed',
+ret_h:'Returning customers by week',lg_ret:'Returning visits',lg_new:'New members',loy_text:'Week of {d}: {r} returning visits, {n} new members.',
+cl_h:'Cash closing',cl_intro:'Count the drawer, then check it against the till.',
+f_float:'Opening float',f_counted:'Counted cash',f_out:'Cash paid out',f_hint:'Amounts in RM, for example 150.50. Use 0 if there is none.',
+check:'Check closing',example:'Fill example',clear:'Clear',
+e_empty:'Enter an amount. Use 0 if there is none.',e_neg:'The amount cannot be negative.',e_fmt:'Use numbers only, like 150.50.',e_sum:'Fix the fields marked above.',
+r_float:'Opening float',r_cash:'Cash sales so far (from the till)',r_out:'Cash paid out',r_exp:'Expected cash',r_cnt:'Counted cash',r_diff:'Difference',
+formula:'Expected cash = opening float + cash sales - cash paid out.',cl_none:'Enter the three amounts and press Check closing.',
+res_match:'Matched',res_short:'Short by {a}',res_over:'Over by {a}',
+res_match_d:'The drawer matches the till.',res_short_d:'There is less cash than the till expects. Count again, then check the paid-out slips.',res_over_d:'There is more cash than the till expects. Count again, then check for a missed sale.',
+out_h:'Outlets',out_note:'Last 30 days against the 30 days before. Use the column titles to sort.',out_chart_h:'Net sales by outlet',
+oc_name:'Outlet',oc_net:'Net sales, 30 days',oc_rec:'Receipts',oc_avg:'Average receipt',oc_chg:'Change',oc_today:'Today so far',
+lg_cur30:'Last 30 days',lg_prev30:'Previous 30 days',out_text:'{o}: {a} in the last 30 days. Previous 30 days: {b}.',
+asc:'ascending',desc:'descending',sorted:'Sorted by {c}, {d}.',
+foot:'Sample data for Kopi Contoh, a fictional cafe. The product is in pilot preparation.'},
+ms:{
+title:'Papan pemuka demo KS Creative | Kopi Contoh',skip:'Terus ke kandungan',back:'KS Creative, kembali ke laman',langgrp:'Bahasa',navlabel:'Paparan papan pemuka',
+sample:'Data contoh',nav_today:'Hari ini',nav_sales:'Jualan',nav_loyalty:'Kesetiaan',nav_closing:'Penutupan',nav_outlets:'Cawangan',
+today_h:'Hari ini setakat ini',asof:'Setakat {t}. Kopi Contoh, semua 3 cawangan. Kafe rekaan.',
+k_net:'Jualan bersih',k_rec:'Resit',k_avg:'Purata resit',k_pace:'Kadar jualan',pace_vs:'berbanding kadar biasa menjelang {h}',
+pace_ahead:'Jualan {p} mendahului kadar biasa.',pace_behind:'Jualan {p} di bawah kadar biasa.',pace_on:'Jualan ikut kadar biasa.',
+pace_h:'Kadar jualan berbanding sasaran',pace_detail:'Jualan bersih {n} daripada sasaran harian {t} ({p}). Tanda hitam ialah kedudukan hari biasa menjelang {h}: {e}.',
+hourly_h:'Jualan mengikut jam',hourly_note:'Bar ialah jualan bersih. Tanda menunjukkan kadar biasa.',lg_actual:'Jualan bersih',lg_usual:'Kadar biasa',
+hr_text:'{h}: {s}, {r} resit. Kadar biasa {e}.',hr_future:'{h}: belum ada jualan. Kadar biasa {e}.',
+step_prev:'Bar sebelumnya',step_next:'Bar seterusnya',
+pay_h:'Campuran bayaran',pay_cash:'Tunai',pay_qr:'DuitNow QR',pay_ew:'E-dompet',pay_card:'Kad',
+best_h:'Terlaris',units:'{n} terjual',alerts_h:'Makluman',
+al_loy:'{n} ahli tinggal 1 setem untuk minuman percuma.',al_close:'Penutupan tunai belum dibuat. Jualan tunai setakat ini: {c}.',al_out:'{o} {p} lebih rendah daripada 30 hari sebelumnya.',
+open_sales:'Buka jualan',open_loyalty:'Buka kesetiaan',open_closing:'Buka penutupan',open_outlets:'Buka cawangan',
+sales_h:'Jualan',sales_sub:'Semua 3 cawangan, hingga semalam.',range_l:'Tempoh',d7:'7 hari',d14:'14 hari',d30:'30 hari',
+s_net:'Jualan bersih',s_prev:'{n} hari sebelumnya',s_chg:'Perubahan',s_rec:'Resit',s_avgday:'Purata sehari',s_best:'Hari terbaik',
+sales_chart_h:'Jualan bersih harian',lg_prev:'Hari sama dalam tempoh sebelumnya',
+sales_text:'{d}: {s}, {r} resit. Tempoh sebelumnya ({pd}): {ps}.',
+sales_cmp:'{n} hari lepas: {a}. {n} hari sebelumnya: {b}. Perubahan: {c} ({p}).',
+items_h:'Item teratas',th_item:'Item',th_units:'Unit',th_sales:'Jualan',th_share:'Kongsi',total:'Jumlah',
+export:'Eksport CSV',exported:'CSV disimpan: {n} hari.',
+loy_h:'Kad kesetiaan',card_title:'Kad setem Kopi Contoh',card_hint:'Kumpul 10 setem untuk minuman percuma.',
+add:'Tambah setem',undo:'Batal',redeem:'Tebus ganjaran',
+st_n:'{n} daripada 10 setem. Lagi {m} untuk minuman percuma.',st_full:'10 daripada 10 setem. Ganjaran sedia ditebus.',
+redeem_hint:'Tebus dibuka pada 10 setem.',redeem_ready:'Kad penuh. Tekan Tebus ganjaran.',
+msg_added:'Setem ditambah.',msg_undo:'Setem terakhir dibuang.',msg_red:'Ganjaran ditebus. Kad bermula semula dari 0.',
+tot_h:'Jumlah ahli',m_members:'Ahli',m_new:'Ahli baharu, 8 minggu',m_ret:'Lawatan berulang, 8 minggu',m_share:'Peratus lawatan berulang',m_stamps:'Setem diberi, 8 minggu',m_red:'Ganjaran ditebus',
+ret_h:'Pelanggan berulang mengikut minggu',lg_ret:'Lawatan berulang',lg_new:'Ahli baharu',loy_text:'Minggu {d}: {r} lawatan berulang, {n} ahli baharu.',
+cl_h:'Penutupan tunai',cl_intro:'Kira laci tunai, kemudian semak dengan mesin kasir.',
+f_float:'Wang modal awal laci',f_counted:'Tunai dikira',f_out:'Tunai dibayar keluar',f_hint:'Jumlah dalam RM, contoh 150.50. Guna 0 jika tiada.',
+check:'Semak penutupan',example:'Isi contoh',clear:'Kosongkan',
+e_empty:'Masukkan jumlah. Guna 0 jika tiada.',e_neg:'Jumlah tidak boleh negatif.',e_fmt:'Guna nombor sahaja, contoh 150.50.',e_sum:'Betulkan ruang yang ditanda di atas.',
+r_float:'Wang modal awal laci',r_cash:'Jualan tunai setakat ini (dari mesin kasir)',r_out:'Tunai dibayar keluar',r_exp:'Tunai dijangka',r_cnt:'Tunai dikira',r_diff:'Beza',
+formula:'Tunai dijangka = modal awal + jualan tunai - tunai dibayar keluar.',cl_none:'Masukkan tiga jumlah dan tekan Semak penutupan.',
+res_match:'Sepadan',res_short:'Kurang {a}',res_over:'Lebih {a}',
+res_match_d:'Laci sepadan dengan mesin kasir.',res_short_d:'Tunai kurang daripada jangkaan mesin kasir. Kira semula, kemudian semak slip bayaran keluar.',res_over_d:'Tunai lebih daripada jangkaan mesin kasir. Kira semula, kemudian semak jualan yang terlepas.',
+out_h:'Cawangan',out_note:'30 hari lepas berbanding 30 hari sebelumnya. Guna tajuk lajur untuk menyusun.',out_chart_h:'Jualan bersih mengikut cawangan',
+oc_name:'Cawangan',oc_net:'Jualan bersih, 30 hari',oc_rec:'Resit',oc_avg:'Purata resit',oc_chg:'Perubahan',oc_today:'Hari ini setakat ini',
+lg_cur30:'30 hari lepas',lg_prev30:'30 hari sebelumnya',out_text:'{o}: {a} dalam 30 hari lepas. 30 hari sebelumnya: {b}.',
+asc:'menaik',desc:'menurun',sorted:'Disusun mengikut {c}, {d}.',
+foot:'Data contoh untuk Kopi Contoh, kafe rekaan. Produk dalam persediaan pilot.'}};
+let lang='en';
+try{if(localStorage.getItem('ks-lang')==='ms')lang='ms'}catch(e){}
+const t=(k,p)=>{let s=I18N[lang][k]??I18N.en[k]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
+const loc=()=>lang==='ms'?'ms-MY':'en-MY';
+const nf=(v,d)=>v.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const rm=s=>'RM '+nf(s/100,2);
+const pct=(x,d=1)=>nf(x*100,d)+'%';
+const signed=x=>(x>0?'+':x<0?'-':'')+pct(Math.abs(x));
+const dShort=d=>d.toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const dLong=d=>d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const axRM=s=>{const r=s/100;return r>=1000?nf(r/1000,1)+'k':nf(r,0)};
+const axN=v=>nf(v,0);
+
+/* ---------- one fixed dataset (money in sen) ---------- */
+const alloc=(total,w)=>{const s=sum(w),raw=w.map(x=>total*x/s),out=raw.map(Math.floor);let r=total-sum(out);raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,r).forEach(([,i])=>out[i]++);return out};
+const ITEMS=[['Kopi O',350,118],['Kopi Susu',450,96],['Teh Tarik',400,71],['Latte',1000,47],['Iced Americano',800,52],['Matcha Latte',1200,28],['Nasi Lemak',700,41],['Roti Bakar Kaya',500,58],['Croissant',650,24],['Kek Batik',900,22]].map(([n,p,q])=>({n,p,q}));
+const DISCOUNT=4100,TARGET=540000,NOWH=15;
+const HOURS=[8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+const SHARE=[4,9,11,7,6,9,12,8,7,6,7,6,5,3];
+const RCPT=[14,31,38,22,19,34,41],RK=[10,12,13,12,11,12,13];
+const GROSS=sum(ITEMS.map(i=>i.p*i.q)),NET=GROSS-DISCOUNT;
+const HSALES=alloc(NET,RCPT.map((r,i)=>r*RK[i]));
+const RECEIPTS=sum(RCPT),AVG=Math.round(NET/RECEIPTS);
+const EXPH=SHARE.map(s=>Math.round(TARGET*s/100));
+const EXPNOW=sum(EXPH.slice(0,RCPT.length));
+const PAYK=[['cash',28,'#0F5B47','pay_cash'],['qr',36,'#5B8F7C','pay_qr'],['ew',24,'#F2B441','pay_ew'],['card',12,'#9AA7A0','pay_card']];
+const PAYV=alloc(NET,PAYK.map(p=>p[1]));
+const CASH=PAYV[0];
+const OUT=[{n:'Jalan Utama',base:2500,tr:.0025,avg:1520,tw:46},{n:'Tepi Sungai',base:1800,tr:.0005,avg:1380,tw:32},{n:'Dekat Kampus',base:1200,tr:-.002,avg:1210,tw:22}];
+const WD=[1.12,.92,.94,.96,1,1.18,1.25],WOB=[-4,3,-1,5,-3,2,0,4,-5,1,-2];
+const dayDate=i=>new Date(2026,11,25+i-59);
+OUT.forEach((o,oi)=>{o.s=Array.from({length:60},(_,i)=>Math.round(o.base*WD[dayDate(i).getDay()]*(1+o.tr*(i-30))*(1+WOB[(i*5+oi*7)%11]/100))*100);o.r=o.s.map(v=>Math.round(v/o.avg))});
+const TODAYOUT=alloc(NET,OUT.map(o=>o.tw));
+const DAY=Array.from({length:60},(_,i)=>({d:dayDate(i),s:sum(OUT.map(o=>o.s[i])),r:sum(OUT.map(o=>o.r[i]))}));
+const LOY={base:186,nw:[14,18,11,22,17,25,19,21],rv:[92,101,97,118,113,131,126,140],redBase:38,near:9,weekStart:new Date(2026,10,2)};
+const weekDate=i=>new Date(2026,10,2+7*i);
+
+/* ---------- bar chart (inline SVG) ---------- */
+const sel={};
+function pick(host,i){const n=host._n;i=Math.min(Math.max(i,0),n-1);sel[host.id]=i;$$('.hit',host).forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));$('.rtext',host).textContent=host._o.text(i)}
+function chart(id,o){
+ const host=$('#'+id);host._o=o;
+ if(!host.dataset.init){host.dataset.init=1;
+  const ar=d=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+  host.innerHTML='<div class="readout"><button type="button" class="btn ic" data-step="-1">'+ar('M15 5l-7 7 7 7')+'</button><p class="rtext" aria-live="polite"></p><button type="button" class="btn ic" data-step="1">'+ar('M9 5l7 7-7 7')+'</button></div><div class="plot"></div><ul class="legend"></ul>';
+  const plot=$('.plot',host),at=e=>{const el=e.target.closest('[data-i]');return el?+el.dataset.i:null};
+  ['click','mouseover','focusin'].forEach(ev=>plot.addEventListener(ev,e=>{const i=at(e);if(i!=null)pick(host,i)}));
+  plot.addEventListener('keydown',e=>{const i=at(e);if(i==null)return;const m={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:host._n-1}[e.key];if(m==null)return;e.preventDefault();const el=plot.querySelector('[data-i="'+Math.min(Math.max(m,0),host._n-1)+'"]');if(el)el.focus()});
+  $$('[data-step]',host).forEach(b=>b.addEventListener('click',()=>pick(host,sel[id]+ +b.dataset.step)));
+ }
+ $$('[data-step]',host).forEach(b=>b.setAttribute('aria-label',t(+b.dataset.step<0?'step_prev':'step_next')));
+ const plot=$('.plot',host),W=Math.max(Math.floor(plot.clientWidth),280),H=o.h||230,L=44,R=6,T=10,B=28;
+ const n=o.series[0].v.length;host._n=n;
+ const tot=o.series[0].v.map((_,i)=>sum(o.series.map(s=>s.v[i]||0)));
+ const top=Math.max(...tot,...(o.ghost||[0]),1),p=Math.pow(10,Math.floor(Math.log10(top)));
+ const mx=[1,2,4,6,8,10,12,16,20].map(m=>m*p).find(m=>m>=top)||top;
+ const iw=W-L-R,ih=H-T-B,st=iw/n,bw=Math.min(st*.62,44),y=v=>T+ih-ih*v/mx,k=Math.max(1,Math.ceil((o.lw||40)/st));
+ let g='';
+ for(let j=0;j<=4;j++){const v=mx*j/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#DDE3DE"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+o.ax(v)+'</text>'}
+ let hits='',bars='';
+ for(let i=0;i<n;i++){
+  const x0=L+st*i,cx=x0+st/2;
+  hits+='<rect class="hit" data-i="'+i+'" tabindex="0" role="img" aria-label="'+o.text(i).replace(/"/g,'&quot;')+'" x="'+x0+'" y="'+T+'" width="'+st+'" height="'+(ih+B)+'"/>';
+  let acc=0;o.series.forEach(s=>{const v=s.v[i];if(v){bars+='<rect class="pe" x="'+(cx-bw/2)+'" y="'+y(acc+v)+'" width="'+bw+'" height="'+(ih*v/mx)+'" rx="3" fill="'+s.c+'"/>';acc+=v}});
+  if(o.ghost&&o.ghost[i]!=null)bars+='<line class="pe" x1="'+(cx-bw/2-3)+'" x2="'+(cx+bw/2+3)+'" y1="'+y(o.ghost[i])+'" y2="'+y(o.ghost[i])+'" stroke="#16211D" stroke-width="3" stroke-linecap="round"/>';
+  if((n-1-i)%k===0)bars+='<text class="pe" x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+o.labels[i]+'</text>';
+ }
+ plot.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+g+hits+bars+'</svg>';
+ $('.legend',host).innerHTML=o.legend.map(l=>'<li>'+(l.tick?'<span class="tk"></span>':'<span class="sw" style="background:'+l.c+'"></span>')+l.name+'</li>').join('');
+ if(sel[id]==null||sel[id]>=n)sel[id]=o.def!=null?o.def:n-1;
+ pick(host,sel[id]);
+}
+
+/* ---------- views ---------- */
+let view='today',range=7;
+const state={stamps:0,redeemed:0,msg:'',sort:{k:'net',d:-1},cerr:{},cres:null};
+const kpi=(l,v,s,c)=>'<div class="card kpi"><p class="lbl">'+l+'</p><p class="val '+(c||'')+'">'+v+'</p>'+(s?'<p class="sub">'+s+'</p>':'')+'</div>';
+const OUTROWS=()=>OUT.map((o,i)=>{const s=sum(o.s.slice(30)),p=sum(o.s.slice(0,30)),r=sum(o.r.slice(30));return{name:o.n,net:s,prev:p,rec:r,avg:Math.round(s/r),chg:s/p-1,today:TODAYOUT[i]}});
+
+function renderToday(){
+ const hh=NOWH+':00',ratio=NET/EXPNOW,d=ratio-1;
+ const ptxt=Math.abs(d)<.02?t('pace_on'):d>0?t('pace_ahead',{p:pct(d)}):t('pace_behind',{p:pct(-d)});
+ $('#asof').textContent=t('asof',{t:hh});
+ $('#kpis').innerHTML=kpi(t('k_net'),rm(NET))+kpi(t('k_rec'),nf(RECEIPTS,0))+kpi(t('k_avg'),rm(AVG))+kpi(t('k_pace'),signed(d),t('pace_vs',{h:hh}),d<-.02?'badc':'good');
+ $('#pacetxt').textContent=ptxt;
+ $('#pfill').style.width=Math.min(100,NET/TARGET*100)+'%';$('#pmark').style.left=(EXPNOW/TARGET*100)+'%';
+ $('#pdetail').textContent=t('pace_detail',{n:rm(NET),t:rm(TARGET),p:pct(NET/TARGET),h:hh,e:rm(EXPNOW)});
+ const ne=RCPT.length,hl=HOURS.map(h=>h+':00');
+ chart('c-hourly',{series:[{v:HSALES,c:'#0F5B47'}],ghost:EXPH,labels:HOURS.map(String),lw:22,ax:axRM,def:ne-1,
+  text:i=>i<ne?t('hr_text',{h:hl[i],s:rm(HSALES[i]),r:RCPT[i],e:rm(EXPH[i])}):t('hr_future',{h:hl[i],e:rm(EXPH[i])}),
+  legend:[{c:'#0F5B47',name:t('lg_actual')},{tick:1,name:t('lg_usual')}]});
+ $('#pay').innerHTML='<div class="stack" aria-hidden="true">'+PAYK.map((p,i)=>'<i style="width:'+(PAYV[i]/NET*100)+'%;background:'+p[2]+'"></i>').join('')+'</div><ul class="list">'+PAYK.map((p,i)=>'<li class="li"><span><span class="sw" style="background:'+p[2]+'"></span>'+t(p[3])+'</span><span>'+rm(PAYV[i])+' ('+pct(PAYV[i]/NET)+')</span></li>').join('')+'</ul>';
+ const best=[...ITEMS].sort((a,b)=>b.q-a.q).slice(0,5),mq=best[0].q;
+ $('#best').innerHTML=best.map(b=>'<li class="li"><span>'+b.n+'</span><span>'+t('units',{n:b.q})+'</span><span class="t"><i style="width:'+(b.q/mq*100)+'%"></i></span></li>').join('');
+ const R=OUTROWS().sort((a,b)=>a.chg-b.chg)[0],al=[[ptxt,'sales',d<-.02],[t('al_loy',{n:LOY.near}),'loyalty'],[t('al_close',{c:rm(CASH)}),'closing']];
+ if(R.chg<0)al.push([t('al_out',{o:R.name,p:pct(-R.chg)}),'outlets',true]);
+ $('#alerts').innerHTML=al.map(a=>'<li'+(a[2]?' class="warn"':'')+'><p>'+a[0]+'</p><button type="button" class="btn" data-go="'+a[1]+'">'+t('open_'+a[1])+'</button></li>').join('');
+}
+
+function period(n){const cur=DAY.slice(60-n),prev=DAY.slice(60-2*n,60-n);return{cur,prev,cs:sum(cur.map(x=>x.s)),ps:sum(prev.map(x=>x.s)),cr:sum(cur.map(x=>x.r))}}
+function renderSales(){
+ $$('[data-range]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.range===range));
+ const P=period(range),chg=P.cs-P.ps,best=P.cur.reduce((a,b)=>b.s>a.s?b:a);
+ $('#skpis').innerHTML=kpi(t('s_net'),rm(P.cs))+kpi(t('s_prev',{n:range}),rm(P.ps))+kpi(t('s_chg'),signed(P.cs/P.ps-1),rm(Math.abs(chg)),chg<0?'badc':'good')+kpi(t('s_rec'),nf(P.cr,0))+kpi(t('s_avgday'),rm(Math.round(P.cs/range)))+kpi(t('s_best'),rm(best.s),dLong(best.d));
+ chart('c-sales',{series:[{v:P.cur.map(x=>x.s),c:'#0F5B47'}],ghost:P.prev.map(x=>x.s),labels:P.cur.map(x=>dShort(x.d)),lw:48,ax:axRM,
+  text:i=>t('sales_text',{d:dLong(P.cur[i].d),s:rm(P.cur[i].s),r:P.cur[i].r,pd:dShort(P.prev[i].d),ps:rm(P.prev[i].s)}),
+  legend:[{c:'#0F5B47',name:t('lg_actual')},{tick:1,name:t('lg_prev')}]});
+ $('#cmp').textContent=t('sales_cmp',{n:range,a:rm(P.cs),b:rm(P.ps),c:(chg<0?'-':'+')+rm(Math.abs(chg)),p:signed(P.cs/P.ps-1)});
+ const rev=alloc(P.cs,ITEMS.map(i=>i.p*i.q)),rows=ITEMS.map((it,i)=>({n:it.n,r:rev[i],u:Math.round(rev[i]/it.p)})).sort((a,b)=>b.r-a.r);
+ $('#items').innerHTML=rows.map(r=>'<tr><td>'+r.n+'</td><td>'+nf(r.u,0)+'</td><td>'+rm(r.r)+'</td><td>'+pct(r.r/P.cs)+'</td></tr>').join('');
+ $('#itemsf').innerHTML='<tr><td>'+t('total')+'</td><td>'+nf(sum(rows.map(r=>r.u)),0)+'</td><td>'+rm(sum(rows.map(r=>r.r)))+'</td><td>'+pct(1)+'</td></tr>';
+}
+function exportCsv(){
+ const P=period(range);
+ const lines=['date,net_sales_rm,receipts,previous_period_date,previous_period_net_sales_rm'].concat(P.cur.map((x,i)=>[iso(x.d),(x.s/100).toFixed(2),x.r,iso(P.prev[i].d),(P.prev[i].s/100).toFixed(2)].join(',')));
+ lines.push(['total',(P.cs/100).toFixed(2),P.cr,'',(P.ps/100).toFixed(2)].join(','));
+ const u=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=u;a.download='kopi-contoh-sales-'+range+'d.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ $('#exportmsg').textContent=t('exported',{n:range});
+}
+
+function cardSvg(){
+ let s='<svg class="stamps" viewBox="0 0 340 150" role="img" aria-label="'+t('st_n',{n:state.stamps,m:10-state.stamps})+'">';
+ for(let i=0;i<10;i++){const cx=34+62*(i%5),cy=42+66*Math.floor(i/5),on=i<state.stamps;
+  s+=on?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#0F5B47"/><path d="M'+(cx-9)+' '+cy+'l6 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  :i===9?'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#F2B441" stroke="#16211D" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#16211D">10</text>'
+  :'<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="#fff" stroke="#59665F" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="15" fill="#59665F">'+(i+1)+'</text>';}
+ return s+'</svg>';
+}
+function renderLoyalty(){
+ const n=state.stamps,full=n===10;
+ $('#card').innerHTML=cardSvg();
+ $('#cardst').textContent=(state.msg?t(state.msg)+' ':'')+(full?t('st_full'):t('st_n',{n:n,m:10-n}));
+ $('#add').disabled=full;$('#undo').disabled=n===0;$('#redeem').disabled=!full;
+ $('#redhint').textContent=full?t('redeem_ready'):t('redeem_hint');
+ const nw=sum(LOY.nw),rv=sum(LOY.rv),extra=state.redeemed*10+n;
+ $('#mtot').innerHTML=kpi(t('m_members'),nf(LOY.base+nw,0))+kpi(t('m_new'),nf(nw,0))+kpi(t('m_ret'),nf(rv,0))+kpi(t('m_share'),pct(rv/(rv+nw)))+kpi(t('m_stamps'),nf(rv+nw+extra,0))+kpi(t('m_red'),nf(LOY.redBase+state.redeemed,0));
+ chart('c-loy',{series:[{v:LOY.rv,c:'#0F5B47'},{v:LOY.nw,c:'#5B8F7C'}],labels:LOY.rv.map((_,i)=>dShort(weekDate(i))),lw:48,ax:axN,
+  text:i=>t('loy_text',{d:dShort(weekDate(i)),r:LOY.rv[i],n:LOY.nw[i]}),
+  legend:[{c:'#0F5B47',name:t('lg_ret')},{c:'#5B8F7C',name:t('lg_new')}]});
+}
+
+const FIELDS=['float','counted','out'];
+function parseAmt(s){s=s.trim();if(!s)return{e:'e_empty'};if(s[0]==='-')return{e:'e_neg'};if(!/^\d{1,7}(\.\d{1,2})?$/.test(s))return{e:'e_fmt'};return{v:Math.round(parseFloat(s)*100)}}
+function checkClosing(){
+ const v={};state.cerr={};state.cres=null;
+ FIELDS.forEach(f=>{const r=parseAmt($('#f-'+f).value);if(r.e)state.cerr[f]=r.e;else v[f]=r.v});
+ if(!Object.keys(state.cerr).length){const exp=v.float+CASH-v.out;state.cres={float:v.float,out:v.out,cnt:v.counted,exp:exp,diff:v.counted-exp}}
+ renderClosing();
+ if(Object.keys(state.cerr).length)$('#f-'+Object.keys(state.cerr)[0]).focus();
+}
+function renderClosing(){
+ FIELDS.forEach(f=>{const e=state.cerr[f],i=$('#f-'+f);$('#e-'+f).textContent=e?t(e):'';if(e)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')});
+ const el=$('#cres'),c=state.cres;
+ if(Object.keys(state.cerr).length){el.innerHTML='<p class="badc"><b>'+t('e_sum')+'</b></p>';return}
+ if(!c){el.innerHTML='<p class="muted">'+t('cl_none')+'</p><p class="foot">'+t('formula')+'</p>';return}
+ const k=c.diff===0?'match':c.diff<0?'short':'over';
+ const ic={match:'<path d="M5 13l4 4L19 7"/>',short:'<path d="M12 5v14M6 13l6 6 6-6"/>',over:'<path d="M12 19V5M6 11l6-6 6 6"/>'}[k];
+ el.innerHTML='<div class="state '+k+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="'+(k==='match'?'#0F5B47':'#A63D2F')+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><div><b>'+(k==='match'?t('res_match'):t('res_'+k,{a:rm(Math.abs(c.diff))}))+'</b><span>'+t('res_'+k+'_d')+'</span></div></div>'
+  +'<dl class="calc"><dt>'+t('r_float')+'</dt><dd>'+rm(c.float)+'</dd><dt>'+t('r_cash')+'</dt><dd>+ '+rm(CASH)+'</dd><dt>'+t('r_out')+'</dt><dd>- '+rm(c.out)+'</dd><dt>'+t('r_exp')+'</dt><dd>'+rm(c.exp)+'</dd><dt>'+t('r_cnt')+'</dt><dd>'+rm(c.cnt)+'</dd><dt>'+t('r_diff')+'</dt><dd>'+(c.diff>0?'+':c.diff<0?'-':'')+rm(Math.abs(c.diff))+'</dd></dl><p class="foot">'+t('formula')+'</p>';
+}
+
+const OCOLS=[['name','oc_name'],['net','oc_net'],['rec','oc_rec'],['avg','oc_avg'],['chg','oc_chg'],['today','oc_today']];
+function renderOutlets(){
+ const rows=OUTROWS(),S=state.sort;
+ rows.sort((a,b)=>(S.k==='name'?a.name.localeCompare(b.name):a[S.k]-b[S.k])*S.d);
+ const ch='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="';
+ $('#othead').innerHTML='<tr>'+OCOLS.map(c=>'<th scope="col" aria-sort="'+(S.k===c[0]?(S.d>0?'ascending':'descending'):'none')+'"><button type="button" class="sortb" data-sort="'+c[0]+'">'+t(c[1])+(S.k===c[0]?ch+(S.d>0?'M6 15l6-6 6 6':'M6 9l6 6 6-6')+'"/></svg>':'')+'</button></th>').join('')+'</tr>';
+ const cl=v=>'<span class="'+(v<0?'badc':'good')+'">'+signed(v)+'</span>';
+ $('#otbody').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+rm(r.net)+'</td><td>'+nf(r.rec,0)+'</td><td>'+rm(r.avg)+'</td><td>'+cl(r.chg)+'</td><td>'+rm(r.today)+'</td></tr>').join('');
+ const all=OUTROWS(),n=sum(all.map(r=>r.net)),p=sum(all.map(r=>r.prev)),rc=sum(all.map(r=>r.rec));
+ $('#otfoot').innerHTML='<tr><td>'+t('total')+'</td><td>'+rm(n)+'</td><td>'+nf(rc,0)+'</td><td>'+rm(Math.round(n/rc))+'</td><td>'+cl(n/p-1)+'</td><td>'+rm(sum(all.map(r=>r.today)))+'</td></tr>';
+ const by=[...OUTROWS()].sort((a,b)=>b.net-a.net);
+ chart('c-out',{series:[{v:by.map(r=>r.net),c:'#0F5B47'}],ghost:by.map(r=>r.prev),labels:by.map(r=>r.name),lw:110,ax:axRM,
+  text:i=>t('out_text',{o:by[i].name,a:rm(by[i].net),b:rm(by[i].prev)}),
+  legend:[{c:'#0F5B47',name:t('lg_cur30')},{tick:1,name:t('lg_prev30')}]});
+}
+
+const RENDER={today:renderToday,sales:renderSales,loyalty:renderLoyalty,closing:renderClosing,outlets:renderOutlets};
+function show(v,focus){
+ if(!RENDER[v])v='today';view=v;
+ $$('main>section[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ $$('nav [data-view]').forEach(b=>{if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ RENDER[v]();
+ try{history.replaceState(null,'','#'+v)}catch(e){}
+ if(focus){const h=$('#h-'+v);h.focus();window.scrollTo(0,0)}
+}
+function applyLang(){
+ document.documentElement.lang=lang;document.title=t('title');
+ $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+ $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
+ $('#exportmsg').textContent='';
+ show(view);
+}
+
+/* ---------- events ---------- */
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('ks-lang',lang)}catch(e){}applyLang()}));
+$$('nav [data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view,true)));
+$('#alerts').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+$$('[data-range]').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.range;delete sel['c-sales'];$('#exportmsg').textContent='';renderSales()}));
+$('#export').addEventListener('click',exportCsv);
+$('#add').addEventListener('click',()=>{if(state.stamps<10){state.stamps++;state.msg='msg_added';renderLoyalty()}});
+$('#undo').addEventListener('click',()=>{if(state.stamps>0){state.stamps--;state.msg='msg_undo';renderLoyalty()}});
+$('#redeem').addEventListener('click',()=>{if(state.stamps===10){state.stamps=0;state.redeemed++;state.msg='msg_red';renderLoyalty()}});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();checkClosing()});
+$('#cclr').addEventListener('click',()=>{FIELDS.forEach(f=>$('#f-'+f).value='');state.cerr={};state.cres=null;renderClosing();$('#f-float').focus()});
+$('#cex').addEventListener('click',()=>{const fl=20000,po=3500,exp=fl+CASH-po,f=s=>(s/100).toFixed(2);$('#f-float').value=f(fl);$('#f-out').value=f(po);$('#f-counted').value=f(exp-200);checkClosing()});
+$('#othead').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const k=b.dataset.sort,S=state.sort;if(S.k===k)S.d=-S.d;else{S.k=k;S.d=k==='name'?1:-1}renderOutlets();
+ $('[data-sort="'+k+'"]').focus();$('#sortmsg').textContent=t('sorted',{c:t(OCOLS.find(c=>c[0]===k)[1]),d:t(S.d>0?'asc':'desc')})});
+let lastW=0,raf=0;
+window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(innerWidth!==lastW){lastW=innerWidth;RENDER[view]()}})});
+lastW=innerWidth;
+applyLang();
+const h=location.hash.slice(1);if(RENDER[h])show(h);
+})();
+</script>
+</body>
+</html>

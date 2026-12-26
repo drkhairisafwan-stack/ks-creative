@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS Creative Solution | Know your cafe's day before you lock the door</title>
+<meta name="description" content="An owner dashboard and a digital loyalty card for small cafes that use Loyverse.">
+<style>
+:root{--bg:#F6F7F4;--ink:#16211D;--mut:#59665F;--line:#DDE3DE;--g:#0F5B47;--gold:#F2B441;--bad:#A63D2F;--soft:#E8F0EC;--r:14px;--sh:0 1px 2px rgba(22,33,29,.05),0 4px 14px rgba(22,33,29,.06)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin-bottom:8px}
+h3{font-size:1.0625rem;line-height:1.3;margin-bottom:6px}
+.muted{color:var(--mut)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--g);color:#fff;padding:12px 16px;border-radius:8px;z-index:30}
+.skip:focus{top:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:6px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700}
+.brand svg{width:32px;height:32px;flex:none}
+.links{display:none;gap:4px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;border-radius:8px;font-weight:500}
+.links a:hover{background:var(--soft)}
+@media(min-width:900px){.links{display:flex}}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--g)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:#0B4636}
+.btn.lg{min-height:52px;padding:0 26px;font-size:17px}
+.btn[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+section{padding:56px 0}
+.hero{padding:40px 0 56px}
+.herogrid{display:grid;gap:32px;align-items:center}
+@media(min-width:960px){.herogrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px}}
+.hero p.lead{font-size:1.125rem;margin-top:16px;max-width:34em;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pilot{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:.875rem;color:var(--ink)}
+.pilot i{display:block;width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;min-width:0}
+.prev{padding:16px}
+.prevhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.badge{display:inline-block;padding:3px 10px;border:1px solid var(--g);color:var(--g);border-radius:99px;font-size:.8125rem;font-weight:600;background:#fff}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}
+.mini small{display:block;color:var(--mut);font-size:.75rem}
+.mini b{display:block;font-size:clamp(.78rem,3.3vw,1rem);white-space:nowrap}
+.prev svg{display:block;width:100%;height:auto}
+.prev text{font-family:inherit;fill:#59665F;font-size:11px}
+.prevgrid{display:grid;gap:12px}
+@media(min-width:520px){.prevgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.prevgrid h3{font-size:.8125rem;color:var(--mut);font-weight:600;margin-bottom:4px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:40em;margin-bottom:28px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:18px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+.switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.switch .btn{border-color:transparent;min-height:44px}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px}
+.plan{display:flex;flex-direction:column;position:relative}
+.plan.rec{border:2px solid var(--g)}
+.tag{position:absolute;top:-13px;left:16px;background:var(--gold);color:var(--ink);font-weight:700;font-size:.8125rem;padding:2px 12px;border-radius:99px}
+.price{margin:10px 0 2px;font-size:2rem;font-weight:700;line-height:1.1}
+.price small{font-size:1rem;font-weight:500;color:var(--mut)}
+.setup{color:var(--mut);margin-bottom:14px}
+.feat{display:grid;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.feat li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.feat svg{width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.note{margin-top:16px;color:var(--mut);font-size:.9375rem}
+.chooser{margin-top:32px;display:grid;gap:16px}
+@media(min-width:760px){.chooser{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label,legend{font-weight:600;display:block;margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+select{width:100%;min-height:44px;padding:0 12px;border:1px solid #8A968F;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid #8A968F;border-radius:10px;margin-bottom:8px;cursor:pointer;font-weight:500;background:#fff}
+.opt input{width:20px;height:20px;accent-color:var(--g);margin:0}
+.opt:has(input:checked){border-color:var(--g);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--g);outline-offset:2px}
+.result{background:var(--soft);border-radius:12px;padding:16px;min-height:100%}
+.result h3{font-size:1.25rem}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;min-height:44px;padding:10px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(45deg);margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 18px 16px;color:var(--ink)}
+.final{text-align:center}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--mut);font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html" data-i18n-aria="brand_l" aria-label="KS Creative Solution, home">
+   <svg viewBox="0 0 32 32" role="img" aria-label="KS Creative Solution"><rect width="32" height="32" rx="8" fill="#0F5B47"/><text x="14" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,Arial,sans-serif">KS</text><circle cx="25" cy="8" r="3" fill="#F2B441"/></svg>
+   <span>KS Creative</span>
+  </a>
+  <nav class="links" data-i18n-aria="nav_l" aria-label="Page sections">
+   <a href="#problem" data-i18n="nav_problem">The problem</a>
+   <a href="#get" data-i18n="nav_get">What you get</a>
+   <a href="#setup" data-i18n="nav_setup">Setup</a>
+   <a href="#plans" data-i18n="nav_plans">Plans</a>
+   <a href="#faq" data-i18n="nav_faq">Questions</a>
+  </nav>
+  <div class="tools">
+   <div class="lang" role="group" data-i18n-aria="lang_l" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+   </div>
+   <a class="btn pri" href="demo-dashboard.html" data-i18n="cta_demo">Try the demo</a>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero">
+  <div class="wrap herogrid">
+   <div>
+    <h1 data-i18n="hero_h">Know your cafe's day before you lock the door.</h1>
+    <p class="lead" data-i18n="hero_p">An owner dashboard and a digital loyalty card for small cafes that already use Loyverse. You keep your till. We set it up in person.</p>
+    <div class="cta">
+     <a class="btn pri lg" href="demo-dashboard.html" data-i18n="cta_demo">Try the demo</a>
+     <a class="btn lg" href="#plans" data-i18n="cta_plans">See plans</a>
+    </div>
+    <p class="pilot"><i aria-hidden="true"></i><span data-i18n="pilot">In pilot preparation. Not open to every cafe yet.</span></p>
+   </div>
+   <div class="card prev" id="preview">
+    <div class="prevhead"><b>Kopi Contoh</b><span class="badge" data-i18n="sample">Sample data</span></div>
+    <div class="mini" id="pk" aria-live="polite"></div>
+    <div class="prevgrid">
+     <div><h3 data-i18n="pv_hour">Sales by hour</h3><div id="pchart"></div></div>
+     <div><h3 data-i18n="pv_card">Loyalty card</h3><div id="pcard"></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="problem" class="band">
+  <div class="wrap">
+   <div class="sec-head"><h2 data-i18n="prob_h">Checking the day should not mean scrolling</h2><p class="muted" data-i18n="prob_p">Most small cafes have the numbers. They are just hard to see at the end of a long day.</p></div>
+   <ul class="grid g3">
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3 data-i18n="p1_h">Sales by WhatsApp</h3><p class="muted" data-i18n="p1_p">You ask staff for the number and wait for a reply, or you scroll through Loyverse after closing.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/></svg></div><h3 data-i18n="p2_h">Cash that is hard to check</h3><p class="muted" data-i18n="p2_p">Without a set closing routine, a short drawer is found late, or not at all.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 8v6M14 11h6"/></svg></div><h3 data-i18n="p3_h">Regulars you cannot see</h3><p class="muted" data-i18n="p3_p">Paper stamp cards get lost, and you cannot count who comes back.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="get">
+  <div class="wrap">
+   <div class="sec-head"><h2 data-i18n="get_h">What you get</h2><p class="muted" data-i18n="get_p">Your till stays as it is. We add the view on top.</p></div>
+   <ul class="grid g3">
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></div><h3 data-i18n="g1_h">Owner dashboard</h3><p class="muted" data-i18n="g1_p">Net sales, receipts, average receipt, pace against your target, sales by hour, payment mix and best sellers.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg></div><h3 data-i18n="g2_h">Digital loyalty card</h3><p class="muted" data-i18n="g2_p">A branded web stamp card, staff PINs and an NFC stand for the counter. No app to install.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3 data-i18n="g3_h">Cash closing</h3><p class="muted" data-i18n="g3_p">Enter the float, the counted cash and what was paid out. See at once if the drawer matches, is short or is over.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3 data-i18n="g4_h">Weekly summary</h3><p class="muted" data-i18n="g4_p">A short summary of the week, so you do not have to build it yourself.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></div><h3 data-i18n="g5_h">Outlet comparison</h3><p class="muted" data-i18n="g5_p">Up to 3 outlets side by side, on the Cawangan plan.</p></li>
+    <li class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3 data-i18n="g6_h">Your data stays yours</h3><p class="muted" data-i18n="g6_p">We connect to Loyverse with read-only access. We do not ask for personal access tokens.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="setup" class="band">
+  <div class="wrap">
+   <div class="sec-head"><h2 data-i18n="set_h">How setup works</h2><p class="muted" data-i18n="set_p">Three steps, done with you at your cafe.</p></div>
+   <ol class="steps">
+    <li class="card"><h3 data-i18n="s1_h">We visit your cafe</h3><p class="muted" data-i18n="s1_p">We meet you, connect Loyverse with read-only access and agree your daily target.</p></li>
+    <li class="card"><h3 data-i18n="s2_h">We set up the card and dashboard</h3><p class="muted" data-i18n="s2_p">Your branded stamp card, staff PINs and the NFC stand at the counter, plus your dashboard.</p></li>
+    <li class="card"><h3 data-i18n="s3_h">You use it every day</h3><p class="muted" data-i18n="s3_p">Check the day from your phone, close cash at night and stamp cards at the till.</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section id="plans">
+  <div class="wrap">
+   <div class="sec-head"><h2 data-i18n="plans_h">Plans</h2><p class="muted"><b data-i18n="proposed">Proposed launch pricing.</b> <span data-i18n="plans_p">Prices are in Malaysian ringgit and may change before launch.</span></p></div>
+   <div class="switch" role="group" data-i18n-aria="bill_l" aria-label="Billing period">
+    <button type="button" class="btn" data-bill="monthly" aria-pressed="true" data-i18n="monthly">Monthly</button>
+    <button type="button" class="btn" data-bill="yearly" aria-pressed="false" data-i18n="yearly">Yearly</button>
+   </div>
+   <p class="note" id="billnote" aria-live="polite"></p>
+   <div class="plans">
+    <article class="card plan" data-plan="kad">
+     <span class="tag" hidden></span>
+     <h3>Kad</h3><p class="muted" data-i18n="kad_d">The loyalty card on its own.</p>
+     <p class="price"><span class="amt">RM49</span> <small class="per">a month</small></p>
+     <p class="setup"><span data-i18n="setup_l">Setup, once:</span> <span class="su">RM199</span></p>
+     <ul class="feat" data-feat="kad"></ul>
+    </article>
+    <article class="card plan" data-plan="kedai">
+     <span class="tag" hidden></span>
+     <h3>Kedai</h3><p class="muted" data-i18n="kedai_d">Card and owner dashboard for one cafe.</p>
+     <p class="price"><span class="amt">RM129</span> <small class="per">a month</small></p>
+     <p class="setup"><span data-i18n="setup_l">Setup, once:</span> <span class="su">RM499</span></p>
+     <ul class="feat" data-feat="kedai"></ul>
+    </article>
+    <article class="card plan" data-plan="cawangan">
+     <span class="tag" hidden></span>
+     <h3>Cawangan</h3><p class="muted" data-i18n="cawangan_d">Kedai for up to 3 outlets.</p>
+     <p class="price"><span class="amt">RM229</span> <small class="per">a month</small></p>
+     <p class="setup"><span data-i18n="setup_l">Setup, once:</span> <span class="su">RM899</span></p>
+     <ul class="feat" data-feat="cawangan"></ul>
+    </article>
+   </div>
+   <p class="note" data-i18n="founding">Founding offer: the first 5 cafes get the first month free, in return for honest feedback.</p>
+
+   <div class="chooser">
+    <form class="card" id="chooser" onsubmit="return false">
+     <h3 data-i18n="ch_h">Which plan fits?</h3>
+     <div style="margin-bottom:14px"><label for="outlets" data-i18n="ch_outlets">How many outlets?</label>
+      <select id="outlets"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+     <fieldset><legend data-i18n="ch_want">What do you want?</legend>
+      <label class="opt"><input type="radio" name="want" value="both" checked><span data-i18n="ch_both">Dashboard and loyalty card</span></label>
+      <label class="opt"><input type="radio" name="want" value="card"><span data-i18n="ch_card">Loyalty card only</span></label>
+     </fieldset>
+    </form>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="faq" class="band">
+  <div class="wrap">
+   <div class="sec-head"><h2 data-i18n="faq_h">Questions and answers</h2></div>
+   <details><summary data-i18n="q1">Do I keep my Loyverse till?</summary><p data-i18n="a1">Yes. You keep your till and your Loyverse account. We read your sales from it and add the dashboard and loyalty card on top.</p></details>
+   <details><summary data-i18n="q2">Whose data is it?</summary><p data-i18n="a2">The cafe's. We only handle it on behalf of the cafe.</p></details>
+   <details><summary data-i18n="q3">Can I see older sales?</summary><p data-i18n="a3">Loyverse shares only the last 31 days without its paid Unlimited Sales History add-on. So we keep your history from the day you join.</p></details>
+   <details><summary data-i18n="q4">Is it ready now?</summary><p data-i18n="a4">The product is in pilot preparation. The demo shows how it will work, using sample data. Prices are proposed launch pricing.</p></details>
+   <details><summary data-i18n="q5">How do you connect to Loyverse?</summary><p data-i18n="a5">With Loyverse's own sign-in and read-only access. We do not collect personal access tokens.</p></details>
+  </div>
+ </section>
+
+ <section class="final">
+  <div class="wrap">
+   <h2 data-i18n="fin_h">See it with sample data</h2>
+   <p class="muted" data-i18n="fin_p">Click through the demo for a fictional cafe called Kopi Contoh.</p>
+   <div class="cta"><a class="btn pri lg" href="demo-dashboard.html" data-i18n="cta_demo">Try the demo</a></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>KS Creative Solution</span>
+  <span data-i18n="foot">In pilot preparation. Sample data shown is for the fictional Kopi Contoh.</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+/* one price table, used by cards and chooser */
+const PLANS={kad:{m:49,s:199},kedai:{m:129,s:499},cawangan:{m:229,s:899}};
+const FEATS={
+ kad:['f_card','f_pin','f_nfc'],
+ kedai:['f_kad','f_dash','f_sync','f_close','f_week'],
+ cawangan:['f_kedai','f_three','f_cmp']};
+
+const I18N={en:{
+title:"KS Creative Solution | Know your cafe's day before you lock the door",skip:'Skip to content',brand_l:'KS Creative Solution, home',nav_l:'Page sections',lang_l:'Language',
+nav_problem:'The problem',nav_get:'What you get',nav_setup:'Setup',nav_plans:'Plans',nav_faq:'Questions',cta_demo:'Try the demo',cta_plans:'See plans',
+hero_h:"Know your cafe's day before you lock the door.",hero_p:'An owner dashboard and a digital loyalty card for small cafes that already use Loyverse. You keep your till. We set it up in person.',
+pilot:'In pilot preparation. Not open to every cafe yet.',sample:'Sample data',
+pv_hour:'Sales by hour',pv_card:'Loyalty card',pv_net:'Net sales',pv_rec:'Receipts',pv_avg:'Average receipt',
+pv_chart:'Bar chart of sample sales by hour, from {a} to {b}. Highest hour: {h}, {v}.',pv_stamps:'Sample stamp card, {n} of 10 stamps',pv_stamptxt:'{n} of 10 stamps',
+prob_h:'Checking the day should not mean scrolling',prob_p:'Most small cafes have the numbers. They are just hard to see at the end of a long day.',
+p1_h:'Sales by WhatsApp',p1_p:'You ask staff for the number and wait for a reply, or you scroll through Loyverse after closing.',
+p2_h:'Cash that is hard to check',p2_p:'Without a set closing routine, a short drawer is found late, or not at all.',
+p3_h:'Regulars you cannot see',p3_p:'Paper stamp cards get lost, and you cannot count who comes back.',
+get_h:'What you get',get_p:'Your till stays as it is. We add the view on top.',
+g1_h:'Owner dashboard',g1_p:'Net sales, receipts, average receipt, pace against your target, sales by hour, payment mix and best sellers.',
+g2_h:'Digital loyalty card',g2_p:'A branded web stamp card, staff PINs and an NFC stand for the counter. No app to install.',
+g3_h:'Cash closing',g3_p:'Enter the float, the counted cash and what was paid out. See at once if the drawer matches, is short or is over.',
+g4_h:'Weekly summary',g4_p:'A short summary of the week, so you do not have to build it yourself.',
+g5_h:'Outlet comparison',g5_p:'Up to 3 outlets side by side, on the Cawangan plan.',
+g6_h:'Your data stays yours',g6_p:'We connect to Loyverse with read-only access. We do not ask for personal access tokens.',
+set_h:'How setup works',set_p:'Three steps, done with you at your cafe.',
+s1_h:'We visit your cafe',s1_p:'We meet you, connect Loyverse with read-only access and agree your daily target.',
+s2_h:'We set up the card and dashboard',s2_p:'Your branded stamp card, staff PINs and the NFC stand at the counter, plus your dashboard.',
+s3_h:'You use it every day',s3_p:'Check the day from your phone, close cash at night and stamp cards at the till.',
+plans_h:'Plans',proposed:'Proposed launch pricing.',plans_p:'Prices are in Malaysian ringgit and may change before launch.',
+bill_l:'Billing period',monthly:'Monthly',yearly:'Yearly',
+note_m:'Billed monthly. Switch to yearly to pay for 10 months and get 12.',note_y:'Yearly: pay 10 months, get 12. The yearly price is 10 times the monthly price.',
+kad_d:'The loyalty card on its own.',kedai_d:'Card and owner dashboard for one cafe.',cawangan_d:'Kedai for up to 3 outlets.',
+a_month:'a month',a_year:'a year',setup_l:'Setup, once:',suggested:'Suggested for you',
+f_card:'Branded web stamp card',f_pin:'Staff PINs',f_nfc:'NFC counter stand',f_kad:'Everything in Kad',f_dash:'Owner dashboard',f_sync:'Loyverse sync',f_close:'Cash closing',f_week:'Weekly summary',f_kedai:'Everything in Kedai',f_three:'Up to 3 outlets',f_cmp:'Outlet comparison',
+founding:'Founding offer: the first 5 cafes get the first month free, in return for honest feedback.',
+ch_h:'Which plan fits?',ch_outlets:'How many outlets?',ch_want:'What do you want?',ch_both:'Dashboard and loyalty card',ch_card:'Loyalty card only',
+res_h:'We suggest {p}',res_price_m:'{a} a month, plus {s} setup, once.',res_price_y:'{a} a year (10 months for 12), plus {s} setup, once.',
+res_kad:'The branded stamp card, staff PINs and NFC stand.',res_kedai:'The card plus the owner dashboard, Loyverse sync, cash closing and weekly summary.',res_cawangan:'Everything in Kedai for up to {n} outlets, with outlet comparison.',
+res_kad_multi:' These proposed plans do not price a card for several outlets, so we would confirm that with you.',res_pilot:'Proposed launch pricing.',
+faq_h:'Questions and answers',
+q1:'Do I keep my Loyverse till?',a1:'Yes. You keep your till and your Loyverse account. We read your sales from it and add the dashboard and loyalty card on top.',
+q2:'Whose data is it?',a2:"The cafe's. We only handle it on behalf of the cafe.",
+q3:'Can I see older sales?',a3:'Loyverse shares only the last 31 days without its paid Unlimited Sales History add-on. So we keep your history from the day you join.',
+q4:'Is it ready now?',a4:'The product is in pilot preparation. The demo shows how it will work, using sample data. Prices are proposed launch pricing.',
+q5:'How do you connect to Loyverse?',a5:"With Loyverse's own sign-in and read-only access. We do not collect personal access tokens.",
+fin_h:'See it with sample data',fin_p:'Click through the demo for a fictional cafe called Kopi Contoh.',
+foot:'In pilot preparation. Sample data shown is for the fictional Kopi Contoh.'},
+ms:{
+title:'KS Creative Solution | Tahu hari kafe anda sebelum anda kunci pintu',skip:'Terus ke kandungan',brand_l:'KS Creative Solution, laman utama',nav_l:'Bahagian laman',lang_l:'Bahasa',
+nav_problem:'Masalah',nav_get:'Apa yang anda dapat',nav_setup:'Persediaan',nav_plans:'Pelan',nav_faq:'Soalan',cta_demo:'Cuba demo',cta_plans:'Lihat pelan',
+hero_h:'Tahu hari kafe anda sebelum anda kunci pintu.',hero_p:'Papan pemuka pemilik dan kad kesetiaan digital untuk kafe kecil yang sudah guna Loyverse. Anda kekalkan mesin kasir anda. Kami buat persediaan secara bersemuka.',
+pilot:'Dalam persediaan pilot. Belum dibuka kepada semua kafe.',sample:'Data contoh',
+pv_hour:'Jualan mengikut jam',pv_card:'Kad kesetiaan',pv_net:'Jualan bersih',pv_rec:'Resit',pv_avg:'Purata resit',
+pv_chart:'Carta bar jualan contoh mengikut jam, dari {a} hingga {b}. Jam tertinggi: {h}, {v}.',pv_stamps:'Kad setem contoh, {n} daripada 10 setem',pv_stamptxt:'{n} daripada 10 setem',
+prob_h:'Menyemak hari tidak sepatutnya perlu menatal',prob_p:'Kebanyakan kafe kecil ada angkanya. Cuma sukar dilihat di hujung hari yang panjang.',
+p1_h:'Jualan melalui WhatsApp',p1_p:'Anda tanya pekerja untuk angka dan tunggu balasan, atau anda tatal Loyverse selepas tutup.',
+p2_h:'Tunai yang sukar disemak',p2_p:'Tanpa rutin penutupan yang tetap, laci yang kurang dikesan lambat, atau tidak langsung.',
+p3_h:'Pelanggan setia yang tidak kelihatan',p3_p:'Kad setem kertas mudah hilang, dan anda tidak dapat mengira siapa yang kembali.',
+get_h:'Apa yang anda dapat',get_p:'Mesin kasir anda kekal. Kami tambah paparan di atasnya.',
+g1_h:'Papan pemuka pemilik',g1_p:'Jualan bersih, resit, purata resit, kadar jualan berbanding sasaran, jualan mengikut jam, campuran bayaran dan terlaris.',
+g2_h:'Kad kesetiaan digital',g2_p:'Kad setem web berjenama, PIN pekerja dan pendiri NFC untuk kaunter. Tiada aplikasi untuk dipasang.',
+g3_h:'Penutupan tunai',g3_p:'Masukkan modal awal laci, tunai yang dikira dan bayaran keluar. Terus nampak sama ada laci sepadan, kurang atau lebih.',
+g4_h:'Ringkasan mingguan',g4_p:'Ringkasan pendek minggu anda, supaya anda tidak perlu menyediakannya sendiri.',
+g5_h:'Perbandingan cawangan',g5_p:'Sehingga 3 cawangan bersebelahan, dalam pelan Cawangan.',
+g6_h:'Data anda kekal milik anda',g6_p:'Kami sambung ke Loyverse dengan akses baca sahaja. Kami tidak minta token akses peribadi.',
+set_h:'Cara persediaan berjalan',set_p:'Tiga langkah, dibuat bersama anda di kafe anda.',
+s1_h:'Kami melawat kafe anda',s1_p:'Kami berjumpa anda, sambung Loyverse dengan akses baca sahaja dan tetapkan sasaran harian anda.',
+s2_h:'Kami sediakan kad dan papan pemuka',s2_p:'Kad setem berjenama, PIN pekerja dan pendiri NFC di kaunter, serta papan pemuka anda.',
+s3_h:'Anda guna setiap hari',s3_p:'Semak hari dari telefon, tutup tunai pada waktu malam dan cop kad di kaunter.',
+plans_h:'Pelan',proposed:'Harga pelancaran dicadangkan.',plans_p:'Harga dalam ringgit Malaysia dan boleh berubah sebelum pelancaran.',
+bill_l:'Tempoh bil',monthly:'Bulanan',yearly:'Tahunan',
+note_m:'Dibil setiap bulan. Tukar ke tahunan untuk bayar 10 bulan dan dapat 12.',note_y:'Tahunan: bayar 10 bulan, dapat 12. Harga tahunan ialah 10 kali harga bulanan.',
+kad_d:'Kad kesetiaan sahaja.',kedai_d:'Kad dan papan pemuka pemilik untuk satu kafe.',cawangan_d:'Kedai untuk sehingga 3 cawangan.',
+a_month:'sebulan',a_year:'setahun',setup_l:'Persediaan, sekali:',suggested:'Dicadangkan untuk anda',
+f_card:'Kad setem web berjenama',f_pin:'PIN pekerja',f_nfc:'Pendiri NFC kaunter',f_kad:'Semua dalam Kad',f_dash:'Papan pemuka pemilik',f_sync:'Segerak Loyverse',f_close:'Penutupan tunai',f_week:'Ringkasan mingguan',f_kedai:'Semua dalam Kedai',f_three:'Sehingga 3 cawangan',f_cmp:'Perbandingan cawangan',
+founding:'Tawaran pengasas: 5 kafe pertama dapat bulan pertama percuma, sebagai balasan maklum balas yang jujur.',
+ch_h:'Pelan mana yang sesuai?',ch_outlets:'Berapa banyak cawangan?',ch_want:'Apa yang anda mahu?',ch_both:'Papan pemuka dan kad kesetiaan',ch_card:'Kad kesetiaan sahaja',
+res_h:'Kami cadangkan {p}',res_price_m:'{a} sebulan, serta {s} persediaan, sekali.',res_price_y:'{a} setahun (10 bulan untuk 12), serta {s} persediaan, sekali.',
+res_kad:'Kad setem berjenama, PIN pekerja dan pendiri NFC.',res_kedai:'Kad serta papan pemuka pemilik, segerak Loyverse, penutupan tunai dan ringkasan mingguan.',res_cawangan:'Semua dalam Kedai untuk sehingga {n} cawangan, dengan perbandingan cawangan.',
+res_kad_multi:' Pelan yang dicadangkan ini tidak meletakkan harga kad untuk beberapa cawangan, jadi kami akan sahkan dengan anda.',res_pilot:'Harga pelancaran dicadangkan.',
+faq_h:'Soalan dan jawapan',
+q1:'Adakah saya kekalkan mesin kasir Loyverse?',a1:'Ya. Anda kekalkan mesin kasir dan akaun Loyverse anda. Kami baca jualan anda daripadanya dan tambah papan pemuka serta kad kesetiaan di atasnya.',
+q2:'Data ini milik siapa?',a2:'Milik kafe. Kami hanya mengendalikannya bagi pihak kafe.',
+q3:'Bolehkah saya lihat jualan lama?',a3:'Loyverse hanya kongsi 31 hari lepas tanpa tambahan berbayar Unlimited Sales History. Jadi kami simpan sejarah anda dari hari anda menyertai.',
+q4:'Adakah ia sudah siap?',a4:'Produk ini dalam persediaan pilot. Demo menunjukkan cara ia akan berfungsi, menggunakan data contoh. Harga ialah harga pelancaran dicadangkan.',
+q5:'Bagaimana anda sambung ke Loyverse?',a5:'Dengan log masuk Loyverse sendiri dan akses baca sahaja. Kami tidak kumpul token akses peribadi.',
+fin_h:'Lihat dengan data contoh',fin_p:'Klik demo untuk kafe rekaan bernama Kopi Contoh.',
+foot:'Dalam persediaan pilot. Data contoh yang ditunjukkan ialah untuk Kopi Contoh yang rekaan.'}};
+let lang='en',bill='monthly';
+try{if(localStorage.getItem('ks-lang')==='ms')lang='ms'}catch(e){}
+const t=(k,p)=>{let s=I18N[lang][k]??I18N.en[k]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
+const nf=(v,d=0)=>v.toLocaleString(lang==='ms'?'ms-MY':'en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rmw=v=>'RM'+nf(v);
+const rm2=sen=>'RM '+nf(sen/100,2);
+
+/* hero preview: one dataset, totals derived */
+const PV={h:[8,9,10,11,12,13,14,15,16,17],s:[18400,41200,52800,31600,28900,46300,58100,36700,30200,24500],r:[14,31,38,22,19,34,41,26,21,17],stamps:7};
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+function renderPreview(){
+ const net=sum(PV.s),rec=sum(PV.r);
+ const k=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
+ $('#pk').innerHTML=k(t('pv_net'),rm2(net))+k(t('pv_rec'),nf(rec))+k(t('pv_avg'),rm2(Math.round(net/rec)));
+ const W=300,H=140,L=6,B=18,T=20,n=PV.s.length,st=(W-L*2)/n,bw=st*.62,mx=Math.max(...PV.s),ih=H-B-T,top=PV.s.indexOf(mx);
+ let g='<line x1="'+L+'" x2="'+(W-L)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#DDE3DE"/>';
+ PV.s.forEach((v,i)=>{const h=ih*v/mx,x=L+st*i+(st-bw)/2;g+='<rect x="'+x+'" y="'+(H-B-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(i===top?'#0F5B47':'#5B8F7C')+'"/><text x="'+(x+bw/2)+'" y="'+(H-4)+'" text-anchor="middle">'+PV.h[i]+'</text>'});
+ g+='<text x="'+(L+st*top+st/2)+'" y="'+(T-5)+'" text-anchor="middle" style="fill:#16211D;font-weight:700">'+rm2(mx)+'</text>';
+ $('#pchart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t('pv_chart',{a:PV.h[0]+':00',b:PV.h[n-1]+':00',h:PV.h[top]+':00',v:rm2(mx)})+'">'+g+'</svg>';
+ let c='<svg viewBox="0 0 150 130" role="img" aria-label="'+t('pv_stamps',{n:PV.stamps})+'">';
+ for(let i=0;i<10;i++){const cx=17+29*(i%5),cy=24+34*Math.floor(i/5);
+  c+=i<PV.stamps?'<circle cx="'+cx+'" cy="'+cy+'" r="12" fill="#0F5B47"/><path d="M'+(cx-5)+' '+cy+'l3.5 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  :'<circle cx="'+cx+'" cy="'+cy+'" r="12" fill="'+(i===9?'#F2B441':'#fff')+'" stroke="#59665F" stroke-width="1" '+(i===9?'':'stroke-dasharray="3 3"')+'/>';}
+ c+='<text x="75" y="108" text-anchor="middle" style="fill:#16211D;font-weight:600;font-size:12px">'+t('pv_stamptxt',{n:PV.stamps})+'</text></svg>';
+ $('#pcard').innerHTML=c;
+}
+
+/* plans + chooser */
+const names={kad:'Kad',kedai:'Kedai',cawangan:'Cawangan'};
+function recommend(){
+ const want=$('input[name=want]:checked').value,o=+$('#outlets').value;
+ return want==='card'?'kad':o===1?'kedai':'cawangan';
+}
+const price=id=>bill==='yearly'?PLANS[id].m*10:PLANS[id].m;
+function renderPlans(){
+ $$('[data-bill]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bill===bill));
+ $('#billnote').textContent=t(bill==='yearly'?'note_y':'note_m');
+ const rec=recommend();
+ $$('.plan').forEach(el=>{const id=el.dataset.plan;
+  $('.amt',el).textContent=rmw(price(id));$('.per',el).textContent=t(bill==='yearly'?'a_year':'a_month');$('.su',el).textContent=rmw(PLANS[id].s);
+  el.classList.toggle('rec',id===rec);const tag=$('.tag',el);tag.hidden=id!==rec;tag.textContent=t('suggested');
+  $('.feat',el).innerHTML=FEATS[id].map(f=>'<li>'+CHECK+'<span>'+t(f)+'</span></li>').join('')});
+ const n=+$('#outlets').value,multi=rec==='kad'&&n>1;
+ $('#result').innerHTML='<h3>'+t('res_h',{p:names[rec]})+'</h3><p>'+t(bill==='yearly'?'res_price_y':'res_price_m',{a:rmw(price(rec)),s:rmw(PLANS[rec].s)})+'</p><p>'+t('res_'+rec,{n:n})+(multi?t('res_kad_multi'):'')+'</p><p class="muted" style="margin-top:6px;font-size:.875rem">'+t('res_pilot')+'</p>';
+}
+
+function applyLang(){
+ document.documentElement.lang=lang;document.title=t('title');
+ $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+ $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
+ renderPreview();renderPlans();
+}
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('ks-lang',lang)}catch(e){}applyLang()}));
+$$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;renderPlans()}));
+$('#chooser').addEventListener('change',renderPlans);
+applyLang();
+})();
+</script>
+</body>
+</html>
